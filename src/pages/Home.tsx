@@ -84,7 +84,7 @@ function Hero() {
           </div>
         </motion.div>
       </motion.div>
-      <Mascot pose="horas" className="absolute right-[5%] bottom-16 hidden h-[44%] max-h-[26rem] w-auto lg:block xl:right-[8%]" />
+      <Mascot pose="horas" className="absolute right-[1.5%] bottom-16 hidden h-[36%] max-h-[22rem] w-auto lg:block" />
       <div className="absolute right-4 bottom-5 flex items-center gap-2 text-xs sm:right-8">
         <span className="hidden opacity-75 sm:inline">Geser untuk memutar · label berganti tiap hari</span>
         <button type="button" className="chip bg-forest-950/70" aria-label="Putar pandangan ke kiri" onClick={() => turn(-0.35)}>←</button>
