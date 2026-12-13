@@ -1,6 +1,7 @@
 import { lazy, Suspense, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import SourcesPanel from '../components/credits/SourcesPanel';
+import Mascot from '../components/Mascot';
 import ExplorationProgress from '../components/region/ExplorationProgress';
 import RegionShowcase from '../components/home/RegionShowcase';
 import { Reveal } from '../components/ui';
@@ -83,6 +84,7 @@ function Hero() {
           </div>
         </motion.div>
       </motion.div>
+      <Mascot pose="horas" className="absolute right-[5%] bottom-16 hidden h-[44%] max-h-[26rem] w-auto lg:block xl:right-[8%]" />
       <div className="absolute right-4 bottom-5 flex items-center gap-2 text-xs sm:right-8">
         <span className="hidden opacity-75 sm:inline">Geser untuk memutar · label berganti tiap hari</span>
         <button type="button" className="chip bg-forest-950/70" aria-label="Putar pandangan ke kiri" onClick={() => turn(-0.35)}>←</button>
@@ -112,8 +114,13 @@ export default function Home() {
 
       <section className="paper py-20" aria-labelledby="temuan">
         <div className="wrap">
-          <h2 id="temuan" className="display mt-0 mb-2">Sorotan budaya</h2>
-          <p className="mt-0 max-w-[62ch]">Pilih satu, lalu buka wilayahnya.</p>
+          <div className="flex items-end justify-between gap-6">
+            <div>
+              <h2 id="temuan" className="display mt-0 mb-2">Sorotan budaya</h2>
+              <p className="mt-0 max-w-[62ch]">Pilih satu, lalu buka wilayahnya.</p>
+            </div>
+            <Mascot pose="menari" className="-mb-3 hidden h-40 w-auto shrink-0 md:block lg:h-48" />
+          </div>
           <div className="mt-8 grid auto-rows-[15rem] gap-3 md:grid-cols-4">
             {FINDS.map((f, i) => {
               const p = HERITAGE_PHOTOS[f.photo];

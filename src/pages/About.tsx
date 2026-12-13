@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ESSENTIALS } from '../components/credits/AboutExperience';
+import Mascot from '../components/Mascot';
 import SourcesPanel from '../components/credits/SourcesPanel';
 import { KindTag, SectionHead } from '../components/ui';
 import { AREA_PHOTOS, HERITAGE_PHOTOS, RECORDINGS, type Language, type MediaItem } from '../data/media';
@@ -60,7 +61,10 @@ export default function About() {
             <summary className="min-h-11 cursor-pointer py-3 font-semibold">Data peta dan huruf</summary>
             <p className="mt-0 max-w-[78ch] text-sm">Batas wilayah: geoBoundaries (sumber BPS, WFP, OCHA ROAP; data 2020), CC BY 3.0 IGO, disederhanakan. Citra peta: Sentinel-2 cloudless 2016, https://s2maps.eu oleh EOX IT Services GmbH (memuat data Copernicus Sentinel 2016 &amp; 2017 yang dimodifikasi), CC BY 4.0; warna diubah, awan diredam, dan laut digambar ulang. Latar header halaman wilayah dipotong dari citra yang sama dengan bagian terang diredam. Ketinggian: AWS Terrain Tiles (Mapzen; SRTM, USGS). Huruf: Literata dan Source Sans 3 (SIL Open Font License).</p>
           </details>
-          <p className="mb-0">Menemukan kekeliruan? Koreksi dari komunitas setempat kami utamakan.</p>
+          <div className="mt-3 flex items-center gap-4 border-t border-ink/15 pt-4">
+            <Mascot pose="terima-kasih" className="h-32 w-auto shrink-0 sm:h-40" />
+            <p className="mb-2">Menemukan kekeliruan? Koreksi dari komunitas setempat kami utamakan. Terima kasih sudah membantu.</p>
+          </div>
         </section>
       </div>
       <SourcesPanel open={panel} onClose={() => setPanel(false)} references={REFERENCES} photos={PHOTOS} audio={AUDIO} />
