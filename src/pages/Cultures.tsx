@@ -4,6 +4,7 @@ import { Credit, FactBlock, KindTag, Narrate, Photo, Reveal, SectionHead } from 
 import { STORIES, type Story } from '../data/stories';
 import { REGIONS } from '../data/regions';
 import { KNOWLEDGE, type Knowledge } from '../data/types';
+import { MascotStage } from '../components/Mascot';
 import { go, href } from '../lib/router';
 import { useProgress } from '../lib/progress';
 
@@ -97,9 +98,12 @@ export default function Cultures({ params }: { params: URLSearchParams }) {
     <>
       <section className="pt-30 pb-14">
         <div className="wrap">
-          <SectionHead as="h1" title="Cerita rakyat dan sejarah">
-            Label membedakan sejarah, legenda, dan tafsiran.
-          </SectionHead>
+          <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
+            <SectionHead as="h1" title="Cerita rakyat dan sejarah">
+              Label membedakan sejarah, legenda, dan tafsiran.
+            </SectionHead>
+            <div className="hidden w-60 lg:block"><MascotStage pose="menari" /></div>
+          </div>
           <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3 p-0">
             {(Object.keys(KNOWLEDGE) as Knowledge[]).map((k) => (
               <li key={k} className="max-w-xs list-none text-sm"><KindTag kind={k} /><p className="mt-1.5 opacity-70">{KNOWLEDGE[k].hint}</p></li>

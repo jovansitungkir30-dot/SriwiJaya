@@ -1,7 +1,7 @@
 import { lazy, Suspense, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import SourcesPanel from '../components/credits/SourcesPanel';
-import Mascot from '../components/Mascot';
+import { MascotStage, StageChip } from '../components/Mascot';
 import ExplorationProgress from '../components/region/ExplorationProgress';
 import RegionShowcase from '../components/home/RegionShowcase';
 import { Reveal } from '../components/ui';
@@ -84,7 +84,6 @@ function Hero() {
           </div>
         </motion.div>
       </motion.div>
-      <Mascot pose="horas" className="absolute right-[1.5%] bottom-16 hidden h-[36%] max-h-[22rem] w-auto lg:block" />
       <div className="absolute right-4 bottom-5 flex items-center gap-2 text-xs sm:right-8">
         <span className="hidden opacity-75 sm:inline">Geser untuk memutar · label berganti tiap hari</span>
         <button type="button" className="chip bg-forest-950/70" aria-label="Putar pandangan ke kiri" onClick={() => turn(-0.35)}>←</button>
@@ -110,17 +109,30 @@ export default function Home() {
     <>
       <Hero />
       <div className="weave" aria-hidden="true" />
+      <section className="py-16 sm:py-20" aria-labelledby="sapa">
+        <div className="wrap grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            <p className="eyebrow text-terracotta-400">Selamat datang</p>
+            <h2 id="sapa" className="display mt-2 mb-4">Horas! Mari kenalan dengan budaya Sumatera Utara.</h2>
+            <p className="mt-0 max-w-[52ch] text-lg leading-relaxed opacity-85">Mulai dari peta, pilih satu wilayah, lalu coba kuis kecil untuk menguji apa yang sudah Anda pelajari.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a className="btn btn-gold" href={href('/explore')}>Buka peta</a>
+              <a className="btn btn-line" href={href('/learn')}>Coba belajar</a>
+            </div>
+          </div>
+          <MascotStage pose="horas" className="max-w-[22rem] sm:max-w-[26rem]">
+            <StageChip value={String(ADMIN.length)} label="kabupaten dan kota" className="top-[10%] -left-2 sm:-left-6" />
+            <StageChip value={String(INSTRUMENTS.length)} label="alat musik untuk dimainkan" className="top-[44%] -right-2 sm:-right-8" />
+            <StageChip value={String(JOURNEYS.length)} label="jalur belajar" className="bottom-[4%] left-0 sm:-left-4" />
+          </MascotStage>
+        </div>
+      </section>
       <RegionShowcase />
 
       <section className="paper py-20" aria-labelledby="temuan">
         <div className="wrap">
-          <div className="flex items-end justify-between gap-6">
-            <div>
-              <h2 id="temuan" className="display mt-0 mb-2">Sorotan budaya</h2>
-              <p className="mt-0 max-w-[62ch]">Pilih satu, lalu buka wilayahnya.</p>
-            </div>
-            <Mascot pose="menari" className="-mb-3 hidden h-40 w-auto shrink-0 md:block lg:h-48" />
-          </div>
+          <h2 id="temuan" className="display mt-0 mb-2">Sorotan budaya</h2>
+          <p className="mt-0 max-w-[62ch]">Pilih satu, lalu buka wilayahnya.</p>
           <div className="mt-8 grid auto-rows-[15rem] gap-3 md:grid-cols-4">
             {FINDS.map((f, i) => {
               const p = HERITAGE_PHOTOS[f.photo];
