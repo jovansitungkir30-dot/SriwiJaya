@@ -102,7 +102,14 @@ export default function Cultures({ params }: { params: URLSearchParams }) {
             <SectionHead as="h1" title="Cerita rakyat dan sejarah">
               Label membedakan sejarah, legenda, dan tafsiran.
             </SectionHead>
-            <div className="hidden w-60 lg:block"><MascotStage pose="menari" /></div>
+            <div className="hidden items-center gap-3 lg:flex">
+              <p className="relative m-0 max-w-[16rem] rounded-2xl border border-ivory/15 bg-forest-900 px-4 py-3 text-sm leading-snug">
+                <strong className="block font-display text-lg text-gold-300">Horas!</strong>
+                Ada {STORIES.length} cerita di sini. Sekarang kamu membaca <em className="not-italic font-semibold">{story.title}</em>. Lihat dulu labelnya: sejarah, legenda, atau tafsiran.
+                <span aria-hidden="true" className="absolute top-1/2 -right-1.5 size-3 -translate-y-1/2 rotate-45 border-t border-r border-ivory/15 bg-forest-900" />
+              </p>
+              <div className="w-60"><MascotStage pose="menari" /></div>
+            </div>
           </div>
           <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3 p-0">
             {(Object.keys(KNOWLEDGE) as Knowledge[]).map((k) => (
