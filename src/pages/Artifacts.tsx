@@ -1,6 +1,7 @@
 /** Close-up study of individual objects. */
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { MascotStage } from '../components/Mascot';
 import { FactBlock, ReviewNote, SectionHead } from '../components/ui';
 import { ARTIFACTS } from '../data/artifacts';
 import { regionById } from '../data/regions';
@@ -49,9 +50,12 @@ function Viewer({ requested }: { requested: string | null }) {
   return (
     <section id="artifacts" className="pt-30 pb-20">
       <div className="wrap">
-        <SectionHead as="h1" title="Artefak budaya 3D">
-          Model disederhanakan, bukan replika.
-        </SectionHead>
+        <div className="grid items-center gap-6 lg:grid-cols-[1fr_auto]">
+          <SectionHead as="h1" title="Artefak budaya 3D">
+            Model disederhanakan, bukan replika.
+          </SectionHead>
+          <div className="hidden w-52 lg:block"><MascotStage pose="ulos" /></div>
+        </div>
         <div className="mt-8 flex gap-2 overflow-x-auto pb-3" role="group" aria-label="Pilih artefak">
           {ARTIFACTS.map((a) => (
             <button key={a.id} type="button" className="chip" aria-pressed={a.id === id} onClick={() => { setId(a.id); setHotspot(null); setCommand(null); setSpin(true); setEngaged(true); }}>

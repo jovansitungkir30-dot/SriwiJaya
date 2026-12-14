@@ -5,6 +5,7 @@ import CulturalGalleryImage from '../components/learn/StationImage';
 import JourneyPlayer from '../components/learn/JourneyPlayer';
 import Achievements from '../components/learn/Achievements';
 import Quiz from '../components/Quiz';
+import { MascotStage } from '../components/Mascot';
 import { Credit, Photo, ReviewNote, SectionHead, SourceLinks } from '../components/ui';
 import { JOURNEYS, journeyById } from '../data/journeys';
 import { MODULES, type Module } from '../data/modules';
@@ -100,9 +101,12 @@ export default function Learn({ params }: { params: URLSearchParams }) {
     <div className="pt-30 pb-20">
       <div className="wrap">
         {!(tab === 'arena' && params.get('topik')) && (
-          <SectionHead as="h1" title="Mode belajar">
-            Permainan 3D, jalur jelajah, dan modul.
-          </SectionHead>
+          <div className="grid items-center gap-6 lg:grid-cols-[1fr_auto]">
+            <SectionHead as="h1" title="Mode belajar">
+              Permainan 3D, jalur jelajah, dan modul.
+            </SectionHead>
+            <div className="hidden w-56 lg:block"><MascotStage pose="baca" /></div>
+          </div>
         )}
         <div ref={body} className="mt-8 flex scroll-mt-24 flex-wrap gap-2" role="group" aria-label="Bagian mode belajar">
           <button type="button" className="chip" aria-pressed={tab === 'arena'} onClick={() => go('/learn', { view: 'arena' })}>✦ Arena 3D</button>

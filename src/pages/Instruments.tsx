@@ -2,6 +2,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CitationContext } from '../components/credits/citations';
 import SourcesPanel from '../components/credits/SourcesPanel';
+import { MascotStage } from '../components/Mascot';
 import { SourceLinks } from '../components/ui';
 import { INSTRUMENTS } from '../data/instruments';
 import { HERITAGE_PHOTOS, RELATIONS } from '../data/media';
@@ -71,8 +72,13 @@ export default function Instruments({ params }: { params: URLSearchParams }) {
     <CitationContext.Provider value={citations}>
       <div className="bg-forest-950 pt-22">
         <div className="wrap">
-          <h1 className="mt-1 mb-2 text-4xl sm:text-5xl">Alat musik tradisional</h1>
-          <p className="m-0 max-w-2xl text-sm opacity-80">Bentuk dan cara main mengikuti sumber. <strong>Bunyinya disintesis komputer</strong>, bukan rekaman alat musik asli.</p>
+          <div className="grid items-center gap-6 lg:grid-cols-[1fr_auto]">
+            <div>
+              <h1 className="mt-1 mb-2 text-4xl sm:text-5xl">Alat musik tradisional</h1>
+              <p className="m-0 max-w-2xl text-sm opacity-80">Bentuk dan cara main mengikuti sumber. <strong>Bunyinya disintesis komputer</strong>, bukan rekaman alat musik asli.</p>
+            </div>
+            <div className="hidden w-44 lg:block"><MascotStage pose="hasapi" /></div>
+          </div>
           <div className="mt-4 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Pilih alat musik">
             {INSTRUMENTS.map((x) => (
               <button key={x.id} type="button" className="chip whitespace-nowrap" aria-pressed={x.id === instrument.id} onClick={() => go('/alat-musik', { id: x.id })}>{x.name}</button>

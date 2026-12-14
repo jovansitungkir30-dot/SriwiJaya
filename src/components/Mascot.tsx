@@ -6,6 +6,11 @@ const POSES = {
   yeay: { file: 'yeay', width: 648, height: 720 },
   'terima-kasih': { file: 'terima-kasih', width: 406, height: 720 },
   menari: { file: 'menari', width: 320, height: 720 },
+  rumah: { file: 'rumah', width: 900, height: 720 },
+  ulos: { file: 'ulos', width: 625, height: 720 },
+  baca: { file: 'baca', width: 899, height: 720 },
+  hasapi: { file: 'hasapi', width: 718, height: 720 },
+  tunjuk: { file: 'tunjuk', width: 665, height: 720 },
 } as const;
 
 export type Pose = keyof typeof POSES;
@@ -31,7 +36,7 @@ export function MascotStage({ pose, className = '', children }: { pose: Pose; cl
     <div className={`relative mx-auto aspect-square w-full ${className}`}>
       <div className="absolute inset-0 rounded-full border border-dashed border-gold-500/30" aria-hidden="true" />
       <div className="absolute inset-[12%] rounded-full border border-gold-500/20 bg-gold-500/[0.04]" aria-hidden="true" />
-      <Mascot pose={pose} className="absolute inset-x-0 bottom-[6%] mx-auto h-[88%] w-auto" />
+      <Mascot pose={pose} className="absolute inset-x-0 bottom-[6%] mx-auto h-[88%] w-auto max-w-[94%] object-contain object-bottom" />
       {children}
     </div>
   );

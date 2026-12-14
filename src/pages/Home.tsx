@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import SourcesPanel from '../components/credits/SourcesPanel';
 import { MascotStage, StageChip } from '../components/Mascot';
 import ExplorationProgress from '../components/region/ExplorationProgress';
+import AskButet from '../components/home/AskButet';
 import RegionShowcase from '../components/home/RegionShowcase';
 import { Reveal } from '../components/ui';
 import { ADMIN, DISTRICTS } from '../data/atlas';
@@ -194,6 +195,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <AskButet />
       <SourcesPanel open={panel} onClose={() => setPanel(false)} references={[]} photos={FINDS.map((f) => HERITAGE_PHOTOS[f.photo])} />
     </>
   );

@@ -1,5 +1,6 @@
 /** Every area as a readable index: the way in that needs neither the map nor 3D. */
 import { useEffect, useState } from 'react';
+import { MascotStage } from '../components/Mascot';
 import ExplorationProgress from '../components/region/ExplorationProgress';
 import { ADMIN } from '../data/atlas';
 import { LANDMARKS } from '../data/landmarks';
@@ -27,11 +28,14 @@ export default function Directory({ params, unknown = false }: { params: URLSear
     <div className="paper min-h-dvh pb-20 text-ink">
       <header className="bg-forest-900 pt-28 text-ivory">
         <div className="wrap grid gap-8 pb-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-end">
-          <div>
+          <div className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
+            <div>
             <h1 className="display mt-2 mb-3">25 kabupaten dan 8 kota</h1>
             <p className="m-0 max-w-[60ch] text-lg opacity-85">Pilih kabupaten atau kota.</p>
             {unknown && <p className="mt-4 mb-0 inline-block border-l-4 border-gold-500 pl-3 font-semibold" role="alert">Wilayah yang Anda tuju tidak ditemukan. Pilih dari daftar di bawah.</p>}
             <a className="btn btn-gold mt-5" href={href('/explore')}>Buka peta</a>
+            </div>
+            <div className="hidden w-52 md:block"><MascotStage pose="rumah" /></div>
           </div>
           <div className="border-t border-ivory/25 pt-4">
             <ExplorationProgress />
