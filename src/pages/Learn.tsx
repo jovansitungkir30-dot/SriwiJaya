@@ -5,11 +5,12 @@ import CulturalGalleryImage from '../components/learn/StationImage';
 import JourneyPlayer from '../components/learn/JourneyPlayer';
 import Achievements from '../components/learn/Achievements';
 import Quiz from '../components/Quiz';
-import { MascotStage } from '../components/Mascot';
+import { MascotStage, StageChip } from '../components/Mascot';
 import { Credit, Photo, ReviewNote, SectionHead, SourceLinks } from '../components/ui';
 import { JOURNEYS, journeyById } from '../data/journeys';
 import { MODULES, type Module } from '../data/modules';
 import { go, href } from '../lib/router';
+import { learningMeters, overall } from '../lib/learningProgress';
 import { passedModules, useProgress } from '../lib/progress';
 
 /** The games are downloaded only when a room view is opened. */
@@ -81,6 +82,10 @@ function JourneyList() {
 export default function Learn({ params }: { params: URLSearchParams }) {
   const { state } = useProgress();
   const passed = passedModules(state);
+  const meters = learningMeters(state);
+  const total = overall(meters);
+  const games = meters[1];
+  const modul = meters[2];
   const journey = journeyById(params.get('jalur'));
   const requested = MODULES.find((m) => m.id === params.get('module'));
   const view = params.get('view');
@@ -102,10 +107,26 @@ export default function Learn({ params }: { params: URLSearchParams }) {
       <div className="wrap">
         {!(tab === 'arena' && params.get('topik')) && (
           <div className="grid items-center gap-6 lg:grid-cols-[1fr_auto]">
-            <SectionHead as="h1" title="Mode belajar">
-              Permainan 3D, jalur jelajah, dan modul.
-            </SectionHead>
-            <div className="hidden w-56 lg:block"><MascotStage pose="baca" /></div>
+            <div>
+              <SectionHead as="h1" title="Mode belajar">
+                Permainan 3D, jalur jelajah, dan modul.
+              </SectionHead>
+              <div className="mt-5 max-w-md" role="group" aria-label="Kemajuan belajar keseluruhan">
+                <p className="m-0 flex items-baseline justify-between gap-3 text-sm font-semibold">
+                  <span>Sudah selesai <span className="font-display text-2xl text-gold-300">{total.done}</span> dari {total.total}</span>
+                  <span>{total.percent}%</span>
+                </p>
+                <progress className="mt-1.5 h-2.5 w-full accent-gold-500" value={total.done} max={total.total} aria-label="Kemajuan belajar keseluruhan" />
+              </div>
+            </div>
+            <div className="hidden items-center gap-4 lg:flex">
+              <div className="flex flex-col gap-2.5">
+                <StageChip value={`${total.done}/${total.total}`} label="selesai seluruhnya" />
+                <StageChip value={`${games.done}/${games.total}`} label="permainan Arena" />
+                <StageChip value={`${modul.done}/${modul.total}`} label="modul lulus" />
+              </div>
+              <div className="w-56"><MascotStage pose="baca" /></div>
+            </div>
           </div>
         )}
         <div ref={body} className="mt-8 flex scroll-mt-24 flex-wrap gap-2" role="group" aria-label="Bagian mode belajar">

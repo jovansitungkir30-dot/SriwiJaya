@@ -1,11 +1,9 @@
 import { useState } from 'react';
-import { ADMIN, visitedDistricts } from '../../data/atlas';
-import { ARTIFACTS } from '../../data/artifacts';
 import { MODULES } from '../../data/modules';
-import { STORIES } from '../../data/stories';
 import { TOPICS } from '../../data/arena';
 import { topicStatus } from '../../lib/arenaProgress';
 import { badges } from '../../lib/badges';
+import { learningMeters } from '../../lib/learningProgress';
 import { passedModules, useProgress } from '../../lib/progress';
 import { href } from '../../lib/router';
 
@@ -15,21 +13,14 @@ export default function Achievements() {
   const passed = passedModules(state);
   const complete = passed.length === MODULES.length;
   const rooms = TOPICS.map((t) => ({ t, s: topicStatus(state, t) }));
-  const meters = [
-    ['Objek ditemukan di Arena 3D', rooms.reduce((n, r) => n + r.s.found, 0), rooms.reduce((n, r) => n + r.t.exhibits.length, 0)],
-    ['Permainan Arena 3D selesai', rooms.reduce((n, r) => n + r.s.done.length, 0), rooms.reduce((n, r) => n + r.s.games.length, 0)],
-    ['Modul lulus', passed.length, MODULES.length],
-    ['Wilayah dijelajahi', visitedDistricts(state).length, ADMIN.length],
-    ['Artefak dijelajahi', state.visited.artifact.length, ARTIFACTS.length],
-    ['Cerita selesai', state.visited.story.length, STORIES.length],
-  ] as const;
+  const meters = learningMeters(state);
   const list = badges(state);
   return (
     <div className="space-y-8">
       <section className="rounded-3xl bg-forest-900 p-6 sm:p-10">
         <h2 className="mt-2 mb-6 text-4xl">{points} poin jelajah</h2>
         <div className="grid gap-5 sm:grid-cols-2">
-          {meters.map(([label, n, total]) => (
+          {meters.map(({ label, done: n, total }) => (
             <label key={label} className="text-sm font-semibold">
               <span className="flex justify-between"><span>{label}</span><span>{n}/{total}</span></span>
               <progress className="mt-1.5 h-2 w-full accent-gold-500" value={n} max={total} />

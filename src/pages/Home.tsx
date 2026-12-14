@@ -122,9 +122,9 @@ export default function Home() {
             </div>
           </div>
           <MascotStage pose="horas" className="max-w-[22rem] sm:max-w-[26rem]">
-            <StageChip value={String(ADMIN.length)} label="kabupaten dan kota" className="top-[10%] -left-2 sm:-left-6" />
-            <StageChip value={String(INSTRUMENTS.length)} label="alat musik untuk dimainkan" className="top-[44%] -right-2 sm:-right-8" />
-            <StageChip value={String(JOURNEYS.length)} label="jalur belajar" className="bottom-[4%] left-0 sm:-left-4" />
+            <StageChip value={String(ADMIN.length)} label="kabupaten dan kota" className="absolute top-[10%] -left-2 sm:-left-6" />
+            <StageChip value={String(INSTRUMENTS.length)} label="alat musik untuk dimainkan" className="absolute top-[44%] -right-2 sm:-right-8" />
+            <StageChip value={String(JOURNEYS.length)} label="jalur belajar" className="absolute bottom-[4%] left-0 sm:-left-4" />
           </MascotStage>
         </div>
       </section>

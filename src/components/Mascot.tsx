@@ -20,10 +20,10 @@ export default function Mascot({ pose, className = '' }: { pose: Pose; className
   return <img src={`./mascot/${p.file}.webp`} alt="" aria-hidden="true" width={p.width} height={p.height} loading="lazy" decoding="async" draggable={false} className={`pointer-events-none select-none ${className}`} />;
 }
 
-/** A floating figure card that sits around the mascot. Position it with `className` (absolute offsets). */
+/** A figure card. Add `absolute` and offsets in `className` to float it around the mascot, or leave it in the flow. */
 export function StageChip({ value, label, className = '' }: { value: string; label: string; className?: string }) {
   return (
-    <div className={`absolute rounded-xl border border-ivory/15 bg-forest-950/85 px-3.5 py-2 text-ivory shadow-lg backdrop-blur ${className}`}>
+    <div className={`rounded-xl border border-ivory/15 bg-forest-950/85 px-3.5 py-2 text-ivory shadow-lg backdrop-blur ${className}`}>
       <span className="block font-display text-2xl leading-none">{value}</span>
       <span className="block text-xs opacity-75">{label}</span>
     </div>
