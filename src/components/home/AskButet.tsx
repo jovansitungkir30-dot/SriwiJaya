@@ -39,8 +39,7 @@ export default function AskButet() {
           <Mascot pose="tunjuk" className="h-40 w-auto shrink-0 sm:h-52 lg:mx-auto lg:h-72" />
           <div className="lg:mt-4 lg:text-center">
             <p className="eyebrow text-terracotta-400">Asisten belajar</p>
-            <h2 id="tanya-butet" className="display mt-1 mb-2">Tanya Butet</h2>
-            <p className="m-0 text-sm opacity-80">Butet mencari jawaban di materi situs ini, bukan AI bebas. Kalau tidak ketemu, ia akan bilang.</p>
+            <h2 id="tanya-butet" className="display mt-1 mb-0">Tanya Butet</h2>
           </div>
         </div>
 
