@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { MascotStage } from '../components/Mascot';
 import { Credit, Photo, ReviewNote, SectionHead, SourceLinks } from '../components/ui';
 import { GALLERY, THEMES, type Theme, type GalleryItem } from '../data/gallery';
 import type { PhotoId } from '../data/photos';
@@ -95,9 +96,19 @@ export default function Gallery() {
   return (
     <div className="min-h-dvh bg-[radial-gradient(ellipse_at_50%_0%,#2b4a3b,#0a1812_70%)] pt-30 pb-20">
       <div className="wrap">
-        <SectionHead as="h1" title="Lorong galeri">
-          Gulir atau geser ke samping, lalu pilih karya untuk membacanya. Anda sudah melihat {state.visited.gallery.length} dari {GALLERY.length}.
-        </SectionHead>
+        <div className="grid items-center gap-6 lg:grid-cols-[1fr_auto]">
+          <SectionHead as="h1" title="Lorong galeri">
+            Gulir atau geser ke samping, lalu pilih karya untuk membacanya. Anda sudah melihat {state.visited.gallery.length} dari {GALLERY.length}.
+          </SectionHead>
+          <div className="hidden items-center gap-3 lg:flex">
+            <p className="relative m-0 max-w-[15rem] rounded-2xl border border-ivory/15 bg-forest-900 px-4 py-3 text-sm leading-snug">
+              <strong className="block font-display text-lg text-gold-300">Silakan lihat-lihat!</strong>
+              Pilih satu karya, lalu baca ceritanya. {GALLERY.length - state.visited.gallery.length > 0 ? `Masih ada ${GALLERY.length - state.visited.gallery.length} karya yang belum kamu buka.` : 'Semua karya sudah kamu lihat.'}
+              <span aria-hidden="true" className="absolute top-1/2 -right-1.5 size-3 -translate-y-1/2 rotate-45 border-t border-r border-ivory/15 bg-forest-900" />
+            </p>
+            <div className="w-52"><MascotStage pose="terima-kasih" /></div>
+          </div>
+        </div>
         <div className="mt-7 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Ruang galeri">
           {(['Semua', ...THEMES] as const).map((t) => (
             <button key={t} type="button" className="chip" aria-pressed={theme === t} onClick={() => setTheme(t)}>{t}</button>
