@@ -1,6 +1,7 @@
 /** The atlas: a full-screen map, which is the main way into the 33 areas. */
 import { useEffect, useState } from 'react';
 import AtlasMap from '../components/map/AtlasMap';
+import ExploreGuide from '../components/exploration/ExploreGuide';
 import { ExplorerCard, Help, TopLeft, TrailCard } from '../components/exploration/MapHud';
 import ExplorationProgress from '../components/region/ExplorationProgress';
 import { Credit, FactBlock, Photo } from '../components/ui';
@@ -131,6 +132,7 @@ export default function Explore({ params }: { params: URLSearchParams }) {
       <ExplorerCard onLog={() => { if (lake) select(null); setLog(!log || lake); }} />
       {!open && <TrailCard selected={null} onSelect={select} />}
       {!open && <Help />}
+      {!open && !flying && <ExploreGuide onOpen={select} />}
 
       {open && (
         <aside className="paper absolute z-30 flex flex-col overflow-hidden rounded-xl shadow-[0_24px_60px_#000a] max-lg:inset-x-2 max-lg:bottom-2 max-lg:max-h-[56%] lg:top-20 lg:right-16 lg:bottom-8 lg:w-[27rem]" aria-label={lake ? 'Panel Danau Toba' : 'Catatan temuan'}>
