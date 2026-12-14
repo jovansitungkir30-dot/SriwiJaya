@@ -36,7 +36,14 @@ export default function About() {
           <SectionHead as="h1" title="Atlas belajar budaya Sumatera Utara">
             Jelajahi 33 kabupaten dan kota lewat peta, 3D, sejarah, tradisi, kuliner, dan bunyi.
           </SectionHead>
-          <div className="w-40 sm:w-52"><MascotStage pose="terima-kasih" /></div>
+          <div className="flex items-center gap-3">
+            <p className="relative m-0 hidden max-w-[14rem] rounded-2xl border border-ivory/15 bg-forest-900 px-4 py-3 text-sm leading-snug md:block">
+              <strong className="block font-display text-lg text-gold-300">Horas!</strong>
+              Atlas ini untuk belajar, bukan rujukan akhir. Setiap materi punya label dan sumber, dan koreksi dari komunitas setempat kami utamakan.
+              <span aria-hidden="true" className="absolute top-1/2 -right-1.5 size-3 -translate-y-1/2 rotate-45 border-t border-r border-ivory/15 bg-forest-900" />
+            </p>
+            <div className="mx-auto w-40 sm:w-48"><MascotStage pose="terima-kasih" /></div>
+          </div>
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
           <a className="btn btn-gold" href={href('/explore')}>Mulai dari peta</a>
