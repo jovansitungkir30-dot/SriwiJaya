@@ -53,9 +53,8 @@ export default function ExploreGuide({ onOpen }: { onOpen: (id: string) => void 
   }
 
   return (
-    <aside aria-label="Pemandu Butet" className="absolute bottom-40 left-3 z-20 flex max-w-[26rem] items-end gap-2 max-md:hidden">
-      <Mascot pose="tunjuk" className="h-32 w-auto shrink-0 drop-shadow-[0_6px_10px_rgb(0_0_0/0.45)]" />
-      <div className="hud relative mb-3 rounded-xl p-3 text-sm leading-snug" aria-live="polite">
+    <aside aria-label="Pemandu Butet" className="absolute bottom-40 left-3 z-20 flex w-[19rem] flex-col items-start gap-1 max-md:hidden">
+      <div className="hud relative rounded-xl p-3 text-sm leading-snug" aria-live="polite">
         <button type="button" className="absolute top-1 right-1 grid size-7 cursor-pointer place-items-center rounded-full text-base hover:bg-black/10" aria-label="Tutup pemandu" onClick={() => toggle(false)}>✕</button>
         <p className="m-0 pr-6 text-xs font-semibold opacity-70">Butet · langkah {Math.min(step + 1, TIPS.length + 1)} dari {TIPS.length + 1}</p>
         {last ? (
@@ -73,7 +72,10 @@ export default function ExploreGuide({ onOpen }: { onOpen: (id: string) => void 
           {last && suggestion && <button type="button" className="btn btn-terra !min-h-9 !px-3 !py-1 text-sm" onClick={() => onOpen(suggestion.id)}>Buka {suggestion.name}</button>}
           <button type="button" className="cursor-pointer text-sm font-semibold underline" onClick={() => setStep(last ? 0 : step + 1)}>{last ? 'Ulangi petunjuk' : 'Berikutnya'}</button>
         </div>
+        <span aria-hidden="true" className="absolute -bottom-1.5 left-12 size-3 rotate-45 border-r border-b border-black/15 bg-[rgb(246_240_225)]" />
       </div>
+      {/* The mascot sits below the bubble and points right, at the map. */}
+      <Mascot pose="tunjuk" className="ml-2 h-36 w-auto drop-shadow-[0_6px_10px_rgb(0_0_0/0.45)]" />
     </aside>
   );
 }
