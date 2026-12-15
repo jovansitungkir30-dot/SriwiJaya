@@ -90,6 +90,8 @@ export const MODULES: Module[] = [
     lessons: [
       { title: 'Gunung dan batu', photo: 'dempo', body: 'Suku Besemah mendiami sekitar Gunung Dempo, di Pagar Alam dan kabupaten sekitarnya. Tinggi Dempo disebut 3.159 atau 3.178 mdpl, tergantung sumber.' },
       { title: 'Arca-arca andesit', photo: 'arca-macan', body: 'Survei 1996 mencatat sedikitnya 19 situs megalitik pada sekitar 80 km². Patungnya dipahat dari batu andesit. Peneliti menafsirkan sebagian sebagai wujud arwah leluhur, dan itu penafsiran, bukan fakta pasti.' },
+      { title: 'Arca dari Gunung Megang', photo: 'lh-kerbau', body: 'Arca ini berasal dari Desa Gunung Megang, Lahat, dan menggambarkan sosok laki-laki yang menunggang hewan mirip kerbau. Sebaran megalit Pasemah mencakup Lahat, Pagar Alam, Empat Lawang, dan Muara Enim. Menurut arkeolog Balai Arkeologi Sumsel, tradisinya berlangsung dari masa prasejarah sampai masa sejarah.' },
+      { title: 'Dua cara menghitung situs', photo: 'pa-ular', body: 'Survei 1996 mencatat 19 lingkungan situs, sedangkan Van der Hoop pada 1930–31 mencatat 22. Beda hitungan seperti ini wajar: batas dan cara menghitung situs tidak selalu sama.' },
     ],
     activity: { type: 'reveal', title: 'Balik kartu', cards: [
       { front: 'Bahan patung megalit Besemah', back: 'Batu andesit.' },
@@ -109,6 +111,7 @@ export const MODULES: Module[] = [
     lessons: [
       { title: 'Rumah Limas', photo: 'museum-smb2', body: 'Rumah Limas adalah rumah panggung beratap limas dengan lantai bertingkat. Tamu biasanya diterima di teras atau lantai kedua, sedangkan bagian bertingkat dipakai untuk kepentingan keluarga seperti hajatan.' },
       { title: 'Kain emas dari Palembang', photo: 'songket', body: 'Songket Palembang ditetapkan sebagai Warisan Budaya Takbenda pada 2013. Benangnya emas dan perak, dengan motif yang masing-masing bermakna. Kain ini dipakai pada upacara perkawinan dan cukur rambut bayi, serta oleh penari Gending Sriwijaya.' },
+      { title: 'Songket dari Muara Enim', photo: 'craft-songket-semende', body: 'Songket tidak hanya dari Palembang. Foto ini memperlihatkan songket khas Muara Enim motif Mak Raje, berdasar putih keperakan dengan motif merah geometris. Menurut keterangan pengunggah foto, motifnya terinspirasi ornamen rumah dan budaya masyarakat Semende.' },
       { title: 'Makanan sungai', photo: 'tekwan', body: 'Pempek, tekwan, model, celimpungan, burgo, lakso, dan laksan dikenal sebagai makanan khas Palembang. Burgo ditetapkan sebagai Warisan Budaya Takbenda pada 2021.' },
     ],
     activity: { type: 'match', title: 'Pasangkan benda dan keterangannya', pairs: [

@@ -1,10 +1,13 @@
 import { lazy, Suspense, useRef, useState } from 'react';
 import { districtById, fullName } from '../../data/atlas';
 import { LANDMARKS } from '../../data/landmarks';
+import { AREA_PHOTOS } from '../../data/media';
 import { TERRAIN_CREDIT } from '../../lib/terrain';
 import { hasWebGL } from '../../three/device';
 import Map2D from './Map2D';
 import type { MapCommand } from './Map3D';
+
+const coverOf = (id: string) => AREA_PHOTOS[id]?.find((p) => p.relation === 'objek') ?? AREA_PHOTOS[id]?.[0];
 
 const Map3D = lazy(() => import('./Map3D'));
 
@@ -66,7 +69,8 @@ export default function AtlasMap({ selected, visited, completed, highlight, pane
       )}
 
       {hovered && hover && hover.id !== selected && (
-        <div role="tooltip" className="hud pointer-events-none absolute z-20 w-60 -translate-x-1/2 -translate-y-[115%] rounded-2xl px-4 py-3 shadow-2xl" style={{ left: Math.max(128, hover.x), top: Math.max(150, hover.y) }}>
+        <div role="tooltip" className="hud pointer-events-none absolute z-20 w-60 -translate-x-1/2 -translate-y-[115%] rounded-2xl px-4 py-3 shadow-2xl" style={{ left: Math.max(128, hover.x), top: Math.max(coverOf(hover.id) ? 240 : 150, hover.y) }}>
+          {coverOf(hovered.id) && <img src={`./${coverOf(hovered.id)!.file}`} alt="" className="-mx-1 mb-2 h-24 w-[calc(100%+0.5rem)] rounded-lg object-cover" />}
           <p className="m-0 text-sm font-semibold">{fullName(hovered)}</p>
           {LANDMARKS[hovered.id] ? (
             <>
@@ -82,6 +86,7 @@ export default function AtlasMap({ selected, visited, completed, highlight, pane
 
       {peeked && !selected && (
         <div className="paper absolute inset-x-3 bottom-8 z-30 mx-auto max-w-md rounded-xl p-4 shadow-2xl" role="dialog" aria-label={`Pratinjau ${fullName(peeked)}`}>
+          {coverOf(peeked.id) && <img src={`./${coverOf(peeked.id)!.file}`} alt={coverOf(peeked.id)!.alt} className="mb-2 h-32 w-full rounded-lg object-cover" />}
           <p className="m-0 text-xs font-semibold text-terracotta-700 ">{fullName(peeked)}</p>
           <p className="m-0 font-display text-2xl leading-tight">{LANDMARKS[peeked.id].name}</p>
           <p className="mt-1 mb-3 text-sm">{LANDMARKS[peeked.id].preview}</p>
@@ -105,7 +110,7 @@ export default function AtlasMap({ selected, visited, completed, highlight, pane
       </div>
 
       <div className="absolute bottom-1.5 left-1/2 z-10 w-max max-w-[min(94%,46rem)] -translate-x-1/2 text-center text-xs leading-snug">
-        {credit && <p className="m-0 mb-1 rounded-lg bg-black/75 px-3 py-2 text-white">{TERRAIN_CREDIT}. Relief diperbesar sekitar 11 kali. Jalur putus-putus adalah rute jelajah, bukan jalan.</p>}
+        {credit && <p className="m-0 mb-1 rounded-lg bg-black/75 px-3 py-2 text-white">{TERRAIN_CREDIT}. Relief diperbesar sekitar 25 kali. Jalur putus-putus adalah rute jelajah, bukan jalan.</p>}
         <button type="button" className="cursor-pointer rounded-full bg-black/45 px-2.5 py-0.5 text-white/90" aria-expanded={credit} onClick={() => setCredit(!credit)}>
           © EOX · Copernicus · Mapzen · geoBoundaries
         </button>

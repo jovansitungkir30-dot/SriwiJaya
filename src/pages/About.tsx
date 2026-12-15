@@ -16,9 +16,9 @@ const MORE = [
   'Sebagian foto memperlihatkan objek sejenis atau tempat lain. Baca keterangan di bawah foto.',
   'Delapan pilihan landmark masih lemah dasarnya dan diberi tanda “bukti terbatas”: Muara Enim, Musi Rawas, Musi Banyuasin, OKU, OKU Timur, Ogan Ilir, Empat Lawang, dan Muratara.',
   'Sumber utama adalah artikel Wikipedia berbahasa Indonesia yang sudah kami baca; semuanya perlu diverifikasi lebih lanjut dengan sumber akademik, instansi budaya, dan komunitas setempat.',
-  'Belum ada foto yang terverifikasi untuk Musi Rawas, Musi Banyuasin, PALI, Muratara, dan Empat Lawang. Belum ada rekaman bunyi atau pelafalan.',
+  'Belum ada foto untuk PALI, dan foto OKU, OKI, OKU Timur, Prabumulih, serta Lubuklinggau masih sedikit. Banyak foto arsip (Tropenmuseum, KITLV) menunjukkan keadaan masa lalu. Belum ada rekaman bunyi atau pelafalan.',
   'Danau Ranau belum digambar sebagai danau pada peta relief.',
-  'Batas wilayah (data 2020) disederhanakan, bukan untuk hukum atau navigasi. Relief diperbesar sekitar 11 kali; garis putus-putus bukan jalan.',
+  'Batas wilayah (data 2020) disederhanakan, bukan untuk hukum atau navigasi. Relief diperbesar sekitar 25 kali; garis putus-putus bukan jalan.',
 ];
 
 const PHOTOS: MediaItem[] = [

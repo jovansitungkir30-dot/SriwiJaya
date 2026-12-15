@@ -4,6 +4,7 @@ import { MascotStage } from '../components/Mascot';
 import ExplorationProgress from '../components/region/ExplorationProgress';
 import { ADMIN } from '../data/atlas';
 import { LANDMARKS } from '../data/landmarks';
+import { AREA_PHOTOS } from '../data/media';
 import { THEMES, ZONES, themeById } from '../data/pathways';
 import { SCENES } from '../data/scenes';
 import { useProgress } from '../lib/progress';
@@ -30,7 +31,7 @@ export default function Directory({ params, unknown = false }: { params: URLSear
         <div className="wrap grid gap-8 pb-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-end">
           <div className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
             <div>
-            <h1 className="display mt-2 mb-3">25 kabupaten dan 8 kota</h1>
+            <h1 className="display mt-2 mb-3">13 kabupaten dan 4 kota</h1>
             <p className="m-0 max-w-[60ch] text-lg opacity-85">Pilih kabupaten atau kota.</p>
             {unknown && <p className="mt-4 mb-0 inline-block border-l-4 border-gold-500 pl-3 font-semibold" role="alert">Wilayah yang Anda tuju tidak ditemukan. Pilih dari daftar di bawah.</p>}
             <a className="btn btn-gold mt-5" href={href('/explore')}>Buka peta</a>
@@ -80,10 +81,16 @@ export default function Directory({ params, unknown = false }: { params: URLSear
                   const found = scene.spots.filter((s) => state.visited.warisan.includes(`${id}:${s.id}`)).length;
                   const score = state.scores[`diorama:${id}`];
                   const visited = state.visited.region.includes(id);
+                  const pic = AREA_PHOTOS[id]?.find((p) => p.relation === 'objek') ?? AREA_PHOTOS[id]?.[0];
                   return (
                     <li key={id} className="list-none border-b border-ink/15">
-                      <a className="group grid min-h-24 grid-cols-[2.5rem_minmax(0,1fr)] gap-3 py-3" href={href('/wilayah', { id })}>
+                      <a className="group grid min-h-24 grid-cols-[2.5rem_5.5rem_minmax(0,1fr)] gap-3 py-3 max-sm:grid-cols-[2rem_4.5rem_minmax(0,1fr)]" href={href('/wilayah', { id })}>
                         <span className="pt-1 font-display text-2xl text-terracotta-700 tabular-nums" aria-hidden="true">{String(ADMIN.indexOf(d) + 1).padStart(2, '0')}</span>
+                        {pic ? (
+                          <img src={`./${pic.file}`} alt={pic.alt} loading="lazy" decoding="async" className="aspect-square w-full rounded-md object-cover" />
+                        ) : (
+                          <span aria-hidden="true" className="grid aspect-square w-full place-items-center rounded-md bg-ink/8 text-xs opacity-60">Belum ada foto</span>
+                        )}
                         <span>
                           <span className="block font-display text-2xl leading-tight group-hover:text-terracotta-700">{d.name}<span className="ml-2 font-sans text-xs font-semibold opacity-75">{d.type}</span></span>
                           <span className="block font-semibold">{LANDMARKS[id].name}</span>
