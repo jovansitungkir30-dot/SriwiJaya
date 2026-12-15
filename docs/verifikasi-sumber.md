@@ -16,6 +16,18 @@ Status: ✅ terkonfirmasi sumber primer/akademik · ⚠️ sumber berbeda angka 
 | Lubuklinggau: UU 7/2001 (21 Juni 2001; UU menulis "Lubuk Linggau") | JDIH BPK 44860 | ✅ |
 | Prabumulih (UU 6/2001), Banyuasin (UU 6/2002), OKU (UU 11/1950) | Wikipedia saja | ❓ |
 
+## Kependudukan (dibaca di sumber resmi BPS)
+
+| Klaim | Sumber | Status |
+|---|---|---|
+| Jumlah penduduk 17 kabupaten/kota (laki-laki, perempuan, total), total provinsi 8.467.432 | BPS, Sensus Penduduk 2020, tabel 1.7.2 (sensus.bps.go.id/topik/tabular/sp2020/1/7/2) | ✅ dibaca; jumlah L+P dan total provinsi sudah dicek konsisten |
+
+Luas wilayah dan jumlah kecamatan/desa belum dimasukkan karena tabel BPS-nya tidak bisa diambil dari lingkungan pengembangan.
+
+## Foto
+
+Semua foto berasal dari Wikimedia Commons dengan lisensi CC (CC0, CC BY, CC BY-SA) dan atribusi di situs. Foto arsip (Tropenmuseum, KITLV) diberi catatan bahwa keadaan sekarang bisa berbeda. Keterangan foto ditulis dari apa yang terlihat dan dari keterangan berkas. PALI belum punya foto karena Commons tidak memuat foto yang relevan.
+
 ## Arkeologi dan sejarah
 
 | Klaim | Sumber | Status |

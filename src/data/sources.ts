@@ -103,6 +103,7 @@ export const SOURCES = {
   kmsGuaHarimau: src('Bimas, I. S. Masa depan pelestarian: cagar budaya nasional Gua Harimau, OKU, Sumatera Selatan. Konferensi 2024 (DOI 10.55981/konpi.2024.37)', 'Balai Pelestarian Kebudayaan Wilayah VI / BRIN (CC BY-SA)', 'https://doi.org/10.55981/konpi.2024.37', 'Pemerintah / media publik'),
   mozaikGoaPutri: src('Hudaidah. Pola hunian manusia prasejarah di Goa Putri Padang Bindu, Kabupaten Ogan Komering Ulu. Mozaik Humaniora 21(1), 2021, hlm. 42–56', 'Universitas Sriwijaya / Universitas Airlangga (CC BY-SA)', 'https://doi.org/10.20473/mozaik.v21i1.22858', 'Akademik'),
   mongabayKopiPasemah: src('Lanskap kopi dan lestarinya peradaban megalitikum Pasemah (8 Maret 2021)', 'Mongabay Indonesia', 'https://mongabay.co.id/2021/03/08/lanskap-kopi-dan-lestarinya-peradaban-megalitikum-pasemah/', 'Pers'),
+  bpsSp2020: src('Jumlah penduduk menurut jenis kelamin dan kabupaten/kota, hasil Sensus Penduduk 2020 (tabel 1.7.2)', 'BPS (sensus.bps.go.id)', 'https://sensus.bps.go.id/topik/tabular/sp2020/1/7/2', 'Pemerintah / media publik'),
   gnfiBurgo: src('Burgo, makanan khas Palembang yang jadi salah satu Warisan Budaya Tak Benda Indonesia', 'Good News from Indonesia', 'https://www.goodnewsfromindonesia.id/2025/05/25/burgo-makanan-khas-palembang-yang-jadi-salah-satu-warisan-budaya-tak-benda-indonesia', 'Pers'),
   detikBurgo: src('Mengenal burgo makanan khas Palembang, lengkap resep adonan dan kuahnya', 'detikSumbagsel', 'https://www.detik.com/sumbagsel/kuliner/d-8120654/mengenal-burgo-makanan-khas-palembang-lengkap-resep-adonan-dan-kuahnya', 'Pers'),
   artsSongket: src('Woven Tales of Indonesia: Songket Palembang', 'Google Arts & Culture', 'https://artsandculture.google.com/story/woven-tales-of-indonesia-songket-palembang/pwUhhHL_VR8VOw', 'Lembaga warisan budaya'),
@@ -114,7 +115,7 @@ export type SourceId = keyof typeof SOURCES;
 export type Check = 'read' | 'partial' | 'unopened' | 'summary';
 
 /** Non-encyclopedia sources whose full text (or official record page) was opened and compared with the claims they support. */
-const READ = new Set<string>(['uu37_2003', 'uu8_2001', 'uu7_2001', 'uu1_2007', 'uu7_2013', 'uu16_2013', 'jbaSukendar', 'jvadPasemah', 'mongabayPasemah', 'unsriLimas', 'jpsRanau', 'unimedSriwijaya', 'setkabAmpera', 'artsSongket', 'gnfiBurgo', 'detikBurgo', 'jbaBumiayu', 'nwTingkip', 'mongabayUluRawas', 'kmsGuaHarimau', 'mozaikGoaPutri', 'mongabayKopiPasemah']);
+const READ = new Set<string>(['uu37_2003', 'uu8_2001', 'uu7_2001', 'uu1_2007', 'uu7_2013', 'uu16_2013', 'jbaSukendar', 'jvadPasemah', 'mongabayPasemah', 'unsriLimas', 'jpsRanau', 'unimedSriwijaya', 'setkabAmpera', 'artsSongket', 'gnfiBurgo', 'detikBurgo', 'jbaBumiayu', 'nwTingkip', 'mongabayUluRawas', 'kmsGuaHarimau', 'mozaikGoaPutri', 'mongabayKopiPasemah', 'bpsSp2020']);
 
 export const checkOf = (id: SourceId): Check => (READ.has(id) ? 'read' : 'partial');
 

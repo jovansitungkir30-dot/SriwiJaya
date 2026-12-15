@@ -14,8 +14,8 @@ const [west, south] = project([bounds.west, bounds.south]);
 const [east, north] = project([bounds.east, bounds.north]);
 export const EXTENT = { west, east, south, north };
 
-/** Scene units per metre of elevation. Relief is exaggerated about eleven times so that it can be read. */
-const RELIEF = 0.0004;
+/** Scene units per metre of elevation. Relief is exaggerated about twenty-five times so that it can be read. */
+const RELIEF = 0.0009;
 
 export interface TerrainData {
   satellite: Texture;

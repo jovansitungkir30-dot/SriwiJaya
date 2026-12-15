@@ -73,6 +73,8 @@ export const LANDMARKS: Record<string, Landmark> = {
     modelNote: 'Menara, geladak, dan kabel disederhanakan. Bandul pemberat dan bagian tengah yang dahulu dapat diangkat tidak digambarkan. Perahu dan tepi sungai hanyalah ilustrasi suasana.',
     facts: {
       history: [
+        fact('contemporary', 'Sensus Penduduk 2020 (BPS) mencatat 1.668.848 jiwa di kota ini: 837.031 laki-laki dan 831.817 perempuan.', 'bpsSp2020'),
+        
         fact('history', 'Jembatan Ampera menghubungkan Seberang Ulu dan Seberang Ilir yang dipisahkan Sungai Musi. Pembangunannya dimulai pada April 1962 setelah Presiden Soekarno menyetujuinya.', 'wAmpera'),
         fact('history', 'Sejak 1970 bagian tengahnya tidak lagi diangkat untuk memberi jalan kapal besar, dan bandul pemberatnya dibongkar pada 1990 karena dikhawatirkan membahayakan.', 'wAmpera'),
         fact('history', 'Sriwijaya adalah kedatuan bahari yang berpusat di Palembang pada sekitar abad ke-7 sampai ke-11. Bukti tertulis tertua mengenainya adalah Prasasti Kedukan Bukit, yang bertarikh 682.', 'wSriwijaya', 'wKedukan'),
@@ -118,6 +120,8 @@ export const LANDMARKS: Record<string, Landmark> = {
     modelNote: 'Lumpur, alur air, pohon bakau, dan burung disederhanakan. Jumlah akar dan bentuk burung tidak mengikuti spesies tertentu.',
     facts: {
       history: [
+        fact('contemporary', 'Sensus Penduduk 2020 (BPS) mencatat 836.914 jiwa di kabupaten ini: 429.859 laki-laki dan 407.055 perempuan.', 'bpsSp2020'),
+        
         fact('history', 'Kabupaten Banyuasin dibentuk lewat UU No. 6 Tahun 2002, dimekarkan dari Musi Banyuasin. Namanya berasal dari Sungai Banyuasin: banyu (air) dan asin, merujuk pada air sungai yang terasa asin terutama ke arah pantai.', 'wBanyuasin'),
         fact('history', 'Wilayah Banyuasin mengelilingi sekitar dua pertiga Kota Palembang, sehingga menjadi penyangga ibu kota provinsi.', 'wBanyuasin'),
       ],
@@ -144,6 +148,8 @@ export const LANDMARKS: Record<string, Landmark> = {
     modelNote: 'Danau, dermaga, dan pohon gelam disederhanakan. Pavilion dan perahu hanya ilustrasi; bentuk dermaga aslinya tidak diukur.',
     facts: {
       history: [
+        fact('contemporary', 'Sensus Penduduk 2020 (BPS) mencatat 769.348 jiwa di kabupaten ini: 396.310 laki-laki dan 373.038 perempuan.', 'bpsSp2020'),
+        
         fact('history', 'Pada masa kolonial wilayah ini termasuk onder afdeeling Komering Ilir dan Ogan Ilir di Keresidenan Palembang; di era kemerdekaan Keresidenan Palembang meliputi 26 marga. Setelah marga dibubarkan, wilayah dibagi menjadi kecamatan.', 'wOki'),
         fact('contemporary', 'OKI adalah kabupaten terluas di Sumatera Selatan dengan luas 17.075,71 km², didominasi dataran rendah dan rawa.', 'wOki'),
       ],
@@ -179,6 +185,8 @@ export const LANDMARKS: Record<string, Landmark> = {
     modelNote: 'Rumah panggung ini hanya sketsa suasana, bukan replika rumah Semende tertentu. Sumber kami belum memerinci bentuk rumahnya, jadi atap dan dinding adalah ilustrasi.',
     facts: {
       history: [
+        fact('contemporary', 'Sensus Penduduk 2020 (BPS) mencatat 612.900 jiwa di kabupaten ini: 312.953 laki-laki dan 299.947 perempuan.', 'bpsSp2020'),
+        
         fact('history', 'Nama Muara Enim berasal dari “muara” (pertemuan sungai) dan Sungai Enim yang membelah wilayah ini. Kabupaten ini dahulu bernama Lematang Ilir Ogan Tengah (LIOT).', 'wMuaraEnim'),
         fact('folklore', 'Menurut cerita rakyat “Asal Mula Berdirinya Semende”, para puyang masyarakat Semende adalah enam orang dari Pagaruyung dan satu dari Besemah. Ini cerita tutur, bukan catatan sejarah.', 'wMuaraEnim'),
         fact('history', 'Pada abad ke-13 disebutkan Islam diperkenalkan di Muara Enim, dan wilayah ini pernah berada di bawah Kesultanan Palembang.', 'wMuaraEnim'),
@@ -209,6 +217,8 @@ export const LANDMARKS: Record<string, Landmark> = {
     modelNote: 'Tiga arca di model ini adalah tafsir artistik bentuk-bentuk megalit Besemah (sikap condong ke depan, kaki ditekuk), bukan replika arca tertentu. Susunan dan ukurannya ilustratif.',
     facts: {
       history: [
+        fact('contemporary', 'Sensus Penduduk 2020 (BPS) mencatat 430.071 jiwa di kabupaten ini: 220.015 laki-laki dan 210.056 perempuan.', 'bpsSp2020'),
+        
         fact('history', 'Megalit Besemah pertama kali ditulis oleh L. Ullmann (Ulmann), dalam artikel tahun 1850 berjudul "Hindoebelden in de binnenlanden van Palembang". Ia dan peneliti lain menduganya peninggalan masa Hindu, tetapi Van der Hoop pada 1932 menyatakan usianya lebih tua. Penelitian dilanjutkan para arkeolog nasional dan Balai Arkeologi Palembang.', 'wMegalit', 'jbaSukendar'),
         fact('history', 'Survei Balai Arkeologi Palembang (1996) mencatat 19 lingkungan situs, sedangkan Van der Hoop (1930–1931) mencatat 22. Kawasan megalit Pasemah disebut seluas sekitar 80 km² (8.000 ha) dan membentang di Lahat, Pagar Alam, dan Empat Lawang.', 'wMegalit', 'jvadPasemah', 'mongabayPasemah'),
         fact('history', 'Kabupaten Lahat mengalami pemekaran: Kota Pagar Alam pada 2001 dan Kabupaten Empat Lawang pada 2007.', 'wLahat'),
@@ -241,6 +251,8 @@ export const LANDMARKS: Record<string, Landmark> = {
     modelNote: 'Deretan pohon karet, sungai, dan jembatan ini ilustrasi lanskap, bukan lokasi tertentu. Kami belum menemukan landmark budaya Musi Rawas yang terdokumentasi dengan baik.',
     facts: {
       history: [
+        fact('contemporary', 'Sensus Penduduk 2020 (BPS) mencatat 395.570 jiwa di kabupaten ini: 202.703 laki-laki dan 192.867 perempuan.', 'bpsSp2020'),
+        
         fact('history', 'Musi Rawas termasuk wilayah Keresidenan Palembang (1825–1966), yang dibentuk Belanda setelah Kesultanan Palembang jatuh.', 'wMusiRawas'),
         fact('history', 'Ibu kota kabupaten semula di Lubuklinggau, yang menjadi kota otonom pada 2001, lalu pindah ke Muara Beliti sejak 2005. Pada 2013 Musi Rawas Utara memisahkan diri.', 'wMusiRawas', 'wMuratara'),
         fact('history', 'Candi Bingin Jungut berada di Desa Bingin Jungut, Kecamatan Muara Kelingi, di tepi Sungai Musi pada ketinggian sekitar 47 m dpl. Situsnya terdiri atas dua lokasi (Bingin Jungut 1 dan 2) dan, bersama candi Tingkip dan Lesung Batu di hulu Sungai Musi, termasuk situs keagamaan masa lalu di kawasan ini.', 'nwTingkip'),
@@ -267,6 +279,8 @@ export const LANDMARKS: Record<string, Landmark> = {
     modelNote: 'Rumah panggung dan perahu adalah ilustrasi suasana tepi sungai, bukan rekaman Sekayu. Bentuk atap, warna, dan jumlah rumah dikarang untuk komposisi.',
     facts: {
       history: [
+        fact('contemporary', 'Sensus Penduduk 2020 (BPS) mencatat 622.206 jiwa di kabupaten ini: 320.561 laki-laki dan 301.645 perempuan.', 'bpsSp2020'),
+        
         fact('history', 'Pada awal kemerdekaan Musi Banyuasin terdiri atas dua kewedanaan di Keresidenan Palembang: Musi Ilir yang berkedudukan di Sekayu, dan Banyuasin.', 'wMuba'),
         fact('history', 'Kabupaten ini berluas ±14.265,96 km², bermotto “Serasan Sekate”, dan beribu kota di Sekayu.', 'wMuba'),
       ],
@@ -292,6 +306,8 @@ export const LANDMARKS: Record<string, Landmark> = {
     modelNote: 'Bukit karst, mulut gua, dan jembatan disederhanakan. Ini ilustrasi, bukan replika Gua Harimau, Gua Putri, atau gua tertentu.',
     facts: {
       history: [
+        fact('contemporary', 'Sensus Penduduk 2020 (BPS) mencatat 367.603 jiwa di kabupaten ini: 188.494 laki-laki dan 179.109 perempuan.', 'bpsSp2020'),
+        
         fact('history', 'Gua Harimau berada di Desa Padang Bindu, Kecamatan Semidang Aji, di perbukitan karst. Nilai pentingnya tersimpan dalam empat lapisan budaya, dari sekitar 22.000 tahun lalu hingga abad-abad awal Masehi (sekitar 164 ± 36 M di lapisan teratas).', 'kmsGuaHarimau'),
         fact('history', 'Gua Harimau ditetapkan sebagai Situs Cagar Budaya oleh Bupati OKU pada 2017 (Keputusan Bupati OKU Nomor 430/338A/XV/2017) dan sebagai cagar budaya peringkat nasional pada 2019 (Kepmendikbud No. 224/P/2019).', 'kmsGuaHarimau'),
         fact('history', 'Sedikitnya sepuluh gua dan ceruk lain di karst Padang Bindu, di antaranya Gua Putri dan Gua Selabe, dinilai berpotensi arkeologis serupa. Kajian BPCB Jambi pada 2014 mendasarinya.', 'kmsGuaHarimau'),
@@ -325,6 +341,8 @@ export const LANDMARKS: Record<string, Landmark> = {
     modelNote: 'Pintu air, bendungan, dan petak sawah digambarkan sangat sederhana. Ukuran dan bentuk bendungan asli tidak diukur.',
     facts: {
       history: [
+        fact('contemporary', 'Sensus Penduduk 2020 (BPS) mencatat 649.853 jiwa di kabupaten ini: 333.407 laki-laki dan 316.446 perempuan.', 'bpsSp2020'),
+        
         fact('history', 'Bendungan Perjaya dibangun pada 1991 untuk mendukung pertanian dan transmigrasi.', 'wOkuTimur'),
         fact('history', 'Warga Jawa terutama di Belitang membuka lahan pertanian melalui program transmigrasi sejak zaman kolonial Belanda.', 'wOkuTimur'),
       ],
@@ -350,6 +368,8 @@ export const LANDMARKS: Record<string, Landmark> = {
     modelNote: 'Danau, gunung, dan pulau digambar sederhana. Pondok di Pulau Marisa dan perahu hanyalah ilustrasi.',
     facts: {
       history: [
+        fact('contemporary', 'Sensus Penduduk 2020 (BPS) mencatat 408.981 jiwa di kabupaten ini: 212.333 laki-laki dan 196.648 perempuan.', 'bpsSp2020'),
+        
         fact('history', 'Kabupaten OKU Selatan dibentuk lewat UU No. 37 Tahun 2003 dan diresmikan pada 16 Januari 2004, dimekarkan dari Ogan Komering Ulu; ibu kotanya Muaradua. Undang-undangnya, UU No. 37 Tahun 2003, ditetapkan 18 Desember 2003 dan sekaligus membentuk OKU Timur dan Ogan Ilir.', 'wOkuSelatan', 'uu37_2003'),
         fact('history', 'Danau Ranau terbentuk oleh letusan besar yang melepaskan sedikitnya 150 km³ material vulkanik dan meruntuhkan ruang magma, membentuk cekungan kaldera.', 'wRanau'),
       ],
@@ -378,6 +398,8 @@ export const LANDMARKS: Record<string, Landmark> = {
     modelNote: 'Sawah, jalan layang, dan rumah panggung adalah ilustrasi umum, bukan lokasi tertentu.',
     facts: {
       history: [
+        fact('contemporary', 'Sensus Penduduk 2020 (BPS) mencatat 416.549 jiwa di kabupaten ini: 211.127 laki-laki dan 205.422 perempuan.', 'bpsSp2020'),
+        
         fact('history', 'Ogan Ilir dimekarkan dari Ogan Komering Ilir lewat UU No. 37 Tahun 2003 (ditetapkan 18 Desember 2003). Ibu kotanya Indralaya.', 'wOganIlir', 'uu37_2003'),
         fact('contemporary', 'Indralaya berjarak sekitar 31 km dari Palembang dan termasuk kawasan metropolitan Palembang Raya. Tol Palembang–Indralaya (Palindra) mempersingkat jarak, termasuk bagi mahasiswa Universitas Sriwijaya.', 'wIndralaya'),
       ],
@@ -403,6 +425,8 @@ export const LANDMARKS: Record<string, Landmark> = {
     modelNote: 'Air terjun bertingkat ini ilustrasi umum, bukan rupa Curug Tanjung Alam yang sebenarnya.',
     facts: {
       history: [
+        fact('contemporary', 'Sensus Penduduk 2020 (BPS) mencatat 333.622 jiwa di kabupaten ini: 171.711 laki-laki dan 161.911 perempuan.', 'bpsSp2020'),
+        
         fact('history', 'Dasar hukum Empat Lawang adalah UU No. 1 Tahun 2007 (ditetapkan 2 Januari 2007). Kabupaten ini diresmikan pada 20 April 2007 setelah RUU-nya disetujui DPR pada 8 Desember 2006, dimekarkan dari Lahat.', 'wEmpatLawang', 'uu1_2007'),
       ],
       traditions: [
@@ -431,6 +455,8 @@ export const LANDMARKS: Record<string, Landmark> = {
     modelNote: 'Pompa angguk, menara bor, dan tangki disederhanakan dan tidak menggambarkan fasilitas tertentu.',
     facts: {
       history: [
+        fact('contemporary', 'Sensus Penduduk 2020 (BPS) mencatat 194.900 jiwa di kabupaten ini: 98.434 laki-laki dan 96.466 perempuan.', 'bpsSp2020'),
+        
         fact('history', 'PALI adalah daerah otonom baru hasil pemekaran Muara Enim, ditetapkan 11 Januari 2013 lewat UU No. 7 Tahun 2013, beribu kota di Talang Ubi.', 'wPali', 'uu7_2013'),
         fact('history', 'Percandian Bumiayu berada di Desa Bumi Ayu, Kecamatan Tanah Abang. Saat artikel BRIN ditulis, lokasinya tercatat di Kabupaten Muara Enim; kecamatan itu kini termasuk PALI. Di Candi 1 ditemukan arca Siwa, Agastya, dan Nandi serta lempengan emas yang menyebut Dewi Prtiwi dan Dewa Agni, sehingga candi itu berlatar Hindu dan diduga berasal sekitar abad ke-8.', 'jbaBumiayu', 'wPali'),
         fact('interpretation', 'Peneliti memandang temuan di Bumiayu sebagai bukti adanya budaya lain di samping Sriwijaya, yang selama ini mendominasi sejarah lokal Sumatera Selatan.', 'jbaBumiayu'),
@@ -457,7 +483,9 @@ export const LANDMARKS: Record<string, Landmark> = {
     why: 'Sumber awal kami hanya memuat sejarah administratif Muratara; belakangan kami menambahkan kajian arkeologi candi Tingkip dan Lesung Batu di Rawas Ulu, yang belum dimodelkan. Untuk miniatur kami memilih Sungai Rawas, sungai besar yang tercatat di sistem Musi, sebagai penanda sementara dan menandainya terbatas.',
     modelNote: 'Jembatan gantung, rumah panggung, dan tepi sungai adalah ilustrasi umum, bukan lokasi di Muratara. Kami belum memiliki sumber tentang arsitektur setempat.',
     facts: {
-      history: [fact('history', 'Muratara dibentuk lewat UU No. 16 Tahun 2013 (ditetapkan 10 Juli 2013) dengan memisahkan diri dari Musi Rawas. Ibu kotanya berada di Kecamatan Rupit.', 'wMuratara', 'uu16_2013'),
+      history: [
+        fact('contemporary', 'Sensus Penduduk 2020 (BPS) mencatat 188.861 jiwa di kabupaten ini: 96.186 laki-laki dan 92.675 perempuan.', 'bpsSp2020'),
+        fact('history', 'Muratara dibentuk lewat UU No. 16 Tahun 2013 (ditetapkan 10 Juli 2013) dengan memisahkan diri dari Musi Rawas. Ibu kotanya berada di Kecamatan Rupit.', 'wMuratara', 'uu16_2013'),
         fact('history', 'Candi Tingkip dan Candi Lesung Batu berada di Kecamatan Rawas Ulu, di tepi Sungai Rawas. Artikel tahun 2017 menuliskannya di Kabupaten Musi Rawas; Rawas Ulu kini termasuk Muratara. Arca Buddha dari Tingkip diperkirakan berasal dari abad ke-8 karena gayanya mirip arca di Tuol Prah Theat, Thailand, dan mungkin buatan setempat.', 'nwTingkip', 'mongabayUluRawas'),
         fact('history', 'Mongabay melaporkan bahwa manusia sudah ada di lanskap Ulu Rawas sekitar 4.000 tahun lalu.', 'mongabayUluRawas'),
       ],
@@ -483,6 +511,8 @@ export const LANDMARKS: Record<string, Landmark> = {
     modelNote: 'Tanaman nanas dan pompa angguk digambar sederhana dan tidak menunjuk kebun tertentu.',
     facts: {
       history: [
+        fact('contemporary', 'Sensus Penduduk 2020 (BPS) mencatat 193.196 jiwa di kota ini: 97.197 laki-laki dan 95.999 perempuan.', 'bpsSp2020'),
+        
         fact('history', 'Prabumulih berstatus kota administratif di bawah Muara Enim lewat PP No. 18 Tahun 1982, lalu menjadi kota lewat UU No. 6 Tahun 2001. Nama Prabumulih diterangkan berarti “tanah yang meninggi”.', 'wPrabumulih'),
       ],
       culinary: [fact('contemporary', 'Nanas madu menjadi komoditas unggulan, dan nanas Prabumulih terkenal manis dengan pemasaran sampai ke Pulau Jawa.', 'wPrabumulih')],
@@ -508,6 +538,8 @@ export const LANDMARKS: Record<string, Landmark> = {
     modelNote: 'Kerucut gunung dan petak teh disederhanakan. Kawah, hutan, dan jalur pendakian tidak digambarkan secara akurat.',
     facts: {
       history: [
+        fact('contemporary', 'Sensus Penduduk 2020 (BPS) mencatat 143.844 jiwa di kota ini: 73.715 laki-laki dan 70.129 perempuan.', 'bpsSp2020'),
+        
         fact('history', 'Kota Pagar Alam dibentuk lewat UU No. 8 Tahun 2001 (ditetapkan 21 Juni 2001), sebelumnya kota administratif di bawah Lahat. Luasnya sekitar 633,66 km².', 'wPagarAlam', 'uu8_2001'),
         fact('history', 'Gunung Dempo (Besemah: Dimpu) berada di Pagar Alam; sumber menyebut tingginya 3.159 atau 3.178 mdpl, sedangkan sebagian laporan lain menyebut angka lebih rendah (sekitar 3.050 hingga 3.140 mdpl). Yang mana pun angkanya, ia tertinggi di Bukit Barisan wilayah ini.', 'wDempo', 'wMegalit'),
       ],
@@ -536,6 +568,8 @@ export const LANDMARKS: Record<string, Landmark> = {
     modelNote: 'Tebing bertingkat, tangga, dan pohon durian disederhanakan; jumlah tingkat tidak sama dengan aslinya.',
     facts: {
       history: [
+        fact('contemporary', 'Sensus Penduduk 2020 (BPS) mencatat 234.166 jiwa di kota ini: 118.042 laki-laki dan 116.124 perempuan.', 'bpsSp2020'),
+        
         fact('history', 'Lubuklinggau memperoleh status kota lewat UU No. 7 Tahun 2001 (ditetapkan 21 Juni 2001; judul undang-undangnya menulis "Lubuk Linggau"), diresmikan 17 Agustus 2001, dimekarkan dari Musi Rawas. Pada 1929 statusnya ibu kota Marga Sindang Kelingi Ilir.', 'wLubuklinggau', 'uu7_2001'),
         fact('history', 'Pada Agresi Belanda II (1947–1949), Lubuklinggau menjadi pusat komando tertinggi tentara Indonesia di Sumatra bagian selatan.', 'wLubuklinggau'),
         fact('history', 'Air Terjun Temam pertama kali dikenalkan Belanda pada 1920-an karena kawasan ini menjadi tempat liburan mereka.', 'wTemam'),

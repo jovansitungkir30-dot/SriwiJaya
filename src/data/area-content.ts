@@ -64,7 +64,7 @@ const topic = (title: string, text: string, link: string, ...sources: SourceId[]
 export const AREAS: Record<string, AreaContent> = {
   'kota-palembang': {
     lead: 'Kota di tepi Sungai Musi yang diyakini sebagai pusat Sriwijaya, lalu ibu kota kesultanan, dan kini ibu kota provinsi.',
-    people: people('Palembang dihuni masyarakat Melayu Palembang bersama komunitas Tionghoa, Arab, Jawa, dan banyak pendatang lain. Kesultanan Palembang disebut berpenduduk heterogen sejak awal.', 'wPalembang', 'wKesultanan'),
+    people: people('Palembang dihuni masyarakat Melayu Palembang bersama komunitas Tionghoa, Arab, Jawa, dan banyak pendatang lain. Kesultanan Palembang disebut berpenduduk heterogen sejak awal. Menurut Sensus Penduduk 2020 (BPS), penduduknya 1.668.848 jiwa (837.031 laki-laki, 831.817 perempuan).', 'wPalembang', 'wKesultanan', 'bpsSp2020'),
     identity: 'Sungai Musi membelah kota menjadi Ilir dan Ulu. Dari Sriwijaya sampai kesultanan, sungai ini menjadi jalan hidup kota, dan makanan, kain, serta seni pertunjukannya tumbuh dari sana.',
     terrain: ['Dataran rendah', 'Tepi Sungai Musi', 'Rawa dan tanah aluvial'],
     timeline: [
@@ -105,7 +105,7 @@ export const AREAS: Record<string, AreaContent> = {
 
   banyuasin: {
     lead: 'Kabupaten pesisir yang mengelilingi dua pertiga Kota Palembang, dengan mangrove Sembilang di tepi Selat Bangka.',
-    people: people('Penduduk asli adalah Melayu Banyuasin (Melayu Pesisir). Jawa, Madura, Bugis, dan Bali juga menetap di sini.', 'wBanyuasin'),
+    people: people('Penduduk asli adalah Melayu Banyuasin (Melayu Pesisir). Jawa, Madura, Bugis, dan Bali juga menetap di sini. Menurut Sensus Penduduk 2020 (BPS), penduduknya 836.914 jiwa (429.859 laki-laki, 407.055 perempuan).', 'wBanyuasin', 'bpsSp2020'),
     identity: 'Kabupaten penyangga Palembang di dataran rendah pesisir, bernama dari sungai berair asin.',
     terrain: ['Pesisir dan rawa', 'Hutan bakau', 'Dataran rendah'],
     timeline: [m('2002', 'Menjadi kabupaten', 'Dimekarkan dari Musi Banyuasin lewat UU No. 6 Tahun 2002.', 'history', 'wBanyuasin')],
@@ -117,7 +117,7 @@ export const AREAS: Record<string, AreaContent> = {
 
   oki: {
     lead: 'Kabupaten terluas di Sumatera Selatan, dari rawa dekat Palembang sampai pesisir timur, dengan tradisi pernikahan Midang yang meriah.',
-    people: people('Penduduk asli antara lain Melayu dan Melayu Penesak; suku Komering juga bermukim di sepanjang sungainya. Ada pula banyak pendatang.', 'wOki', 'wKomering'),
+    people: people('Penduduk asli antara lain Melayu dan Melayu Penesak; suku Komering juga bermukim di sepanjang sungainya. Ada pula banyak pendatang. Menurut Sensus Penduduk 2020 (BPS), penduduknya 769.348 jiwa (396.310 laki-laki, 373.038 perempuan).', 'wOki', 'wKomering', 'bpsSp2020'),
     identity: 'Dataran rawa luas dengan kehidupan sungai dan danau, serta adat pernikahan yang kaya istilah: midang, mulah, kungayan.',
     terrain: ['Dataran rendah', 'Rawa dan sungai', 'Pesisir timur'],
     timeline: [
@@ -138,7 +138,7 @@ export const AREAS: Record<string, AreaContent> = {
 
   'muara-enim': {
     lead: 'Pertemuan Sungai Enim dengan banyak sungai, dan rumah bagi masyarakat Semende yang menjaga adat tunggu tubang.',
-    people: people('Semende (terutama Semende Darat) adalah salah satu komunitas di sini. Sumber menyebut sebagian leluhur penduduk berasal dari Jawa dan Banten, dan cerita tutur Semende menyebut leluhur dari Pagaruyung dan Besemah.', 'wMuaraEnim', 'wSemende'),
+    people: people('Semende (terutama Semende Darat) adalah salah satu komunitas di sini. Sumber menyebut sebagian leluhur penduduk berasal dari Jawa dan Banten, dan cerita tutur Semende menyebut leluhur dari Pagaruyung dan Besemah. Menurut Sensus Penduduk 2020 (BPS), penduduknya 612.900 jiwa (312.953 laki-laki, 299.947 perempuan).', 'wMuaraEnim', 'wSemende', 'bpsSp2020'),
     identity: 'Kabupaten dengan jumlah tetangga terbanyak di Indonesia dan adat warisan yang unik: anak perempuan sulung sebagai penjaga harta keluarga.',
     terrain: ['Perbukitan dan dataran', 'Sungai Enim dan Lematang', 'Tambang batu bara'],
     timeline: [
@@ -153,7 +153,7 @@ export const AREAS: Record<string, AreaContent> = {
 
   lahat: {
     lead: 'Dataran tinggi Besemah dengan arca-arca batu andesit yang menjadi salah satu kumpulan megalit penting di Sumatra.',
-    people: people('Wilayah ini dihuni beberapa kelompok yang tercatat sebagai marga sejak 1830-an: Lematang, Besemah, Lintang, Gumai, Col, dan Kikim.', 'wLahat', 'wBesemah'),
+    people: people('Wilayah ini dihuni beberapa kelompok yang tercatat sebagai marga sejak 1830-an: Lematang, Besemah, Lintang, Gumai, Col, dan Kikim. Menurut Sensus Penduduk 2020 (BPS), penduduknya 430.071 jiwa (220.015 laki-laki, 210.056 perempuan).', 'wLahat', 'wBesemah', 'bpsSp2020'),
     identity: 'Tanah Besemah, tempat arca dan batu besar berdiri sejak masa lampau, dan kumpulan marga yang membentuk pemerintahan awalnya.',
     terrain: ['Dataran tinggi', 'Kaki Bukit Barisan', 'Batuan beku andesit'],
     timeline: [
@@ -172,7 +172,7 @@ export const AREAS: Record<string, AreaContent> = {
 
   'musi-rawas': {
     lead: 'Kabupaten perkebunan karet di utara provinsi, yang ibu kotanya sempat berpindah dari Lubuklinggau ke Muara Beliti.',
-    people: people('Susunan komunitas Musi Rawas belum kami riset dengan sumber yang cukup.', 'wMusiRawas'),
+    people: people('Susunan komunitas Musi Rawas belum kami riset dengan sumber yang cukup. Menurut Sensus Penduduk 2020 (BPS), penduduknya 395.570 jiwa (202.703 laki-laki, 192.867 perempuan).', 'wMusiRawas', 'bpsSp2020'),
     identity: 'Wilayah dengan ketinggian 25–1.000 m, dialiri Sungai Rawas, dengan ekonomi yang bertumpu pada perkebunan.',
     terrain: ['Dataran rendah sampai perbukitan', 'Aluvial dan podsolik', 'Perkebunan karet'],
     timeline: [
@@ -189,7 +189,7 @@ export const AREAS: Record<string, AreaContent> = {
 
   'musi-banyuasin': {
     lead: 'Kabupaten yang namanya berasal dari Sungai Musi dan Banyuasin, beribu kota di Sekayu dengan motto Serasan Sekate.',
-    people: people('Susunan komunitas Musi Banyuasin belum kami riset dengan sumber yang cukup.', 'wMuba'),
+    people: people('Susunan komunitas Musi Banyuasin belum kami riset dengan sumber yang cukup. Menurut Sensus Penduduk 2020 (BPS), penduduknya 622.206 jiwa (320.561 laki-laki, 301.645 perempuan).', 'wMuba', 'bpsSp2020'),
     identity: 'Wilayah di aliran Sungai Musi, dengan luas lebih dari 14 ribu km² di antara 103°–105° BT.',
     terrain: ['Dataran rendah', 'Sungai Musi dan anak sungai', 'Rawa'],
     timeline: [m('1945 – 1950', 'Dua kewedanaan', 'Pada awal kemerdekaan kabupaten terdiri atas Kewedanaan Musi Ilir (Sekayu) dan Kewedanaan Banyuasin, di bawah Keresidenan Palembang.', 'history', 'wMuba')],
@@ -201,7 +201,7 @@ export const AREAS: Record<string, AreaContent> = {
 
   oku: {
     lead: 'Kabupaten di pertemuan Sungai Ogan dan Komering, tempat masyarakat Ogan paling banyak bermukim.',
-    people: people('Suku Ogan paling banyak, bersama Komering, Daya, Tionghoa, Jawa, Minang, Batak, dan Bali. Kampung Jawa di Lubuk Rukam disinyalir sudah ada sejak 1556.', 'wOku', 'wOgan'),
+    people: people('Suku Ogan paling banyak, bersama Komering, Daya, Tionghoa, Jawa, Minang, Batak, dan Bali. Kampung Jawa di Lubuk Rukam disinyalir sudah ada sejak 1556. Menurut Sensus Penduduk 2020 (BPS), penduduknya 367.603 jiwa (188.494 laki-laki, 179.109 perempuan).', 'wOku', 'wOgan', 'bpsSp2020'),
     identity: 'Wilayah yang namanya diambil dari dua sungai, dan kota Baturaja yang dibelah Sungai Ogan dan Lengkayap.',
     terrain: ['Perbukitan kapur', 'Lembah sungai', 'Dataran Baturaja'],
     timeline: [
@@ -221,7 +221,7 @@ export const AREAS: Record<string, AreaContent> = {
 
   'oku-timur': {
     lead: 'Lumbung beras dengan bendungan dan sejarah transmigrasi Belitang, di tanah Komering.',
-    people: people('Suku Komering adalah salah satu suku asli. Banyak warga Jawa di Belitang dan sekitarnya hasil transmigrasi sejak masa kolonial.', 'wOkuTimur', 'wKomering'),
+    people: people('Suku Komering adalah salah satu suku asli. Banyak warga Jawa di Belitang dan sekitarnya hasil transmigrasi sejak masa kolonial. Menurut Sensus Penduduk 2020 (BPS), penduduknya 649.853 jiwa (333.407 laki-laki, 316.446 perempuan).', 'wOkuTimur', 'wKomering', 'bpsSp2020'),
     identity: 'Perpaduan tanah Komering dengan permukiman transmigran Jawa di dataran subur.',
     terrain: ['Dataran subur', 'Sawah beririgasi', 'Sungai Komering'],
     timeline: [m('1991', 'Bendungan Perjaya', 'Bendungan dibangun untuk mendukung pertanian dan transmigrasi.', 'history', 'wOkuTimur')],
@@ -233,7 +233,7 @@ export const AREAS: Record<string, AreaContent> = {
 
   'oku-selatan': {
     lead: 'Kabupaten di tepi Danau Ranau, danau vulkanik terbesar kedua di Sumatra.',
-    people: people('Penduduk meliputi komunitas Semende Lembak dan lainnya. Danau Ranau dibagi dengan Lampung Barat.', 'wOkuSelatan', 'wSemende', 'wRanau'),
+    people: people('Penduduk meliputi komunitas Semende Lembak dan lainnya. Danau Ranau dibagi dengan Lampung Barat. Menurut Sensus Penduduk 2020 (BPS), penduduknya 408.981 jiwa (212.333 laki-laki, 196.648 perempuan).', 'wOkuSelatan', 'wSemende', 'wRanau', 'bpsSp2020'),
     identity: 'Bentang alam kaldera dan pegunungan di kaki Bukit Barisan, dengan danau yang menjadi tujuan wisata dan olahraga.',
     terrain: ['Danau kaldera', 'Gunung api', 'Perbukitan'],
     timeline: [m('2003 – 2004', 'Menjadi kabupaten', 'Dibentuk lewat UU No. 37 Tahun 2003 dan diresmikan 16 Januari 2004, dimekarkan dari OKU.', 'history', 'wOkuSelatan')],
@@ -248,7 +248,7 @@ export const AREAS: Record<string, AreaContent> = {
 
   'ogan-ilir': {
     lead: 'Kabupaten dataran rendah di dekat Palembang, beribu kota di Indralaya.',
-    people: people('Suku Ogan bermukim di sepanjang Sungai Ogan, termasuk di Muara Kuang, Ogan Ilir.', 'wOgan'),
+    people: people('Suku Ogan bermukim di sepanjang Sungai Ogan, termasuk di Muara Kuang, Ogan Ilir. Menurut Sensus Penduduk 2020 (BPS), penduduknya 416.549 jiwa (211.127 laki-laki, 205.422 perempuan).', 'wOgan', 'bpsSp2020'),
     identity: 'Kabupaten penyangga Palembang Raya di jalur lintas timur Sumatra.',
     terrain: ['Dataran rendah', 'Rawa', 'Sungai Ogan'],
     timeline: [m('2003', 'Menjadi kabupaten', 'Dibentuk lewat UU No. 37 Tahun 2003 yang disahkan 18 Desember 2003, dimekarkan dari OKI.', 'history', 'wOganIlir')],
@@ -260,7 +260,7 @@ export const AREAS: Record<string, AreaContent> = {
 
   'empat-lawang': {
     lead: 'Kabupaten di barat provinsi dengan curug, pertemuan sungai, dan suku Lintang sebagai penduduk terbanyak.',
-    people: people('Suku Lintang (Jemo Lintang) sekitar 55%, bersama Pasemah, Saling, Musi, dan Kisam.', 'wEmpatLawang'),
+    people: people('Suku Lintang (Jemo Lintang) sekitar 55%, bersama Pasemah, Saling, Musi, dan Kisam. Menurut Sensus Penduduk 2020 (BPS), penduduknya 333.622 jiwa (171.711 laki-laki, 161.911 perempuan).', 'wEmpatLawang', 'bpsSp2020'),
     identity: 'Kabupaten pegunungan yang dimekarkan dari Lahat, dengan adat arak-arakan dikir dan makanan khas seperti kelicuk.',
     terrain: ['Pegunungan', 'Sungai dan curug', 'Lahan pertanian'],
     timeline: [
@@ -279,7 +279,7 @@ export const AREAS: Record<string, AreaContent> = {
 
   pali: {
     lead: 'Kabupaten penghasil minyak yang namanya terpanjang kedua di Indonesia.',
-    people: people('Susunan komunitas PALI belum kami riset dengan sumber yang cukup.', 'wPali'),
+    people: people('Susunan komunitas PALI belum kami riset dengan sumber yang cukup. Menurut Sensus Penduduk 2020 (BPS), penduduknya 194.900 jiwa (98.434 laki-laki, 96.466 perempuan).', 'wPali', 'bpsSp2020'),
     identity: 'Daerah di cekungan yang kaya minyak, ditambang sejak Hindia Belanda.',
     terrain: ['Dataran bergelombang', 'Lapangan minyak', 'Sungai Lematang'],
     timeline: [
@@ -297,7 +297,7 @@ export const AREAS: Record<string, AreaContent> = {
 
   muratara: {
     lead: 'Kabupaten termuda di antara kabupaten Sumatera Selatan, beribu kota di Rupit.',
-    people: people('Susunan komunitas Muratara belum kami riset dengan sumber yang cukup.', 'wMuratara'),
+    people: people('Susunan komunitas Muratara belum kami riset dengan sumber yang cukup. Menurut Sensus Penduduk 2020 (BPS), penduduknya 188.861 jiwa (96.186 laki-laki, 92.675 perempuan).', 'wMuratara', 'bpsSp2020'),
     identity: 'Wilayah di aliran Sungai Rawas dan Rupit, dua sungai besar kawasan Musi.',
     terrain: ['Dataran rendah', 'Sungai Rawas dan Rupit', 'Hutan'],
     timeline: [
@@ -315,7 +315,7 @@ export const AREAS: Record<string, AreaContent> = {
 
   'kota-prabumulih': {
     lead: 'Kota nanas dan kota minyak di tengah provinsi, bernama dari “tanah yang meninggi”.',
-    people: people('Susunan komunitas Prabumulih belum kami riset dengan sumber yang cukup.', 'wPrabumulih'),
+    people: people('Susunan komunitas Prabumulih belum kami riset dengan sumber yang cukup. Menurut Sensus Penduduk 2020 (BPS), penduduknya 193.196 jiwa (97.197 laki-laki, 95.999 perempuan).', 'wPrabumulih', 'bpsSp2020'),
     identity: 'Kota yang hidup dari kebun nanas madu dan lapangan migas.',
     terrain: ['Dataran bergelombang', 'Tanah subur', 'Tepi Sungai Lematang'],
     timeline: [m('1982 – 2001', 'Dari kota administratif ke kota', 'Berstatus kota administratif lewat PP No. 18 Tahun 1982, lalu menjadi kota lewat UU No. 6 Tahun 2001.', 'history', 'wPrabumulih')],
@@ -327,7 +327,7 @@ export const AREAS: Record<string, AreaContent> = {
 
   'kota-pagar-alam': {
     lead: 'Kota pegunungan di kaki Gunung Dempo, dikelilingi Bukit Barisan, di jantung wilayah budaya Besemah.',
-    people: people('Pagar Alam berada di tanah Besemah. Suku Basemah (Pasemah) mendiami sekitar Gunung Dempo dan beberapa kabupaten di sekitarnya.', 'wPagarAlam', 'wBesemah'),
+    people: people('Pagar Alam berada di tanah Besemah. Suku Basemah (Pasemah) mendiami sekitar Gunung Dempo dan beberapa kabupaten di sekitarnya. Menurut Sensus Penduduk 2020 (BPS), penduduknya 143.844 jiwa (73.715 laki-laki, 70.129 perempuan).', 'wPagarAlam', 'wBesemah', 'bpsSp2020'),
     identity: 'Pegunungan, kebun teh, dan situs purbakala dalam satu kota.',
     terrain: ['Pegunungan Bukit Barisan', 'Gunung api', 'Kebun teh'],
     timeline: [m('2001', 'Menjadi kota', 'Dibentuk lewat UU No. 8 Tahun 2001, sebelumnya kota administratif di bawah Lahat.', 'history', 'wPagarAlam')],
@@ -342,7 +342,7 @@ export const AREAS: Record<string, AreaContent> = {
 
   'kota-lubuklinggau': {
     lead: 'Kota persimpangan Lintas Tengah Sumatra, markas komando tentara pada 1947–1949, dan kota durian.',
-    people: people('Susunan komunitas Lubuklinggau belum kami riset dengan sumber yang cukup.', 'wLubuklinggau'),
+    people: people('Susunan komunitas Lubuklinggau belum kami riset dengan sumber yang cukup. Menurut Sensus Penduduk 2020 (BPS), penduduknya 234.166 jiwa (118.042 laki-laki, 116.124 perempuan).', 'wLubuklinggau', 'bpsSp2020'),
     identity: 'Kota transit dengan air terjun dan bukit yang dikunjungi sejak masa Belanda.',
     terrain: ['Perbukitan', 'Air terjun', 'Lintas Tengah Sumatra'],
     timeline: [
