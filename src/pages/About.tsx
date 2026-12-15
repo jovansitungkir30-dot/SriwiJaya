@@ -13,6 +13,7 @@ const MORE = [
   'Banyak materi berasal dari ensiklopedia dan pers. Status pemeriksaan tercantum di panel Sumber & Kredit.',
   'Kelengkapan materi tiap wilayah belum sama.',
   'Ukuran semua foto diubah dari berkas aslinya.',
+  'Karakter pemandu (perempuan berbusana adat Palembang) adalah ilustrasi yang dibuat dengan Gemini dan disediakan pemilik proyek. Ia bukan potret orang sungguhan, dan busananya adalah gambaran umum, bukan rekonstruksi satu pakaian adat tertentu.',
   'Sebagian foto memperlihatkan objek sejenis atau tempat lain. Baca keterangan di bawah foto.',
   'Delapan pilihan landmark masih lemah dasarnya dan diberi tanda “bukti terbatas”: Muara Enim, Musi Rawas, Musi Banyuasin, OKU, OKU Timur, Ogan Ilir, Empat Lawang, dan Muratara.',
   'Sumber utama adalah artikel Wikipedia berbahasa Indonesia yang sudah kami baca; semuanya perlu diverifikasi lebih lanjut dengan sumber akademik, instansi budaya, dan komunitas setempat.',
@@ -44,7 +45,7 @@ export default function About() {
               Atlas ini untuk belajar, bukan rujukan akhir. Setiap materi punya label dan sumber, dan koreksi dari komunitas setempat kami utamakan.
               <span aria-hidden="true" className="absolute top-1/2 -right-1.5 size-3 -translate-y-1/2 rotate-45 border-t border-r border-ivory/15 bg-forest-900" />
             </p>
-            <div className="mx-auto w-40 sm:w-48"><MascotStage pose="terima-kasih" /></div>
+            <div className="mx-auto w-40 sm:w-48"><MascotStage pose="salam" /></div>
           </div>
         </div>
         <div className="mt-6 flex flex-wrap gap-3">

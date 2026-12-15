@@ -122,7 +122,7 @@ export default function Home() {
               <a className="btn btn-line" href={href('/learn')}>Coba belajar</a>
             </div>
           </div>
-          <MascotStage pose="horas" className="max-w-[22rem] sm:max-w-[26rem]">
+          <MascotStage pose="senang" className="max-w-[22rem] sm:max-w-[26rem]">
             <StageChip value={String(ADMIN.length)} label="kabupaten dan kota" className="absolute top-[10%] -left-2 sm:-left-6" />
             <StageChip value={String(ARTIFACT_COUNT)} label="artefak 3D untuk diputar" className="absolute top-[44%] -right-2 sm:-right-8" />
             <StageChip value={String(JOURNEYS.length)} label="jalur belajar" className="absolute bottom-[4%] left-0 sm:-left-4" />

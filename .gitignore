@@ -3,3 +3,6 @@ dist/
 *.log
 .env*
 !.env.example
+
+# Source art (originals kept locally)
+Foto/

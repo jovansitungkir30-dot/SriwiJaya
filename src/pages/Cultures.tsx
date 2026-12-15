@@ -110,7 +110,7 @@ export default function Cultures({ params }: { params: URLSearchParams }) {
                 Ada {STORIES.length} cerita di sini. Sekarang kamu membaca <em className="not-italic font-semibold">{story.title}</em>. Lihat dulu labelnya: sejarah, legenda, atau tafsiran.
                 <span aria-hidden="true" className="absolute top-1/2 -right-1.5 size-3 -translate-y-1/2 rotate-45 border-t border-r border-ivory/15 bg-forest-900" />
               </p>
-              <div className="w-60"><MascotStage pose="menari" /></div>
+              <div className="w-60"><MascotStage pose="pempek" /></div>
             </div>
           </div>
           <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3 p-0">

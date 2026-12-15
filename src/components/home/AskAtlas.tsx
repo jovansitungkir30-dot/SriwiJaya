@@ -36,7 +36,7 @@ export default function AskAtlas() {
     <section className="bg-forest-900 py-16 sm:py-20" aria-labelledby="tanya-atlas">
       <div className="wrap grid items-center gap-8 lg:grid-cols-[1fr_1.4fr]">
         <div className="flex min-w-0 items-end gap-4 lg:block">
-          <Mascot pose="tunjuk" className="w-32 shrink-0 sm:w-52 lg:mx-auto lg:w-72" />
+          <Mascot pose="tanya" className="w-32 shrink-0 sm:w-52 lg:mx-auto lg:w-72" />
           <div className="lg:mt-4 lg:text-center">
             <p className="eyebrow text-terracotta-400">Asisten belajar</p>
             <h2 id="tanya-atlas" className="display mt-1 mb-0">Tanya Atlas</h2>

@@ -106,7 +106,7 @@ export default function Gallery() {
               Pilih satu karya, lalu baca ceritanya. {GALLERY.length - state.visited.gallery.length > 0 ? `Masih ada ${GALLERY.length - state.visited.gallery.length} karya yang belum kamu buka.` : 'Semua karya sudah kamu lihat.'}
               <span aria-hidden="true" className="absolute top-1/2 -right-1.5 size-3 -translate-y-1/2 rotate-45 border-t border-r border-ivory/15 bg-forest-900" />
             </p>
-            <div className="w-52"><MascotStage pose="terima-kasih" /></div>
+            <div className="w-52"><MascotStage pose="ampera" /></div>
           </div>
         </div>
         <div className="mt-7 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Ruang galeri">

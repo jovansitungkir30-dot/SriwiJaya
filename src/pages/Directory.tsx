@@ -1,6 +1,6 @@
 /** Every area as a readable index: the way in that needs neither the map nor 3D. */
 import { useEffect, useState } from 'react';
-import { MascotStage } from '../components/Mascot';
+import Mascot, { MascotStage } from '../components/Mascot';
 import ExplorationProgress from '../components/region/ExplorationProgress';
 import { ADMIN } from '../data/atlas';
 import { LANDMARKS } from '../data/landmarks';
@@ -66,6 +66,7 @@ export default function Directory({ params, unknown = false }: { params: URLSear
         <p className="mt-3 mb-0 max-w-[68ch] text-sm">{theme ? `${theme.about} ` : ''}Jalur menunjukkan wilayah yang sudah punya materi di atlas ini. Itu tidak berarti budayanya hanya ada di sana, atau tidak ada di wilayah lain.</p>
 
         <p className="mt-6 mb-0 font-semibold" role="status">{matches.length} dari {ADMIN.length} wilayah ditampilkan</p>
+        {!matches.length && <Mascot pose="tanya" className="mt-4 w-32" />}
         {!matches.length && <button type="button" className="btn btn-terra mt-3" onClick={() => { setQuery(''); go('/wilayah'); }}>Hapus pencarian dan jalur</button>}
 
         {ZONES.map((zone) => {

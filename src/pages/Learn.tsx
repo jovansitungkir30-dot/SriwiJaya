@@ -125,7 +125,7 @@ export default function Learn({ params }: { params: URLSearchParams }) {
                 <StageChip value={`${games.done}/${games.total}`} label="permainan Arena" />
                 <StageChip value={`${modul.done}/${modul.total}`} label="modul lulus" />
               </div>
-              <div className="w-56"><MascotStage pose="baca" /></div>
+              <div className="w-56"><MascotStage pose="tanya" /></div>
             </div>
           </div>
         )}

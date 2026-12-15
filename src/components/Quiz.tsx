@@ -36,7 +36,7 @@ export default function Quiz({ module }: { module: Module }) {
     const passed = pct >= PASS_MARK;
     return (
       <div role="status">
-        {passed && <Mascot pose="yeay" className="anim-pop float-right -mt-2 ml-4 h-28 w-auto sm:h-36" />}
+        <Mascot pose={passed ? 'yeay' : 'tanya'} className={`${passed ? 'anim-pop ' : ''}float-right -mt-2 ml-4 h-28 w-auto sm:h-36`} />
         <h3 className="mt-0 mb-2 text-3xl">Anda benar {right} dari {total} ({pct}%)</h3>
         <p className="text-lg">{passed ? `Lulus. Lencana “${module.badge}” jadi milik Anda.` : 'Belum lulus. Pelajari catatan di bawah lalu coba lagi.'}</p>
         <ol className="space-y-3 pl-5">

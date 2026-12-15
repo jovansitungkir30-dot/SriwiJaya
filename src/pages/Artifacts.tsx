@@ -54,7 +54,7 @@ function Viewer({ requested }: { requested: string | null }) {
           <SectionHead as="h1" title="Artefak budaya 3D">
             Model disederhanakan, bukan replika.
           </SectionHead>
-          <div className="hidden w-52 lg:block"><MascotStage pose="ulos" /></div>
+          <div className="hidden w-52 lg:block"><MascotStage pose="songket" /></div>
         </div>
         <div className="mt-8 flex gap-2 overflow-x-auto pb-3" role="group" aria-label="Pilih artefak">
           {ARTIFACTS.map((a) => (
