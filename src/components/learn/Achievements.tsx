@@ -73,7 +73,7 @@ export default function Achievements() {
               <h3 className="mt-3 text-3xl sm:text-4xl">Sertifikat Penyelesaian</h3>
               <p>Dengan ini dicatat bahwa</p>
               <p className="font-display text-3xl break-words text-terracotta-700">{state.name.trim() || 'Nama Anda'}</p>
-              <p>telah lulus seluruh {MODULES.length} modul belajar tentang warisan budaya Sumatera Utara.</p>
+              <p>telah lulus seluruh {MODULES.length} modul belajar tentang warisan budaya Sumatera Selatan.</p>
               <div className="weave mx-auto my-4 w-60" />
               <p className="mb-0 text-xs">Catatan belajar mandiri · {points} poin · Bukan kualifikasi terakreditasi.</p>
             </div>

@@ -8,7 +8,7 @@ import bounds from '../data/geo/terrain.json';
 import { DISTRICTS, type District } from '../data/atlas';
 import { project } from './geo';
 
-export const TERRAIN_CREDIT = 'Citra: Sentinel-2 cloudless 2016, s2maps.eu oleh EOX (memuat data Copernicus Sentinel 2016 & 2017 yang dimodifikasi), CC BY 4.0 · Ketinggian: AWS Terrain Tiles (Mapzen; SRTM, USGS) · Batas: geoBoundaries/BPS, CC BY 3.0 IGO';
+export const TERRAIN_CREDIT = 'Citra: Sentinel-2 cloudless 2018, s2maps.eu oleh EOX (memuat data Copernicus Sentinel yang dimodifikasi), CC BY 4.0 · Ketinggian: Mapterhorn (mapterhorn.com; sumber data elevasi terbuka sebagaimana dicantumkan di sana) · Batas: geoBoundaries/BPS, CC BY 3.0 IGO';
 
 const [west, south] = project([bounds.west, bounds.south]);
 const [east, north] = project([bounds.east, bounds.north]);

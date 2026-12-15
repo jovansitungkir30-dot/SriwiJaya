@@ -4,15 +4,12 @@
  */
 import { ARTIFACTS, type ModelId } from './artifacts';
 import { FOODS, type FoodId } from './heritage';
-import { INSTRUMENTS, type Instrument } from './instruments';
 import { LANDMARKS } from './landmarks';
-import { MODULES } from './modules';
 import { AREA_PHOTOS, HERITAGE_PHOTOS, type MediaItem } from './media';
 import type { SourceId } from './sources';
 
 export type ExhibitModel =
   | { kind: 'artifact'; id: ModelId }
-  | { kind: 'instrument'; id: Instrument['id'] }
   | { kind: 'mini'; area: string }
   | { kind: 'dish'; food: FoodId };
 
@@ -81,11 +78,6 @@ const artefact = (id: ModelId, rest: Omit<Exhibit, 'id' | 'name' | 'model' | 'in
   };
 };
 
-const instrument = (id: Instrument['id'], rest: Omit<Exhibit, 'id' | 'name' | 'model' | 'info' | 'sources' | 'tag'>): Exhibit => {
-  const i = INSTRUMENTS.find((x) => x.id === id)!;
-  return { id, name: i.name, model: { kind: 'instrument', id }, info: `${i.how} ${i.context}`, sources: i.sources, tag: i.name, ...rest };
-};
-
 const dish = (food: FoodId, rest: Omit<Exhibit, 'id' | 'name' | 'model' | 'info' | 'sources' | 'photo'>): Exhibit => ({
   id: food, name: FOODS[food].name, model: { kind: 'dish', food }, info: FOODS[food].about, sources: FOODS[food].sources, photo: HERITAGE_PHOTOS[food], ...rest,
 });
@@ -98,237 +90,128 @@ const miniature = (area: string, rest: Omit<Exhibit, 'id' | 'name' | 'model' | '
 
 export const TOPICS: Topic[] = [
   {
-    id: 'arsitektur', title: 'Rumah Adat', room: 'Halaman Rumah Adat', theme: 'halaman', badge: 'Penjelajah Arsitektur Tradisional',
-    intro: 'Empat bangunan adat dari komunitas yang berbeda.',
-    goals: ['Membedakan bentuk atap rumah Toba, Karo, dan Nias', 'Mengenali fungsi tiang dan penopang', 'Menghubungkan bangunan dengan komunitasnya'],
-    matching: 'Seret nama ke bangunannya.', namesWhileMatching: false,
-    note: 'Model disederhanakan dan bukan replika. Bangunan-bangunan ini tidak berada di satu tempat yang sama.',
-    exhibits: [
-      artefact('rumah-bolon', {
-        name: 'Rumah Bolon (Batak Toba)', tag: 'Rumah Bolon (Batak Toba)',
-        look: 'Rumah panggung dengan atap pelana yang melandai di tengah dan naik di kedua ujung.',
-        clue: 'Cari rumah yang bubungan atapnya melengkung seperti pelana.', ask: 'Rumah mana yang dikenal sebagai rumah panggung Batak Toba?',
-        hint: 'Perhatikan garis bubungan paling atas: mana yang melandai di tengah lalu naik ke kedua ujung?',
-        praise: 'Bubungan yang melandai di tengah dan ujung atap yang menjorok adalah ciri arsitektur Batak Toba yang dikenal.',
-        mini: mini('Apa yang mengangkat lantai hunian rumah ini?', ['Tiang kayu', 'Gundukan tanah', 'Dinding batu'], 'Lantai hunian ditinggikan dari tanah dengan tiang kayu.', 'Lihat ruang kosong di bawah lantai.'),
-        claim: { text: 'Bubungan atap rumah ini rata dari ujung ke ujung.', truth: false, why: 'Bubungannya melengkung: melandai di tengah dan naik ke kedua ujung.' },
-      }),
-      artefact('siwaluh-jabu', {
-        name: 'Siwaluh Jabu (Karo)', tag: 'Siwaluh Jabu (Karo)',
-        look: 'Rumah besar berteras dengan atap tinggi yang bersusun beberapa lapis.',
-        clue: 'Cari rumah besar yang atapnya bersusun berlapis.', ask: 'Rumah mana yang secara tradisi dihuni bersama oleh delapan rumah tangga?',
-        hint: 'Cari atap yang terlihat bertingkat, dengan teras di depan pintunya.',
-        praise: 'Secara tradisi, delapan rumah tangga berbagi siwaluh jabu pada tempat yang ditentukan adat.',
-        mini: mini('Menurut kajian tahun 2020 di Lingga, bagaimana penempatan delapan rumah tangga itu sekarang?', ['Sudah tidak dijalankan', 'Masih berlaku di semua rumah', 'Baru mulai diterapkan'], 'Kajian itu menemukan penempatan menurut adat sudah tidak dijalankan di Lingga.', 'Adat bisa berubah mengikuti zaman.'),
-        claim: { text: 'Rumah ini dari awal dirancang hanya untuk satu keluarga kecil.', truth: false, why: 'Secara tradisi beberapa rumah tangga tinggal di bawah satu atap.' },
-      }),
-      artefact('omo-sebua', {
-        name: 'Omo Sebua (Nias)', tag: 'Omo Sebua (Nias)',
-        look: 'Rumah dengan atap sangat tinggi dan curam, di atas tiang besar dan kayu penopang menyilang.',
-        clue: 'Cari rumah pemimpin dengan atap paling tinggi dan curam.', ask: 'Bangunan mana yang merupakan rumah besar para pemimpin di Nias?',
-        hint: 'Bandingkan tinggi atap, lalu lihat kayu miring yang menyilang di antara tiang.',
-        praise: 'Omo sebua adalah rumah besar para pemimpin, dengan atap curam di atas tiang kayu yang sangat besar.',
-        mini: mini('Apa gunanya kayu miring yang menyilang di antara tiang?', ['Membantu bangunan merespons guncangan', 'Menjadi tangga masuk', 'Menjemur hasil panen'], 'Kayu tegak dan miring bekerja bersama sehingga bangunan dapat merespons guncangan.', 'Pikirkan apa yang terjadi saat tanah bergoyang.'),
-        claim: { text: 'Struktur kayu rumah ini disambung tanpa mengandalkan paku.', truth: true, why: 'Tiang kayu keras yang berat dan bagian strukturnya disambung tanpa mengandalkan paku.' },
-      }),
-      miniature('mandailing-natal', {
-        sources: MODULES.find((m) => m.id === 'architecture')!.sources,
-        name: 'Bagas Godang (Mandailing)', tag: 'Bagas Godang (Mandailing)',
-        info: 'Bagas Godang adalah rumah raja adat Mandailing. Di kampung Mandailing, rumah raja, balai terbuka, dan halaman punya peran sosial yang berbeda.',
-        look: 'Kompleks kecil: rumah besar bersama balai terbuka dan deretan gendang di halaman.',
-        clue: 'Cari rumah raja adat yang punya balai dan gendang di dekatnya.', ask: 'Mana yang memperlihatkan rumah raja adat Mandailing?',
-        hint: 'Yang ini bukan hanya satu rumah. Cari bangunan lain dan gendang di sekitarnya.',
-        praise: 'Rumah raja, balai terbuka, dan halaman bersama-sama membentuk ruang sosial kampung Mandailing.',
-        mini: mini('Di kampung Mandailing, bagaimana peran rumah raja, balai, dan halaman?', ['Masing-masing punya peran sosial berbeda', 'Semuanya hanya gudang', 'Fungsinya persis sama'], 'Ketiganya punya peran sosial yang berbeda.', 'Ruang yang berbeda dipakai untuk urusan yang berbeda.'),
-        claim: { text: 'Bagas Godang adalah rumah raja adat.', truth: true, why: 'Bagas Godang dikenal sebagai rumah raja adat Mandailing.' },
-      }),
-    ],
-  },
-  {
-    id: 'bunyi', title: 'Alat Musik', room: 'Panggung Bunyi', theme: 'panggung', badge: 'Penjelajah Alat Musik Budaya',
-    intro: 'Enam alat musik dari Toba, Mandailing, Simalungun, dan Nias.',
-    goals: ['Mengenali bentuk tiap alat', 'Membedakan cara memainkan: dipukul atau dipetik', 'Menghubungkan alat dengan komunitasnya'],
-    matching: 'Seret nama ke alat musiknya.', namesWhileMatching: false,
-    note: 'Bunyi disintesis komputer, bukan rekaman alat asli. Nada dan ukuran model bersifat ilustratif.',
-    exhibits: [
-      instrument('gordang', {
-        look: 'Deretan sembilan gendang bertingkat ukuran di atas rak miring.',
-        clue: 'Cari ansambel sembilan gendang.', ask: 'Alat mana yang berasal dari Mandailing dan terdiri atas sembilan gendang?',
-        hint: 'Hitung gendangnya. Ukurannya bertingkat.', praise: 'Gordang Sambilan: sembilan gendang bertingkat dari Mandailing, dengan penggunaan yang diatur adat.',
-        mini: mini('Apa pengaruh ukuran gendang terhadap nadanya?', ['Makin besar, makin rendah', 'Makin besar, makin tinggi', 'Ukuran tidak berpengaruh'], 'Makin besar gendang, makin rendah nadanya.', 'Ketuk gendang kecil lalu gendang besar.'),
-        claim: { text: 'Dahulu Gordang Sambilan hanya dimainkan pada acara sakral.', truth: true, why: 'Kini juga terdengar pada pernikahan, penyambutan tamu, dan hari besar, tetap diatur adat.' },
-      }),
-      instrument('taganing', {
-        look: 'Lima gendang berbeda ukuran yang tergantung berderet.',
-        clue: 'Cari rangkaian lima gendang yang bisa membawakan melodi.', ask: 'Alat mana yang membawa melodi dan memberi aba-aba dalam ansambel gondang Toba?',
-        hint: 'Cari gendang juga, tetapi jumlahnya lima.', praise: 'Taganing membawa melodi dan memberi aba-aba kepada pemusik lain.',
-        mini: mini('Dengan apa taganing dipukul?', ['Dua stik (palu-palu)', 'Bilah bambu panjang', 'Telapak kaki'], 'Kulit gendang dipukul dengan dua stik.', 'Namanya palu-palu.'),
-        claim: { text: 'Taganing hanya menjaga ketukan dan tidak pernah membawakan melodi.', truth: false, why: 'Berbeda dari gordang, taganing justru membawa melodi.' },
-      }),
-      instrument('garantung', {
-        look: 'Bilah-bilah kayu berderet di atas kotak, dengan sebuah tangkai di ujungnya.',
-        clue: 'Cari xilofon kayu.', ask: 'Alat mana yang bernada dari bilah kayu?',
-        hint: 'Cari yang bilahnya terbuat dari kayu, bukan kulit atau logam.', praise: 'Garantung adalah xilofon kayu yang dikenal di Batak Toba dan Simalungun.',
-        mini: mini('Selain bilah, bagian apa yang juga dipukul saat memainkan garantung?', ['Tangkainya', 'Kaki raknya', 'Lantai di bawahnya'], 'Tangan kiri juga memukul tangkai untuk bunyi pendek pengisi ritme.', 'Lihat bagian yang menonjol di ujung kotak.'),
-        claim: { text: 'Garantung termasuk alat musik petik.', truth: false, why: 'Bilah kayunya dipukul dengan dua pemukul.' },
-      }),
-      instrument('hasapi', {
-        look: 'Alat berleher panjang dengan dua senar.',
-        clue: 'Cari alat musik yang dipetik.', ask: 'Alat mana yang bunyinya lahir dari dua senar yang dipetik?',
-        hint: 'Cari yang punya senar.', praise: 'Hasapi adalah lute petik dua senar, instrumen utama ansambel gondang hasapi.',
-        mini: mini('Berapa jumlah senar hasapi?', ['Dua', 'Empat', 'Enam'], 'Hasapi punya dua senar.', 'Hitung senar pada model.'),
-        claim: { text: 'Hasapi ende membawa melodi, sedangkan hasapi doal menjaga ritme.', truth: true, why: 'Hasapi doal sedikit lebih besar dan menjaga ritme.' },
-      }),
-      instrument('aramba', {
-        look: 'Satu gong besar bertonjolan yang digantung pada palang.',
-        clue: 'Cari gong gantung dari Nias.', ask: 'Alat mana yang berupa gong dan juga dipakai sebagai alat komunikasi di Nias?',
-        hint: 'Cari benda logam bundar yang tergantung.', praise: 'Aramba dipakai untuk komunikasi dan mengiringi kegiatan seperti pesta dan pernikahan.',
-        mini: mini('Bagian mana yang umumnya dipukul?', ['Tonjolan di tengah', 'Tali gantungnya', 'Tiang rangkanya'], 'Umumnya tonjolan tengah; bagian sisi menghasilkan bunyi lain.', 'Coba ketuk dua tempat dan dengarkan bedanya.'),
-        claim: { text: 'Asal-usul aramba sudah disepakati semua sumber.', truth: false, why: 'Asal-usulnya masih diperdebatkan.' },
-      }),
-      instrument('gondra', {
-        look: 'Gendang besar berbentuk tong yang digantung setinggi badan pada tiang.',
-        clue: 'Cari gendang dua sisi yang digantung pada tiang tinggi.', ask: 'Alat mana yang dipukul dengan dua bilah bambu tipis bernama bözibözi?',
-        hint: 'Cari satu gendang besar yang tergantung.', praise: 'Göndra dipukul dengan bözibözi göndra dan mengiringi aramba, antara lain pada pesta owasa.',
-        mini: mini('Bagaimana posisi pemain göndra?', ['Berdiri, karena gendang digantung tinggi', 'Berbaring di bawahnya', 'Duduk memangkunya'], 'Gendang digantung sekitar setinggi badan sehingga pemain memukul sambil berdiri.', 'Perhatikan tinggi tiangnya.'),
-        claim: { text: 'Göndra biasanya mengiringi aramba.', truth: true, why: 'Keduanya dimainkan bersama, antara lain pada pesta owasa dan pernikahan.' },
-      }),
-    ],
-  },
-  {
-    id: 'pamer', title: 'Benda Budaya', room: 'Ruang Pamer Benda', theme: 'pamer', badge: 'Detektif Warisan',
-    intro: 'Empat benda budaya beserta konteksnya.',
-    goals: ['Mengenali benda dari bentuknya', 'Memahami konteks pemakaiannya', 'Membedakan fakta dari rancangan model'],
+    id: 'arsitektur', title: 'Rumah dan Benda Budaya', room: 'Ruang Pamer Palembang dan Besemah', theme: 'pamer', badge: 'Detektif Warisan',
+    intro: 'Empat benda dari Palembang dan dataran tinggi Besemah, beserta konteksnya.',
+    goals: ['Mengenali benda dari bentuknya', 'Memahami konteks pemakaiannya', 'Membedakan fakta dari penafsiran dan dari rancangan model'],
     matching: 'Seret nama ke bendanya.', namesWhileMatching: false,
-    note: 'Pola kain dan ornamen pada model adalah rancangan sendiri, bukan salinan motif asli.',
+    note: 'Semua model disederhanakan dan bukan replika. Pola kain dan garis pada prasasti adalah rancangan sendiri, bukan motif atau aksara asli.',
     exhibits: [
-      artefact('ulos', {
-        name: 'Kain ulos', tag: 'Kain ulos',
-        look: 'Selembar kain bergaris yang dibentang, berumbai di kedua tepinya.',
-        clue: 'Cari kain tenun.', ask: 'Benda mana yang pemberiannya dapat mengungkapkan berkat dan kasih sayang?',
-        hint: 'Cari benda yang lentur dan berumbai.', praise: 'Memberikan ulos dapat mengungkapkan berkat dan kasih sayang dalam hubungan kekerabatan.',
-        mini: mini('Apa yang terjadi dengan kerajinan menenun ulos sekarang?', ['Masih dikerjakan di kawasan Toba', 'Sudah punah', 'Digantikan sepenuhnya oleh cetakan'], 'Menenun ulos masih menjadi kerajinan yang hidup di kawasan Toba.', 'Kerajinan ini belum hilang.'),
-        claim: { text: 'Garis pada model ini adalah salinan satu jenis ulos tertentu.', truth: false, why: 'Garisnya rancangan sendiri. Nama dan rancangan ulos asli sebaiknya dipelajari dari penenun.' },
+      artefact('rumah-limas', {
+        name: 'Rumah Limas', tag: 'Rumah Limas',
+        look: 'Rumah panggung dengan atap berbentuk limas dan lantai yang bertingkat.',
+        clue: 'Cari rumah panggung beratap limas.', ask: 'Rumah mana yang dikenal sebagai Rumah Limas atau Rumah Bari?',
+        hint: 'Lihat atapnya: bentuknya seperti piramida bersegi, bukan pelana.',
+        praise: 'Rumah Limas adalah rumah panggung beratap limas dengan lantai bertingkat.',
+        mini: mini('Di mana tamu biasanya diterima di Rumah Limas?', ['Di teras atau lantai kedua', 'Di lantai tertinggi', 'Di bawah rumah'], 'Tamu biasanya diterima di teras atau lantai kedua.', 'Bagian bertingkat dipakai untuk keluarga.'),
+        claim: { text: 'Atap Rumah Limas berbentuk pelana yang melengkung.', truth: false, why: 'Atapnya berbentuk limas, yaitu piramida bersegi.' },
       }),
-      artefact('sigale-gale', {
-        name: 'Boneka Sigale-gale', tag: 'Boneka Sigale-gale',
-        look: 'Sosok kayu menyerupai manusia yang berdiri di atas peti.',
-        clue: 'Cari boneka kayu dari Samosir.', ask: 'Benda mana yang dikaitkan dengan upacara kematian bagi orang terpandang yang meninggal tanpa keturunan?',
-        hint: 'Cari sosok yang menyerupai manusia.', praise: 'Sigale-gale terkait dengan upacara papurpur sapata. Latar ini patut dihormati saat ditampilkan.',
-        mini: mini('Apa nama upacara yang dikaitkan dengan Sigale-gale?', ['Papurpur sapata', 'Kerja tahun', 'Famahar'], 'Sumber mengaitkannya dengan upacara kematian papurpur sapata.', 'Namanya terdiri atas dua kata.'),
-        claim: { text: 'Sejak awal Sigale-gale dibuat hanya sebagai hiburan wisata.', truth: false, why: 'Latarnya upacara kematian. Baru belakangan dikenal luas oleh wisatawan.' },
+      artefact('arca-megalit', {
+        name: 'Arca megalit Besemah', tag: 'Arca megalit Besemah',
+        look: 'Sosok batu besar yang membulat dengan kepala dan lengan yang disederhanakan.',
+        clue: 'Cari sosok batu dari dataran tinggi.', ask: 'Benda mana yang dipahat dari batuan andesit di dataran tinggi Besemah?',
+        hint: 'Cari yang berupa sosok batu berkepala bulat.', praise: 'Patung megalitik Besemah dipahat dari batuan andesit.',
+        mini: mini('Bagaimana tafsir “arwah leluhur” sebaiknya dipahami?', ['Sebagai penafsiran peneliti', 'Sebagai fakta pasti', 'Sebagai tulisan pada arca'], 'Peneliti menafsirkannya demikian; itu bukan fakta pasti.', 'Pikirkan siapa yang mengusulkannya.'),
+        claim: { text: 'Sedikitnya 19 situs megalitik Besemah tercatat pada 1996.', truth: true, why: 'Survei 1996 mencatat sedikitnya 19 situs pada sekitar 80 km².' },
       }),
-      artefact('gorga', {
-        name: 'Panel ornamen', tag: 'Panel ornamen',
-        look: 'Panel persegi dengan bentuk geometris merah, putih, dan hitam.',
-        clue: 'Cari panel dengan tiga warna.', ask: 'Benda mana yang memakai tiga warna yang lazim dikaitkan dengan gorga?',
-        hint: 'Cari bidang datar berhias.', praise: 'Merah, putih, dan hitam lazim dikaitkan dengan gorga Batak Toba.',
-        mini: mini('Mengapa panel ini tidak meniru motif gorga asli?', ['Agar tidak mengarang motif lalu memberinya makna', 'Karena gorga tidak punya motif', 'Karena warnanya dilarang'], 'Meniru motif lalu memberinya makna tanpa sumber akan menyesatkan.', 'Pikirkan soal kejujuran informasi.'),
-        claim: { text: 'Setiap motif pada panel model ini punya makna adat yang pasti.', truth: false, why: 'Panel ini rancangan sendiri dan tidak mengklaim makna simbolis apa pun.' },
+      artefact('prasasti', {
+        name: 'Batu prasasti', tag: 'Batu prasasti',
+        look: 'Lempeng batu tegak berpuncak melengkung dengan garis-garis mendatar di permukaannya.',
+        clue: 'Cari lempeng batu bergaris.', ask: 'Benda mana yang mengingatkan pada Prasasti Kedukan Bukit dari masa Sriwijaya?',
+        hint: 'Cari batu tegak yang permukaannya bergaris.', praise: 'Prasasti Kedukan Bukit ditulis dalam bahasa Melayu Kuno dan ditemukan pada 1920.',
+        mini: mini('Dalam bahasa apa Prasasti Kedukan Bukit ditulis?', ['Melayu Kuno', 'Jawa Kuno', 'Belanda'], 'Prasasti ini ditulis dalam bahasa Melayu Kuno.', 'Bahasa ini leluhur bahasa Melayu.'),
+        claim: { text: 'Garis pada model ini adalah salinan tulisan prasasti asli.', truth: false, why: 'Garisnya hanya hiasan dan bukan aksara.' },
       }),
-      artefact('hombo-batu', {
-        name: 'Susunan lompat batu', tag: 'Susunan lompat batu',
-        look: 'Tumpukan blok batu yang tinggi dan menyempit ke atas.',
-        clue: 'Cari susunan batu untuk fahombo.', ask: 'Benda mana yang dilompati dalam fahombo di Nias Selatan?',
-        hint: 'Cari susunan yang terbuat dari batu.', praise: 'Kini lompat batu menjadi peragaan budaya dan simbol Nias Selatan.',
-        mini: mini('Sejumlah keterangan mengaitkan lompat batu dengan apa di masa lalu?', ['Latihan pada masa pertikaian antarkampung', 'Cara menyeberangi sungai', 'Mengukur hasil panen'], 'Keterangan itu mengaitkannya dengan latihan pada masa pertikaian antarkampung.', 'Latihan ketangkasan untuk masa yang genting.'),
-        claim: { text: 'Angka tinggi susunan batu sama persis di semua sumber.', truth: false, why: 'Disebut sekitar dua meter atau lebih; angkanya beragam.' },
+      artefact('songket', {
+        name: 'Kain songket', tag: 'Kain songket',
+        look: 'Kain merah dengan garis dan belah ketupat emas.',
+        clue: 'Cari kain berhias emas.', ask: 'Benda mana yang ditetapkan sebagai Warisan Budaya Takbenda pada 2013?',
+        hint: 'Cari benda yang lentur dan berkilau emas.', praise: 'Songket Palembang ditetapkan sebagai Warisan Budaya Takbenda pada 2013.',
+        mini: mini('Benang apa yang dipakai pada songket Palembang?', ['Emas dan perak', 'Hanya kapas putih', 'Hanya sutra hitam'], 'Songket memakai benang emas dan perak.', 'Pikirkan mengapa harganya tinggi.'),
+        claim: { text: 'Pola belah ketupat pada model ini adalah motif songket yang bermakna tertentu.', truth: false, why: 'Pola itu rancangan sendiri; motif asli punya nama dan makna yang perlu dipelajari dari perajinnya.' },
       }),
     ],
   },
   {
-    id: 'kuliner', title: 'Kuliner', room: 'Pasar Rasa', theme: 'pasar', badge: 'Penjelajah Kuliner',
-    intro: 'Enam sajian dari komunitas dan daerah yang berbeda.',
-    goals: ['Mengenali sajian dari tampilannya', 'Mengetahui bahan atau cara pembuatan yang khas', 'Menghubungkan sajian dengan konteks yang disebut sumber'],
-    matching: 'Seret daerah atau komunitas ke sajiannya.', namesWhileMatching: true,
-    note: 'Pasangan daerah menunjuk konteks yang disebut sumber. Banyak sajian juga dikenal dan dibuat di luar daerah itu.',
+    id: 'kuliner', title: 'Kuliner', room: 'Pasar Rasa Palembang', theme: 'pasar', badge: 'Penjelajah Kuliner',
+    intro: 'Empat sajian khas Palembang dari olahan ikan dan beras.',
+    goals: ['Mengenali sajian dari tampilannya', 'Mengetahui bahan khasnya', 'Menghubungkan sajian dengan konteks yang disebut sumber'],
+    matching: 'Seret ciri ke sajiannya.', namesWhileMatching: true,
+    note: 'Foto adalah dokumentasi sajian dari Wikimedia Commons. Banyak sajian ini juga dibuat dan dijual di luar Palembang.',
     exhibits: [
-      dish('arsik', {
-        look: 'Ikan utuh berbumbu kuning.', clue: 'Cari masakan ikan berbumbu kuning.', ask: 'Sajian mana yang dimasak sampai kuahnya hampir habis dari ikan berbumbu kuning?',
-        hint: 'Cari lapak yang menyajikan ikan.', praise: 'Arsik: ikan berbumbu kuning yang dimasak sampai hampir kering.', tag: 'Lekat dengan kawasan Danau Toba',
-        mini: mini('Pada arsik ikan mas, bagaimana sisik ikannya?', ['Dibiarkan', 'Selalu dibuang', 'Digoreng terpisah'], 'Sisik ikan mas dibiarkan.', 'Bahan utamanya diberi catatan khusus.'),
-        claim: { text: 'Andaliman termasuk bumbu arsik.', truth: true, why: 'Andaliman, asam cikala, lengkuas, dan serai disebut sebagai bumbunya.' },
+      dish('tekwan', {
+        look: 'Mangkuk berisi bola-bola putih kecil dalam kuah bening.', clue: 'Cari bola-bola ikan dalam kuah.', ask: 'Sajian mana yang berupa bola kecil daging ikan dan tapioka dalam kuah udang?',
+        hint: 'Cari mangkuk dengan bola-bola kecil.', praise: 'Tekwan: bola kecil dari daging ikan dan tapioka dalam kuah udang.', tag: 'Bola ikan dalam kuah udang',
+        mini: mini('Kuah tekwan dibuat dari…', ['Udang', 'Santan kuning', 'Cuka'], 'Tekwan disajikan dalam kuah udang.', 'Salah satu hasil laut.'),
+        claim: { text: 'Asal nama tekwan sudah pasti dari bahasa Hokkien.', truth: false, why: 'Ada dua penjelasan asal nama, dan keduanya penafsiran.' },
       }),
-      dish('cimpa', {
-        look: 'Penganan dalam bungkusan daun.', clue: 'Cari penganan ketan berisi kelapa dan gula aren.', ask: 'Penganan Karo mana yang berisi kelapa dan gula aren dalam daun pisang?',
-        hint: 'Cari yang terbungkus daun dan manis isinya.', praise: 'Cimpa: ketan berisi kelapa dan gula aren, umumnya dikukus dalam daun pisang.', tag: 'Karo',
-        mini: mini('Bagaimana cimpa umumnya dimatangkan?', ['Dikukus', 'Digoreng', 'Dipanggang di bara'], 'Umumnya dikukus dalam daun pisang.', 'Langkah terakhirnya memakai uap.'),
-        claim: { text: 'Isian cimpa memakai gula aren.', truth: true, why: 'Isiannya kelapa dan gula aren.' },
+      dish('burgo', {
+        look: 'Lembaran tipis putih terlipat dalam kuah santan putih.', clue: 'Cari lembaran tipis dalam kuah santan putih.', ask: 'Sajian mana yang berupa lembaran tepung beras terlipat dalam kuah santan putih?',
+        hint: 'Cari yang tampak seperti lipatan tipis.', praise: 'Burgo dicatat sebagai Warisan Budaya Takbenda dari Sumatera Selatan pada 2021.', tag: 'Warisan Budaya Takbenda 2021',
+        mini: mini('Burgo dicatat sebagai Warisan Budaya Takbenda pada tahun…', ['2021', '2013', '1943'], 'Pencatatannya pada 2021.', 'Lebih baru daripada songket.'),
+        claim: { text: 'Burgo berkuah santan putih.', truth: true, why: 'Burgo disajikan dalam kuah santan putih.' },
       }),
-      dish('pelleng', {
-        look: 'Nasi kuning disajikan dengan ayam.', clue: 'Cari nasi kuning pedas dari Pakpak.', ask: 'Sajian mana yang berupa nasi kuning pedas dengan ayam kampung?',
-        hint: 'Cari warna kuning pada nasinya.', praise: 'Pelleng adalah nasi kuning pedas dengan ayam kampung berbumbu, khas Pakpak.', tag: 'Pakpak',
-        mini: mini('Bahan apa yang memberi warna kuning pada pelleng?', ['Kunyit', 'Kopi', 'Gula merah'], 'Kunyit termasuk bahan utamanya.', 'Rimpang yang biasa mewarnai nasi kuning.'),
-        claim: { text: 'Pelleng adalah minuman manis.', truth: false, why: 'Pelleng adalah sajian nasi dengan ayam.' },
+      dish('lakso', {
+        look: 'Mi putih tebal dalam kuah kuning, dengan sambal di mangkuk kecil.', clue: 'Cari mi dalam kuah santan kuning.', ask: 'Sajian mana yang berupa mi berkuah santan kekuningan?',
+        hint: 'Cari yang isinya mi, bukan potongan adonan atau bola-bola.', praise: 'Lakso adalah mi berkuah santan kekuningan yang gurih.', tag: 'Mi berkuah santan kuning',
+        mini: mini('Lakso paling sering disebut sebagai…', ['Mi berkuah santan', 'Nasi goreng', 'Kue kering'], 'Lakso adalah mi berkuah santan kekuningan.', 'Namanya mirip laksa.'),
+        claim: { text: 'Lakso sama persis dengan laksa di Malaysia dan Singapura.', truth: false, why: 'Lakso berbeda dari laksa di sana, meski serupa namanya.' },
       }),
-      dish('bika', {
-        look: 'Potongan kue kuning yang berongga.', clue: 'Cari kue kuning berongga.', ask: 'Kue mana yang kuning berongga dan terbuat dari tapioka, telur, gula, serta santan?',
-        hint: 'Cari kue yang bagian dalamnya berpori.', praise: 'Bika Ambon: kue kuning berongga dari tapioka, telur, gula, dan santan.', tag: 'Kota Medan',
-        mini: mini('Tepung apa yang dipakai?', ['Tapioka', 'Tepung terigu saja', 'Tepung jagung'], 'Bahannya tepung tapioka.', 'Tepung dari singkong.'),
-        claim: { text: 'Meski bernama “Ambon”, kue ini dikenal sebagai sajian khas Kota Medan.', truth: true, why: 'Di situs ini Bika Ambon tercatat sebagai sajian Kota Medan.' },
-      }),
-      dish('buburPedas', {
-        look: 'Semangkuk bubur kental penuh rempah.', clue: 'Cari bubur dengan banyak rempah dan sayuran.', ask: 'Sajian mana yang berupa bubur beras sangrai dengan banyak rempah?',
-        hint: 'Cari yang bertekstur bubur.', praise: 'Bubur pedas dibuat dari beras sangrai dan kelapa dengan banyak rempah dan sayuran.', tag: 'Melayu Langkat dan Deli',
-        mini: mini('Apakah rasa bubur pedas selalu sangat pedas?', ['Tidak selalu', 'Selalu sangat pedas', 'Selalu manis'], 'Meski bernama pedas, rasanya tidak selalu menyengat.', 'Nama belum tentu menggambarkan rasa.'),
-        claim: { text: 'Bubur pedas memakai beras sangrai.', truth: true, why: 'Beras sangrai dan kelapa menjadi dasarnya.' },
-      }),
-      dish('tapaiBatuBara', {
-        look: 'Deretan ruas bambu dimasak di dekat bara.', clue: 'Cari sajian Pesta Tapai.', ask: 'Sajian mana yang dijajakan di tepi jalan menjelang Ramadan di Batu Bara?',
-        hint: 'Cari bambu dan bara api.', praise: 'Pada Pesta Tapai, tapai ketan, tapai ubi, dan lemang dijajakan menjelang Ramadan.', tag: 'Melayu Batu Bara',
-        mini: mini('Kapan sajian ini ramai dijajakan?', ['Menjelang Ramadan', 'Hanya saat panen kopi', 'Setiap tengah malam'], 'Dijajakan di tepi jalan menjelang Ramadan.', 'Berkaitan dengan kalender ibadah.'),
-        claim: { text: 'Lemang pada sajian ini memakai santan.', truth: true, why: 'Santan dipakai untuk lemang.' },
+      dish('laksan', {
+        look: 'Potongan oval kenyal dalam kuah santan.', clue: 'Cari potongan oval dalam kuah santan.', ask: 'Sajian mana yang rasanya mirip pempek tetapi disajikan dalam kuah santan?',
+        hint: 'Cari yang bentuknya oval.', praise: 'Laksan adalah olahan sagu dan ikan berbentuk oval dalam kuah santan.', tag: 'Mirip pempek dalam santan',
+        mini: mini('Laksan dibuat dari sagu dan…', ['Ikan', 'Tahu saja', 'Kentang'], 'Laksan dibuat dari sagu dan ikan.', 'Seperti pempek.'),
+        claim: { text: 'Laksan disajikan dalam kuah cuko yang pedas.', truth: false, why: 'Laksan disajikan dalam kuah santan.' },
       }),
     ],
   },
   {
     id: 'lanskap', title: 'Landmark dan Wilayah', room: 'Meja Miniatur Wilayah', theme: 'miniatur', badge: 'Penjelajah Lanskap Budaya',
-    intro: 'Enam landmark dari enam wilayah.',
-    goals: ['Mengenali landmark dari bentuknya', 'Menghubungkan landmark dengan wilayah', 'Mengetahui jenis dan latar tiap landmark'],
+    intro: 'Enam miniatur landmark dari wilayah yang berbeda di Sumatera Selatan.',
+    goals: ['Mengenali landmark dari bentuknya', 'Menempatkannya di wilayah yang tepat', 'Memahami bahwa miniatur adalah interpretasi artistik'],
     matching: 'Seret nama wilayah ke miniaturnya.', namesWhileMatching: true,
-    note: 'Miniatur adalah penggambaran sederhana, bukan model berskala.',
+    note: 'Miniatur adalah interpretasi artistik yang disederhanakan, bukan model berskala dari bangunan atau tempat aslinya.',
     exhibits: [
-      miniature('kota-medan', {
-        tag: 'Kota Medan', info: 'Istana Maimun adalah istana Kesultanan Deli di pusat Kota Medan.',
-        look: 'Miniatur istana berwarna cerah dengan bagian tengah yang menonjol.', clue: 'Cari istana Kesultanan Deli.', ask: 'Miniatur mana yang menggambarkan istana Kesultanan Deli?',
-        hint: 'Cari bangunan istana, bukan candi atau pasar.', praise: 'Istana Maimun: istana Kesultanan Deli di pusat Kota Medan.',
-        mini: mini('Kesultanan mana yang terkait dengan Istana Maimun?', ['Deli', 'Asahan', 'Serdang'], 'Istana Maimun adalah istana Kesultanan Deli.', 'Namanya sama dengan nama kuno kawasan Medan.'),
-        claim: { text: 'Istana Maimun berada di pusat Kota Medan.', truth: true, why: 'Letaknya di pusat ibu kota provinsi.' },
+      miniature('kota-palembang', {
+        info: 'Jembatan Ampera sepanjang sekitar 1,1 km dengan menara 63 m membentang di atas Sungai Musi.', tag: 'Palembang',
+        look: 'Jembatan dengan dua menara tinggi di atas sungai.', clue: 'Cari jembatan bermenara di atas sungai.', ask: 'Miniatur mana yang menunjukkan ikon Kota Palembang?',
+        hint: 'Cari dua menara yang menjulang di atas air.', praise: 'Jembatan Ampera adalah ikon Palembang di tepi Sungai Musi.',
+        mini: mini('Sungai apa yang dilintasi Jembatan Ampera?', ['Musi', 'Ogan', 'Komering'], 'Jembatan Ampera melintasi Sungai Musi.', 'Sungai terpanjang di provinsi ini.'),
+        claim: { text: 'Bagian tengah Jembatan Ampera masih diangkat setiap hari.', truth: false, why: 'Sejak 1970 bagian tengahnya tidak lagi diangkat.' },
       }),
-      miniature('padang-lawas-utara', {
-        tag: 'Padang Lawas Utara', info: 'Candi Bahal (Biaro Portibi) adalah kompleks candi bata Buddha Vajrayana.',
-        look: 'Miniatur bangunan bata bertingkat dengan puncak.', clue: 'Cari kompleks candi bata.', ask: 'Miniatur mana yang menggambarkan candi bata Buddha Vajrayana?',
-        hint: 'Perhatikan warna bata merah dan bentuk bertingkat.', praise: 'Candi Bahal adalah kompleks candi bata Buddha Vajrayana.',
-        mini: mini('Terbuat dari apa candi ini?', ['Bata', 'Kayu', 'Besi'], 'Candi Bahal adalah kompleks candi bata.', 'Lihat warnanya.'),
-        claim: { text: 'Candi Bahal adalah peninggalan bercorak Buddha.', truth: true, why: 'Coraknya Buddha Vajrayana.' },
+      miniature('kota-pagar-alam', {
+        info: 'Gunung Dempo dengan kebun teh di lerengnya menaungi Pagar Alam.', tag: 'Pagar Alam',
+        look: 'Gunung berbentuk kerucut dengan petak kebun di lerengnya.', clue: 'Cari gunung dengan kebun teh.', ask: 'Miniatur mana yang menunjukkan gunung di kaki kota Pagar Alam?',
+        hint: 'Cari kerucut yang tinggi.', praise: 'Gunung Dempo menjulang di dekat Pagar Alam.',
+        mini: mini('Gunung apa yang berada di dekat Pagar Alam?', ['Dempo', 'Kerinci', 'Merapi'], 'Pagar Alam berada di kaki Gunung Dempo.', 'Namanya dimulai dengan huruf D.'),
+        claim: { text: 'Tinggi Gunung Dempo disebut sama persis di semua sumber.', truth: false, why: 'Sumber menyebut 3.159 atau 3.178 mdpl.' },
       }),
-      miniature('langkat', {
-        tag: 'Langkat', info: 'Masjid Azizi di Tanjung Pura adalah masjid warisan Kesultanan Langkat.',
-        look: 'Miniatur rumah ibadah berkubah.', clue: 'Cari masjid warisan Kesultanan Langkat.', ask: 'Miniatur mana yang menggambarkan masjid di Tanjung Pura?',
-        hint: 'Cari kubah.', praise: 'Masjid Azizi adalah warisan Kesultanan Langkat di Tanjung Pura.',
-        mini: mini('Di kota mana Masjid Azizi berada?', ['Tanjung Pura', 'Balige', 'Barus'], 'Masjid Azizi berada di Tanjung Pura.', 'Namanya dua kata.'),
-        claim: { text: 'Masjid Azizi merupakan warisan Kesultanan Deli.', truth: false, why: 'Masjid ini warisan Kesultanan Langkat.' },
+      miniature('oku-selatan', {
+        info: 'Danau Ranau mengisi kaldera, dengan Gunung Seminung di tepinya.', tag: 'OKU Selatan',
+        look: 'Danau luas dengan gunung dan pulau kecil.', clue: 'Cari danau dengan gunung di tepinya.', ask: 'Miniatur mana yang menunjukkan danau kaldera di OKU Selatan?',
+        hint: 'Cari permukaan air yang luas.', praise: 'Danau Ranau mengisi kaldera hasil letusan besar.',
+        mini: mini('Danau Ranau terbentuk di…', ['Kaldera', 'Bekas tambang', 'Bendungan'], 'Danau ini mengisi kaldera.', 'Hasil letusan gunung api.'),
+        claim: { text: 'Danau Ranau seluruhnya berada di Sumatera Selatan.', truth: false, why: 'Danau ini dibagi dengan Lampung Barat.' },
       }),
-      miniature('toba', {
-        tag: 'Toba', info: 'Onan Balerong adalah los pasar berornamen khas di Balige, ibu kota Kabupaten Toba.',
-        look: 'Miniatur deretan los beratap khas.', clue: 'Cari los pasar di Balige.', ask: 'Miniatur mana yang menggambarkan los pasar berornamen di Balige?',
-        hint: 'Cari beberapa atap serupa yang berderet.', praise: 'Onan Balerong adalah los pasar berornamen khas di Balige.',
-        mini: mini('Apa fungsi bangunan Onan Balerong?', ['Los pasar', 'Rumah ibadah', 'Benteng'], 'Onan Balerong adalah los pasar.', '“Onan” berkaitan dengan tempat berdagang.'),
-        claim: { text: 'Balige berada di tepi selatan Danau Toba.', truth: true, why: 'Kabupaten Toba berada di tepi selatan danau dan beribu kota Balige.' },
+      miniature('lahat', {
+        info: 'Arca dan batu megalitik di dataran tinggi Besemah.', tag: 'Lahat',
+        look: 'Sosok-sosok batu berdiri di padang.', clue: 'Cari sosok batu di padang.', ask: 'Miniatur mana yang menunjukkan peninggalan megalitik Besemah?',
+        hint: 'Cari batu-batu yang berdiri.', praise: 'Megalit Besemah tersebar di dataran tinggi sekitar Lahat dan Pagar Alam.',
+        mini: mini('Batuan apa yang dipakai untuk patung megalit Besemah?', ['Andesit', 'Marmer', 'Pualam'], 'Patungnya dipahat dari batu andesit.', 'Batuan beku gunung api.'),
+        claim: { text: 'Semua situs megalit Besemah berada di Lahat.', truth: false, why: 'Sebagian situs berada di Pagar Alam.' },
       }),
-      miniature('tapanuli-tengah', {
-        tag: 'Tapanuli Tengah', info: 'Kompleks Makam Mahligai adalah makam tua di perbukitan Barus, kota pelabuhan tua di pesisir barat.',
-        look: 'Miniatur nisan-nisan tua di atas bukit.', clue: 'Cari kompleks makam tua di Barus.', ask: 'Miniatur mana yang menggambarkan makam tua di perbukitan Barus?',
-        hint: 'Cari deretan nisan di tanah yang meninggi.', praise: 'Makam Mahligai berada di perbukitan Barus, kota pelabuhan tua.',
-        mini: mini('Dikenal sebagai kota apakah Barus?', ['Kota pelabuhan tua', 'Kota tambang batu bara', 'Ibu kota provinsi'], 'Barus adalah kota pelabuhan tua.', 'Letaknya di pesisir.'),
-        claim: { text: 'Barus terletak di pesisir timur Sumatera Utara.', truth: false, why: 'Barus berada di pesisir barat.' },
+      miniature('banyuasin', {
+        info: 'Hutan bakau dan burung migran di Taman Nasional Sembilang.', tag: 'Banyuasin',
+        look: 'Akar bakau di air dangkal dengan burung.', clue: 'Cari hutan bakau dengan burung.', ask: 'Miniatur mana yang menunjukkan lahan basah pesisir Banyuasin?',
+        hint: 'Cari pohon yang berakar di air.', praise: 'Sembilang adalah lahan basah Ramsar dengan banyak burung pantai.',
+        mini: mini('Taman Nasional Sembilang terutama berupa…', ['Rawa dan hutan gambut', 'Gurun', 'Pegunungan'], 'Taman nasional ini berupa rawa dan hutan gambut.', 'Berada di pesisir.'),
+        claim: { text: 'Sembilang adalah lahan basah Ramsar.', truth: true, why: 'Sembilang tercatat sebagai lahan basah Ramsar.' },
       }),
-      miniature('dairi', {
-        tag: 'Dairi', info: 'Kopi Sidikalang berasal dari dataran tinggi Dairi. Namanya dikenal luas.',
-        look: 'Miniatur yang bertema tanaman dan hasil kopi.', clue: 'Cari miniatur bertema kopi.', ask: 'Miniatur mana yang mewakili kopi dari Sidikalang?',
-        hint: 'Cari tanaman, bukan bangunan bersejarah.', praise: 'Kopi Sidikalang berasal dari dataran tinggi Dairi.',
-        mini: mini('Kopi Sidikalang terutama dikenal lewat jenis apa?', ['Robusta', 'Liberika', 'Excelsa'], 'Terutama dikenal lewat robustanya; arabika juga ditanam.', 'Salah satu dari dua jenis kopi paling umum.'),
-        claim: { text: 'Sidikalang berada di dataran tinggi barat Danau Toba.', truth: true, why: 'Dairi berada di dataran tinggi barat danau, beribu kota Sidikalang.' },
+      miniature('oki', {
+        info: 'Danau Teluk Gelam dengan pohon gelam di daratannya.', tag: 'Ogan Komering Ilir',
+        look: 'Danau dengan dermaga kayu dan pohon-pohon.', clue: 'Cari danau dengan dermaga.', ask: 'Miniatur mana yang menunjukkan danau di Ogan Komering Ilir?',
+        hint: 'Cari dermaga yang menjorok ke air.', praise: 'Danau Teluk Gelam berada di Kabupaten Ogan Komering Ilir.',
+        mini: mini('Pohon apa yang tumbuh di daratan tengah Danau Teluk Gelam?', ['Gelam', 'Pinus', 'Kelapa sawit'], 'Daratan di tengah danau berpohon gelam.', 'Nama pohonnya sama dengan nama danau.'),
+        claim: { text: 'Danau Teluk Gelam berada di Pagar Alam.', truth: false, why: 'Danau ini berada di Kabupaten Ogan Komering Ilir.' },
       }),
     ],
   },
@@ -337,7 +220,10 @@ export const TOPICS: Topic[] = [
 export const topicById = (id: string | null) => TOPICS.find((t) => t.id === id);
 
 /** One extra question per room that works differently from picking or judging. */
-export const SPECIAL: Record<string, { kind: 'order'; q: string; steps: string[]; why: string } | { kind: 'sound'; targets: string[]; q: string }> = {
-  kuliner: { kind: 'order', q: 'Urutkan garis besar memasak arsik.', steps: FOODS.arsik.steps!, why: 'Bumbu dihaluskan, dilumurkan dan didiamkan, lalu dimasak pelan sampai kuahnya hampir habis.' },
-  bunyi: { kind: 'sound', targets: ['aramba', 'garantung', 'hasapi'], q: 'Dengarkan bunyinya, lalu pilih alat yang memainkannya.' },
+export const SPECIAL: Record<string, { kind: 'order'; q: string; steps: string[]; why: string }> = {
+  arsitektur: {
+    kind: 'order', q: 'Urutkan dari yang paling awal.',
+    steps: ['Sriwijaya berpusat di Palembang (abad ke-7)', 'Kesultanan Palembang diproklamasikan (1659)', 'Benteng Kuto Besak mulai dibangun (1780)', 'Pembangunan Jembatan Ampera dimulai (1962)'],
+    why: 'Urutannya: Sriwijaya, kesultanan 1659, benteng 1780, lalu Ampera 1962.',
+  },
 };

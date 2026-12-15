@@ -1,5 +1,5 @@
 """One satellite backdrop per area for the page header.
-Source: Sentinel-2 cloudless 2016 by EOX (https://s2maps.eu), contains modified Copernicus Sentinel data 2016 & 2017, CC BY 4.0.
+Source: Sentinel-2 cloudless 2018 by EOX (https://s2maps.eu), contains modified Copernicus Sentinel data, CC BY 4.0.
 Run from the repository root: python scripts/header-images.py   (needs Pillow). Existing files are skipped."""
 import http.client, io, json, math, os, time, urllib.parse, urllib.request
 from PIL import Image
@@ -7,10 +7,10 @@ from PIL import Image
 # Remaining cloud and haze are damped by compressing the highlights; darker ground is left as it is.
 SOFTEN = [v if v <= 95 else round(95 + (v - 95) * 0.42) for v in range(256)]
 
-districts = json.load(open('src/data/geo/sumatera-utara.json', encoding='utf8'))
+districts = json.load(open('src/data/geo/sumatera-selatan.json', encoding='utf8'))
 frames = {}
 for d in districts:
-    if d['type'] == 'air':
+    if d.get('type') == 'air':
         continue
     pts = [c for p in d['polygons'] for c in p[0]]
     w, e = min(c[0] for c in pts), max(c[0] for c in pts)
@@ -25,7 +25,7 @@ for d in districts:
     out = f"public/headers/{d['id']}.webp"
     if os.path.exists(out):
         continue
-    query = urllib.parse.urlencode(dict(service='WMS', version='1.1.1', request='GetMap', layers='s2cloudless', styles='', srs='EPSG:4326',
+    query = urllib.parse.urlencode(dict(service='WMS', version='1.1.1', request='GetMap', layers='s2cloudless-2018', styles='', srs='EPSG:4326',
                                         bbox=','.join(map(str, box)), width=1600, height=round(1600 * height / width), format='image/jpeg'))
     req = urllib.request.Request(f'https://tiles.maps.eox.at/wms?{query}', headers={'User-Agent': 'heritage-atlas-build/0.1'})
     for attempt in range(4):

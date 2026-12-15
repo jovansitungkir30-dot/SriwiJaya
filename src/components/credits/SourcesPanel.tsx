@@ -95,7 +95,7 @@ export default function SourcesPanel({ open, onClose, references, photos: all, a
 
       {tab === 'audio' && (
         <div className="mt-4">
-          <p className="mt-0 text-sm">Rekaman berisi pelafalan kata oleh penutur. Bunyi alat musik dan narasi dibuat komputer.</p>
+          <p className="mt-0 text-sm">Rekaman berisi pelafalan kata oleh penutur.</p>
           <ul className="m-0 p-0">
             {audio.map((a) => (
               <li key={a.file} className="list-none border-t border-ink/15 py-2.5 text-sm">

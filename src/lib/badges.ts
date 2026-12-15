@@ -1,5 +1,5 @@
 import { visitedDistricts } from '../data/atlas';
-import { DIORAMAS } from '../data/dioramas';
+import { SCENES } from '../data/scenes';
 import { MODULES } from '../data/modules';
 import { arenaBadges } from './arenaProgress';
 import { passedModules, type ProgressState } from './progress';
@@ -8,7 +8,7 @@ export const EXPLORER = { regions: 5, artifacts: 3, stories: 2 };
 
 /** Area ids whose diorama has every discovery point opened. */
 export const completedDioramas = (s: ProgressState) =>
-  new Set(Object.values(DIORAMAS).filter((d) => d.spots.every((spot) => s.visited.warisan.includes(`${d.id}:${spot.id}`))).map((d) => d.id));
+  new Set(Object.values(SCENES).filter((d) => d.spots.every((spot) => s.visited.warisan.includes(`${d.id}:${spot.id}`))).map((d) => d.id));
 
 export function badges(s: ProgressState) {
   const done = completedDioramas(s);
@@ -20,9 +20,10 @@ export function badges(s: ProgressState) {
       earned: visitedDistricts(s).length >= EXPLORER.regions && s.visited.artifact.length >= EXPLORER.artifacts && s.visited.story.length >= EXPLORER.stories,
     },
     ...arenaBadges(s),
-    ...Object.values(DIORAMAS).map((d) => ({ name: `Jejak: ${d.title}`, how: 'Buka semua titik temuan di diorama ini.', earned: done.has(d.id) })),
-    ...[5, 15, 33].map((n) => ({
-      name: n === 33 ? 'Keliling Sumatera Utara' : `Penjelajah ${n} Wilayah`,
+    ...Object.values(SCENES).map((d) => ({ name: `Jejak: ${d.title}`, how: 'Buka semua titik temuan di adegan 3D ini.', earned: done.has(d.id) })),
+    { name: 'Sahabat Sungai Musi', how: 'Selesaikan cerita “Sungai yang menyatukan”.', earned: s.visited.story.includes('musi') },
+    ...[5, 10, 17].map((n) => ({
+      name: n === 17 ? 'Penjelajah 17 Wilayah' : `Penjelajah ${n} Wilayah`,
       how: `Buka halaman ${n} kabupaten atau kota.`,
       earned: visitedDistricts(s).length >= n,
     })),

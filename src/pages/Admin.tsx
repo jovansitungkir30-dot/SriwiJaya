@@ -134,7 +134,7 @@ function Dashboard({ onLeave }: { onLeave: () => void }) {
         <div className="mb-3 flex flex-wrap items-end gap-3">
           <label className="flex min-w-56 flex-1 flex-col gap-1 text-sm font-semibold">
             Cari daerah
-            <input type="search" className="min-h-11 rounded-lg border border-ink/30 bg-white px-3 text-base" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Contoh: Karo" />
+            <input type="search" className="min-h-11 rounded-lg border border-ink/30 bg-white px-3 text-base" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Contoh: Lahat" />
           </label>
           <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">
             <input type="checkbox" className="size-4 accent-terracotta-500" checked={onlyGaps} onChange={(e) => setOnlyGaps(e.target.checked)} />

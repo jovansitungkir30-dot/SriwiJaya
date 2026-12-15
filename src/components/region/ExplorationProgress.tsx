@@ -13,7 +13,7 @@ export default function ExplorationProgress({ compact = false }: { compact?: boo
         <div className="h-full rounded-full bg-gold-500" style={{ width: `${(areas / ADMIN.length) * 100}%` }} />
       </div>
       <p className="mt-1.5 mb-0 text-xs opacity-80">{found} dari {TOTAL_SPOTS} objek budaya telah ditemukan</p>
-      {areas === ADMIN.length && <p className="mt-2 mb-0 font-display text-lg">Penjelajah Budaya Sumatera Utara</p>}
+      {areas === ADMIN.length && <p className="mt-2 mb-0 font-display text-lg">Penjelajah 17 Wilayah Sumatera Selatan</p>}
     </div>
   );
 }

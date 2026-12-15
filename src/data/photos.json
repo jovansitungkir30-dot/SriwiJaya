@@ -1,135 +1,170 @@
 {
-  "toba-panorama": {
-    "file": "images/toba-panorama.webp",
-    "author": "Christian Advs Sltg",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Panorama_of_Lake_Toba_Seen_From_Pasir_Putih_Beach,_Samosir_Island.JPG"
-  },
-  "samosir-ferry": {
-    "file": "images/samosir-ferry.webp",
-    "author": "Christian Advs Sltg",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Panorama_of_Samosir_Island_seen_from_Ferry_to_Tomok.JPG"
-  },
-  "gorga-house": {
-    "file": "images/gorga-house.webp",
-    "author": "Nathan Veritas",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Rumah_Gorga_Lumban_Lontung_-_Pangururan_-_Kabupaten_Samosir_-_Sumatera_Utara.jpg"
-  },
-  "ulos-weaving": {
-    "file": "images/ulos-weaving.webp",
-    "author": "Nocomentapapun",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Weaving_ulos_cloth.jpg"
-  },
-  "ulos-museum": {
-    "file": "images/ulos-museum.webp",
-    "author": "Hiart",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "page": "https://commons.wikimedia.org/wiki/File:Ceremonial_cloth_(ulos)_from_Batak,_Indonesia,_Honolulu_Museum_of_Art,_5099.1.JPG"
-  },
-  "tortor": {
-    "file": "images/tortor.webp",
-    "author": "Angeline Claudia",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Tor-Tor_Dance.jpg"
-  },
-  "gondang": {
-    "file": "images/gondang.webp",
-    "author": "Yanajin33",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Ethnology,_Osaka_-_Gondang_Sabangunan_-_Toba_Batak_people_in_Indonesia_-_Collected_in_2005.jpg"
-  },
-  "karo-house": {
-    "file": "images/karo-house.webp",
-    "author": "Agus Damanik",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Siwaluh_Jabu_Desa_Budaya_Lingga.jpg"
-  },
-  "karo-wedding": {
-    "file": "images/karo-wedding.webp",
-    "author": "Picsplease",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Batak_Karo_Wedding.jpg"
-  },
-  "mandailing-house": {
-    "file": "images/mandailing-house.webp",
-    "author": "Nasution007",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Bagas_Godang_Mandailing_di_Huta_Godang_05.jpg"
-  },
-  "gordang-sambilan": {
-    "file": "images/gordang-sambilan.webp",
-    "author": "Nasution007",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Gordang_Sambilan_tampak_dari_kanan.jpg"
-  },
-  "angkola-tortor": {
-    "file": "images/angkola-tortor.webp",
-    "author": "Rinrais",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Tortor_kedua_pengantin.jpg"
-  },
-  "simalungun-house": {
-    "file": "images/simalungun-house.webp",
-    "author": "Ariokh Thio Gunadi Purba",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Rumah_Bolon_at_Pematang_Purba.jpg"
-  },
-  "nias-house": {
-    "file": "images/nias-house.webp",
-    "author": "Derius Manao",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:OMO_Nifolasara.jpg"
-  },
-  "nias-hombo": {
-    "file": "images/nias-hombo.webp",
-    "author": "A Teach",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Hombo_Batu,_Pulau_Nias.jpg"
-  },
-  "nias-dance": {
-    "file": "images/nias-dance.webp",
-    "author": "Alain Secretan (a.k.a. ASITRAC)",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Fatele,_the_NIAS_War_Dance_(Sumatra,_Indonesia).jpg"
-  },
-  "maimun": {
-    "file": "images/maimun.webp",
-    "author": "Ramada Febrian",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Istana_Maimun_Medan.jpg"
-  },
-  "tjong-a-fie": {
-    "file": "images/tjong-a-fie.webp",
-    "author": "Pratyeka",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Front_View,_Tjong_A_Fie_Mansion,_Medan.jpg"
-  },
-  "arsik": {
-    "file": "images/arsik.webp",
-    "author": "Gunawan Kartapranata",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Arsik_Ikan_Mas_1.jpg"
-  }
+ "ampera": {
+  "file": "images/sumsel/palembang-ampera.webp",
+  "author": "Gunawan Kartapranata",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ampera_Bridge_at_Late_Afternoon,_Palembang.jpg",
+  "alt": "Perahu warung terapung di Sungai Musi dengan Jembatan Ampera tampak di kejauhan"
+ },
+ "bkb": {
+  "file": "images/sumsel/palembang-bkb.webp",
+  "author": "Iwan Said",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:BKB.jpg",
+  "alt": "Foto hitam putih gerbang berlengkung Benteng Kuto Besak. Foto lama; keadaan sekarang bisa berbeda"
+ },
+ "masjid-agung": {
+  "file": "images/sumsel/palembang-masjid.webp",
+  "author": "Swarabakti",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Palembang_20230808_174444.jpg",
+  "alt": "Bagian depan Masjid Agung Palembang dengan kolam di depannya"
+ },
+ "museum-smb2": {
+  "file": "images/sumsel/palembang-museum.webp",
+  "author": "fitri agung from Pekanbaru, Riau, Indonesia, Indonesia",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sultan_Mahmud_Badaruddin_II_Museum,_Palembang.jpg",
+  "alt": "Museum Sultan Mahmud Badaruddin II, bangunan putih berlengkung merah beratap genteng"
+ },
+ "taman-sriwijaya": {
+  "file": "images/sumsel/palembang-taman.webp",
+  "author": "Gunawan Kartapranata",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Taman_Purbakala_Kerajaan_Sriwijaya_-_Pulau_Cempaka.jpg",
+  "alt": "Taman Purbakala Kerajaan Sriwijaya: kolam berhias eceng gondok dan pepohonan, dengan Pulau Cempaka di tengahnya"
+ },
+ "arca-macan": {
+  "file": "images/sumsel/pagaralam-macan.webp",
+  "author": "muhikhsan",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arca_Macan_-_panoramio.jpg",
+  "alt": "Arca batu megalit yang dikenal sebagai Arca Macan di tanah lapang berpagar, dengan perbukitan di latar belakang"
+ },
+ "dempo": {
+  "file": "images/sumsel/pagaralam-dempo.webp",
+  "author": "Susansumi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:GUNUNG_DEMPO_PAGARALAM_.jpg",
+  "alt": "Gunung Dempo menjulang di atas sawah dan pepohonan pisang"
+ },
+ "dempo-wisata": {
+  "file": "images/sumsel/pagaralam-dempo2.webp",
+  "author": "Febi andika valendra",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gunung_dempo.jpg",
+  "alt": "Gunung Dempo dilihat dari taman wisata di kakinya, dengan bangunan beratap limas dan pengunjung"
+ },
+ "temam": {
+  "file": "images/sumsel/lubuklinggau-temam2.webp",
+  "author": "Firzafp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Temam_Waterfall.jpg",
+  "alt": "Air Terjun Temam, tebing lebar yang dialiri air, dilihat dari atas dan dikelilingi hutan"
+ },
+ "ranau": {
+  "file": "images/sumsel/oku-selatan-ranau2.webp",
+  "author": "Lilsulung",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gunung_dan_Danau.jpg",
+  "alt": "Danau Ranau dilihat dari puncak Gunung Seminung, dengan seorang pendaki di tepi bawah gambar"
+ },
+ "sembilang": {
+  "file": "images/sumsel/banyuasin-burung.webp",
+  "author": "Domiyanto",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Burung_Migrasi_Taman_Nasional_Sembilang.jpg",
+  "alt": "Lima burung migran bertengger di satu dahan di pesisir, dengan laut di belakangnya"
+ },
+ "perjaya": {
+  "file": "images/sumsel/oku-timur-perjaya.webp",
+  "author": "Ministry of Public Works of Indonesia - Kementerian PUPR Republik Indonesia",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Bendungan_Perjaya.jpg",
+  "alt": "Foto udara Bendungan Perjaya: tubuh bendungan, bangunan pengelola, dan petak-petak sawah beririgasi"
+ },
+ "batu-surau": {
+  "file": "images/sumsel/lahat-batusurau.webp",
+  "author": "Balkisri",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Batu_Surau.jpg",
+  "alt": "Batu besar bergurat bernama Batu Surau di tengah padang rumput, dengan seorang perempuan berdiri di sampingnya sebagai pembanding ukuran"
+ },
+ "buluh-tujuh": {
+  "file": "images/sumsel/lahat-buluh.webp",
+  "author": "Taupik Zainal Aripin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Curug_Buluh_Tujuh_Tinggkat.jpg",
+  "alt": "Air terjun bertingkat Curug Buluh Tujuh Tingkat"
+ },
+ "sambar-nyawa": {
+  "file": "images/sumsel/lahat-sambar.webp",
+  "author": "Ronihansamu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sambar_Nyawa_Waterfall,_Lahat,_South_Sumatra,_Indonesia.jpg",
+  "alt": "Air terjun Sambar Nyawa di Lahat"
+ },
+ "songket": {
+  "file": "images/sumsel/craft-songket.webp",
+  "author": "Afrinaldi Zulhen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Melestarikan_Songket_Palembang.jpg",
+  "alt": "Perajin menenun songket Palembang pada alat tenun, dilihat dari atas"
+ },
+ "tekwan": {
+  "file": "images/sumsel/food-tekwan.webp",
+  "author": "Cendy00",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tekwan_Palembang.jpg",
+  "alt": "Semangkuk tekwan: bola-bola adonan ikan dalam kuah bening"
+ },
+ "burgo": {
+  "file": "images/sumsel/food-burgo.webp",
+  "author": "Gunawan Kartapranata",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Burgo_1.jpg",
+  "alt": "Burgo: lembaran tipis tepung beras terlipat dalam kuah santan, disajikan di piring bermotif bunga"
+ },
+ "lakso": {
+  "file": "images/sumsel/food-lakso.webp",
+  "author": "Gunawan Kartapranata",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lakso_1.jpg",
+  "alt": "Lakso: mi beras tebal dalam kuah santan kuning, disajikan dengan sambal"
+ },
+ "laksan": {
+  "file": "images/sumsel/food-laksan.webp",
+  "author": "Gunawan Kartapranata",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Laksan_Palembang_1.jpg",
+  "alt": "Laksan: panganan seperti pempek dalam kuah santan"
+ },
+ "tari-tanggai": {
+  "file": "images/sumsel/craft-tanggai.webp",
+  "author": "Blackflash.studio",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tari_Tanggai_Versi_Sanggar_Anna_Kumari_(3_Orang_Penari_Tanggai).jpg",
+  "alt": "Tiga penari Tari Tanggai berbusana adat Palembang dengan mahkota dan hiasan jari"
+ }
 }

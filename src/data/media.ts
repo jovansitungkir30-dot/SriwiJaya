@@ -1,12 +1,7 @@
 /** Photos and recordings, with their provenance. Edit the JSON files to add or correct an item. */
-import areaPhotos from './landmark-photos.json';
-import heritagePhotos from './heritage-photos.json';
-import atlasPhotos from './atlas-photos.json';
-import audio from './audio.json';
-import galleryPhotos from './gallery-photos.json';
+import media from './media-sumsel.json';
 import { AREAS, type AreaContent, type Sight, type Topic } from './area-content';
 import { CONTENT_LINKS } from './atlas';
-import { photo, type PhotoId } from './photos';
 import { regionById } from './regions';
 
 /** What a photograph actually shows in relation to the area it appears under. */
@@ -39,16 +34,18 @@ export interface MediaItem {
   accessed?: string;
 }
 
-export const AREA_PHOTOS = areaPhotos as unknown as Record<string, MediaItem[]>;
+const areaItems = media.areas as unknown as Record<string, (GalleryItem & { id?: string })[]>;
 
-/** Photos added with the regional enrichment. Keys with a slash belong to one area; others to a food or tradition. */
-export const ATLAS_PHOTOS = atlasPhotos as unknown as Record<string, MediaItem>;
+export const AREA_PHOTOS = areaItems as unknown as Record<string, MediaItem[]>;
+
+/** Pictures of a dish or tradition, keyed by its catalogue id. */
+export const HERITAGE_PHOTOS = media.heritage as unknown as Record<string, MediaItem>;
 
 /** An area's own photographs, then those of linked community pages, labelled as such. */
 export function photosFor(id: string): MediaItem[] {
   const own = AREA_PHOTOS[id] ?? [];
-  const linked = [...new Set((CONTENT_LINKS[id] ?? []).flatMap((c) => regionById(c)?.photos ?? []))];
-  return [...own, ...linked.map((p) => ({ ...photo(p), relation: 'komunitas' as const, verification: 'keterangan' as const }))];
+  const linked = (CONTENT_LINKS[id] ?? []).flatMap((c) => (regionById(c)?.photos ?? []) as never[]);
+  return [...own, ...linked];
 }
 
 export interface Recording {
@@ -61,43 +58,19 @@ export interface Recording {
   page: string;
 }
 
-export type Language = 'bbc' | 'btx' | 'btm' | 'nia';
+/** No pronunciation recordings have been collected for South Sumatra yet, so none is shown. */
+export type Language = string;
+export const LANGUAGES: Record<Language, string> = {};
+export const RECORDINGS: Record<Language, Recording[]> = {};
+export const AREA_LANGUAGES: Record<string, Language[]> = {};
 
-export const LANGUAGES: Record<Language, string> = {
-  bbc: 'Batak Toba',
-  btx: 'Karo',
-  btm: 'Mandailing',
-  nia: 'Nias (Li Niha)',
-};
-
-export const RECORDINGS = audio as Record<Language, Recording[]>;
-
-/** Languages of communities named on an area's page. A language is not confined to that area. */
-export const AREA_LANGUAGES: Record<string, Language[]> = {
-  samosir: ['bbc'], toba: ['bbc'], 'tapanuli-utara': ['bbc'], karo: ['btx'], 'mandailing-natal': ['btm'],
-  nias: ['nia'], 'nias-selatan': ['nia'], 'nias-utara': ['nia'], 'nias-barat': ['nia'], 'kota-gunungsitoli': ['nia'],
-};
-
-export const HERITAGE_PHOTOS: Record<string, MediaItem> = {
-  ...Object.fromEntries(Object.entries(ATLAS_PHOTOS).filter(([k]) => !k.includes('/'))),
-  ...(heritagePhotos as unknown as Record<string, MediaItem>),
-  rambutan: AREA_PHOTOS['kota-binjai'][4],
-  // Pictures already in the project that show these very items.
-  moyo: AREA_PHOTOS.nias[0],
-  kopiSidikalang: AREA_PHOTOS.dairi[0],
-  faluaya: { ...photo('nias-dance'), relation: 'komunitas', verification: 'keterangan' },
-  omoHada: { ...photo('nias-house'), relation: 'komunitas', verification: 'keterangan' },
-  bagasGodang: { ...photo('mandailing-house'), relation: 'komunitas', verification: 'keterangan' },
-};
-
-/** Resolves the photo reference of a place or a daily-life topic (see data/regional/types.ts). */
+/** Resolves the picture reference of a place or daily-life topic: 'own:N' is the N-th picture of the area. */
 export function photoRef(areaId: string, ref?: string): MediaItem | undefined {
   if (!ref) return undefined;
   const [kind, value] = ref.split(':');
   if (kind === 'own') return AREA_PHOTOS[areaId]?.[Number(value)];
   if (kind === 'heritage') return HERITAGE_PHOTOS[value];
-  if (kind === 'pic') return { ...photo(value as PhotoId), relation: 'komunitas', verification: 'keterangan' };
-  return ATLAS_PHOTOS[ref];
+  return undefined;
 }
 
 export const GALLERY_CATEGORIES = {
@@ -123,8 +96,8 @@ export interface GalleryItem extends MediaItem {
   heritage?: string;
 }
 
-/** Pictures collected for one area, with their provenance (see gallery-photos.json). */
-export const COLLECTION = galleryPhotos as unknown as Record<string, (GalleryItem & { id: string })[]>;
+/** Pictures collected for one area, with their provenance (see media-sumsel.json). */
+export const COLLECTION = areaItems as unknown as Record<string, (GalleryItem & { id: string })[]>;
 
 const sameOriginal = (p: MediaItem) => (p.page ? decodeURIComponent(p.page).replaceAll(' ', '_') : p.file);
 
@@ -175,13 +148,5 @@ export const lifePicture = (areaId: string, topic: Topic): MediaItem | undefined
  * appear on their own once a picture is added.
  */
 export function shownArea(id: string): AreaContent {
-  const area = AREAS[id];
-  return {
-    ...area,
-    places: area.places.filter((x) => placePictures(id, x).length),
-    life: area.life.filter((x) => lifePicture(id, x)),
-    traditions: area.traditions.filter(([k]) => HERITAGE_PHOTOS[k]),
-    foods: area.foods.filter(([k]) => HERITAGE_PHOTOS[k]),
-  };
+  return AREAS[id];
 }
-

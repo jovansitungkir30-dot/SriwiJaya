@@ -45,30 +45,30 @@ export const ornamentTexture = () =>
     }),
   );
 
-/** Original woven-stripe study. */
-export const textileTexture = () =>
-  memo('textile', () =>
+/** Original songket-style study: deep red ground with gold bands and diamonds. Not a real motif. */
+export const songketTexture = () =>
+  memo('songket', () =>
     canvasTexture(512, 768, (c) => {
-      c.fillStyle = '#4c1712';
+      c.fillStyle = '#6e1420';
       c.fillRect(0, 0, 512, 768);
-      const bands: [number, number, string][] = [
-        [20, 26, '#14100e'], [52, 5, '#e8dcc0'], [64, 40, '#8f2f1f'], [112, 4, '#c9a24b'], [150, 18, '#14100e'],
-        [196, 4, '#e8dcc0'], [214, 84, '#681f17'],
-      ];
-      for (const [x, w, color] of bands) {
-        c.fillStyle = color;
-        c.fillRect(x, 0, w, 768);
-        c.fillRect(512 - x - w, 0, w, 768);
-      }
-      c.fillStyle = '#e8dcc0';
-      for (let y = 24; y < 768; y += 48) {
-        for (let i = 0; i < 4; i++) {
-          c.fillRect(238 + i * 3, y + i * 5, 36 - i * 6, 3);
-          c.fillRect(238 + i * 3, y - i * 5, 36 - i * 6, 3);
+      c.fillStyle = '#d4a93c';
+      for (const y of [30, 40, 728, 738]) c.fillRect(0, y, 512, 4);
+      for (let y = 80; y < 700; y += 96) {
+        for (let x = 32; x < 512; x += 64) {
+          c.strokeStyle = '#d4a93c';
+          c.lineWidth = 3;
+          c.beginPath();
+          c.moveTo(x, y - 24);
+          c.lineTo(x + 24, y);
+          c.lineTo(x, y + 24);
+          c.lineTo(x - 24, y);
+          c.closePath();
+          c.stroke();
+          c.fillStyle = '#d4a93c';
+          c.fillRect(x - 4, y - 4, 8, 8);
         }
       }
-      // Thread grain.
-      c.globalAlpha = 0.16;
+      c.globalAlpha = 0.18;
       for (let y = 0; y < 768; y += 4) {
         c.fillStyle = y % 8 ? '#000' : '#fff';
         c.fillRect(0, y, 512, 1);

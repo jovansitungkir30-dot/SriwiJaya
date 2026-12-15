@@ -98,10 +98,10 @@ export function Footer() {
       <div className="wrap mt-10 grid gap-8 md:grid-cols-[2fr_1fr_2fr]">
         <div>
           <p className="font-display text-2xl">RuangNusantara</p>
-          <p className="mt-2 max-w-sm text-sm leading-relaxed opacity-70">Jelajah Budaya Sumatera Utara. Belajar budaya dari 33 kabupaten dan kota.</p>
+          <p className="mt-2 max-w-sm text-sm leading-relaxed opacity-70">Jelajah Budaya Sumatera Selatan. Belajar budaya dari 13 kabupaten dan 4 kota.</p>
         </div>
         <ul className="m-0 grid content-start gap-2 p-0">
-          {[...NAV, ['/alat-musik', 'Ruang alat musik'] as const].map(([to, label]) => (
+          {[...NAV].map(([to, label]) => (
             <li key={to} className="list-none"><a className="text-sm opacity-80 hover:text-gold-300" href={href(to)}>{label}</a></li>
           ))}
         </ul>

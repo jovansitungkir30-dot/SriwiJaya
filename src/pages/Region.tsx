@@ -308,7 +308,6 @@ function RegionalExplorer({ district }: { district: District }) {
           {present('seni') && (
             <Part id="seni" title="Seni, kerajinan, dan bahasa">
               <Entries groups={arts} />
-              <p className="mt-5 mb-5"><a className="btn btn-terra" href={href('/alat-musik')}>Coba mainkan alat musik tradisional →</a></p>
               <div className="space-y-4">{languages.map((l) => <PronunciationDeck key={l} language={l} />)}</div>
             </Part>
           )}
@@ -316,7 +315,7 @@ function RegionalExplorer({ district }: { district: District }) {
             <Part id="cerita" title="Cerita dari daerah">
               {spoken.length > 0 && <><h3 className="mt-0 mb-4 text-2xl">Cerita rakyat dan tradisi tutur</h3><Entries groups={spoken} /></>}
               {recorded.length > 0 && <><h3 className="mt-8 mb-4 text-2xl first:mt-0">Catatan lain</h3><Entries groups={recorded} /></>}
-              {links.includes('lake-toba') && <a className="btn btn-terra mt-5" href={href('/gallery')}>Baca cerita Danau Toba di Galeri</a>}
+              {links.includes('palembang') && <a className="btn btn-terra mt-5" href={href('/cultures', { story: 'musi' })}>Baca cerita Sungai Musi</a>}
             </Part>
           )}
 

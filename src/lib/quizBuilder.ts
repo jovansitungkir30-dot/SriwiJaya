@@ -48,7 +48,7 @@ function orderAsk(id: string): Ask | null {
 }
 
 function foodAsk(id: string): Ask | null {
-  const link = shownArea(id).foods.find(([f]) => FOODS[f].ingredients.length >= 3 && f !== 'ragamMedan' && f !== 'lautTanjungbalai');
+  const link = shownArea(id).foods.find(([f]) => FOODS[f].ingredients.length >= 3);
   if (!link) return null;
   const food = FOODS[link[0]];
   const own = food.ingredients.map((x) => x.toLowerCase());

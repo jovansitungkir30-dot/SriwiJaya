@@ -1,9 +1,7 @@
 import { useId, useState } from 'react';
-import { DISTRICTS, fullName } from '../../data/atlas';
+import { fullName } from '../../data/atlas';
 import { LANDMARKS } from '../../data/landmarks';
 import { searchAreas } from '../../lib/search';
-
-const LAKE = DISTRICTS.find((d) => d.type === 'air')!;
 
 /** Combobox over areas, landmarks and local terms. Works with keyboard, touch and screen readers. */
 export default function RegionSearch({ onSelect }: { onSelect: (id: string) => void }) {
@@ -12,10 +10,7 @@ export default function RegionSearch({ onSelect }: { onSelect: (id: string) => v
   const [at, setAt] = useState(0);
   const uid = useId();
   const found = searchAreas(query);
-  const typed = query.trim().toLocaleLowerCase('id');
-  const results = !typed || !fullName(LAKE).toLocaleLowerCase('id').includes(typed)
-    ? found
-    : typed.startsWith('danau') ? [LAKE, ...found] : [...found, LAKE];
+  const results = found;
   const active = Math.min(at, results.length - 1);
 
   const choose = (id: string) => {

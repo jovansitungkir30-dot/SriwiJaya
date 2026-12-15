@@ -16,7 +16,7 @@ export const PASS_MARK = 70;
 export const QUIZ_POINTS = 50;
 
 /** Progress of a visitor who is not signed in. Each account gets its own key, so accounts never mix. */
-const KEY = 'ruangnusantara.progress.v1';
+const KEY = 'ruangnusantara.progress.v2';
 const keyOf = (owner: string | null) => (owner ? `${KEY}.${owner}` : KEY);
 /** Marks account progress that has not reached the server yet. */
 const dirtyOf = (owner: string) => `${keyOf(owner)}.unsaved`;

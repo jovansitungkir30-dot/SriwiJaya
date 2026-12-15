@@ -6,7 +6,6 @@ const PAGES = {
   '/': lazy(() => import('./pages/Home')),
   '/explore': lazy(() => import('./pages/Explore')),
   '/wilayah': lazy(() => import('./pages/Wilayah')),
-  '/alat-musik': lazy(() => import('./pages/Instruments')),
   '/artefak': lazy(() => import('./pages/Artifacts')),
   '/cultures': lazy(() => import('./pages/Cultures')),
   '/gallery': lazy(() => import('./pages/Gallery')),
@@ -24,7 +23,7 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (path === '/wilayah') return; // These pages set their own titles.
     const label = NAV.find(([to]) => to === path)?.[1];
-    document.title = label && path !== '/' ? `${label} · RuangNusantara` : 'RuangNusantara: Jelajah Budaya Sumatera Utara';
+    document.title = label && path !== '/' ? `${label} · RuangNusantara` : 'RuangNusantara: Jelajah Budaya Sumatera Selatan';
   }, [path]);
 
   return (

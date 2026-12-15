@@ -1,4 +1,4 @@
-import raw from './geo/sumatera-utara.json';
+import raw from './geo/sumatera-selatan.json';
 import type { ProgressState } from '../lib/progress';
 
 /** One administrative area. Boundaries: geoBoundaries IDN ADM2 (BPS, WFP, OCHA ROAP), 2020, simplified. */
@@ -11,7 +11,7 @@ export interface District {
 }
 
 export const DISTRICTS = raw as District[];
-/** The 25 regencies and 8 cities. Lake Toba is a water body and is not counted. */
+/** The 13 regencies and 4 cities of South Sumatra. */
 export const ADMIN = DISTRICTS.filter((d) => d.type !== 'air');
 
 export const districtById = (id: string | null) => DISTRICTS.find((d) => d.id === id);
@@ -23,30 +23,27 @@ export const fullName = (d: District) => (d.type === 'kabupaten' ? `Kabupaten ${
  * single culture or that the community lives only there. Areas without an entry are open research gaps.
  */
 export const CONTENT_LINKS: Record<string, string[]> = {
-  'danau-toba': ['lake-toba'],
-  samosir: ['samosir', 'lake-toba'],
-  toba: ['toba', 'lake-toba'],
-  karo: ['karo'],
-  simalungun: ['simalungun'],
-  'mandailing-natal': ['mandailing'],
-  'tapanuli-selatan': ['angkola'],
-  'kota-padangsidimpuan': ['angkola'],
-  'pakpak-bharat': ['pakpak'],
-  dairi: ['pakpak'],
-  'humbang-hasundutan': ['pakpak'],
-  'tapanuli-tengah': ['pakpak'],
-  'nias-selatan': ['nias'],
-  nias: ['nias'],
-  'nias-utara': ['nias'],
-  'nias-barat': ['nias'],
-  'kota-gunungsitoli': ['nias'],
-  'kota-medan': ['medan'],
+  'kota-palembang': ['palembang', 'sungai-musi'],
+  banyuasin: ['sungai-musi'],
+  oki: ['komering', 'sungai-musi'],
+  'muara-enim': ['semende'],
+  lahat: ['besemah'],
+  'musi-rawas': ['sungai-musi'],
+  'musi-banyuasin': ['sungai-musi'],
+  oku: ['ogan', 'komering'],
+  'oku-timur': ['komering'],
+  'oku-selatan': ['danau-ranau', 'komering', 'semende'],
+  'ogan-ilir': ['ogan', 'komering'],
+  'empat-lawang': ['besemah'],
+  muratara: ['sungai-musi'],
+  'kota-prabumulih': ['semende'],
+  'kota-pagar-alam': ['besemah'],
 };
 
 /** Preferred map area when a link names a community or place instead of an administrative area. */
 export const HOME_DISTRICT: Record<string, string> = {
-  'lake-toba': 'danau-toba', samosir: 'samosir', toba: 'toba', karo: 'karo', mandailing: 'mandailing-natal',
-  angkola: 'tapanuli-selatan', pakpak: 'pakpak-bharat', simalungun: 'simalungun', nias: 'nias-selatan', medan: 'kota-medan',
+  'sungai-musi': 'kota-palembang', palembang: 'kota-palembang', besemah: 'kota-pagar-alam', komering: 'oku-timur',
+  semende: 'muara-enim', ogan: 'oku', 'danau-ranau': 'oku-selatan',
 };
 
 export const visitedDistricts = (s: ProgressState) => ADMIN.filter((d) => s.visited.region.includes(d.id));

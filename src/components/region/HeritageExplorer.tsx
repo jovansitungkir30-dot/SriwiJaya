@@ -15,7 +15,7 @@ function Picker({ ids, names, at, onPick, label }: { ids: string[]; names: strin
         const photo = HERITAGE_PHOTOS[id];
         return (
           <button key={id} type="button" aria-pressed={i === at} onClick={() => onPick(i)} className={`relative flex cursor-pointer flex-col overflow-hidden rounded-lg border-2 bg-white/70 text-left transition ${i === at ? 'border-terracotta-500 shadow-lg' : 'border-transparent hover:border-ink/30'}`}>
-            <SafeImage src={`./${photo.file}`} alt="" className="block aspect-[4/3] w-full object-cover" />
+            {photo ? <SafeImage src={`./${photo.file}`} alt="" className="block aspect-[4/3] w-full object-cover" /> : <span aria-hidden="true" className="block aspect-[4/3] w-full bg-forest-900/10" />}
             <span className="block grow px-2.5 py-2 text-sm leading-tight font-semibold">{names[i]}</span>
           </button>
         );
@@ -46,6 +46,7 @@ function Steps({ title, steps }: { title: string; steps: string[] }) {
 
 function Picture({ id }: { id: string }) {
   const p = HERITAGE_PHOTOS[id];
+  if (!p) return <div className="grid aspect-[4/3] place-items-center rounded-lg border border-dashed border-current/30 p-6 text-center text-sm opacity-80">Belum ada foto yang terverifikasi.</div>;
   return <Figure key={p.file} item={p} />;
 }
 

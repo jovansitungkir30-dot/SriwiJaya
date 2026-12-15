@@ -23,7 +23,7 @@ export function TopLeft({ theme, onSelect, onTheme }: { selected: string | null;
       </div>
       {menu && (
         <nav className="hud grid min-w-44 rounded-lg p-2" aria-label="Utama">
-          {[...NAV, ['/alat-musik', 'Alat musik'] as const, ['/artefak', 'Artefak 3D'] as const].map(([to, label]) => <a key={to} className="rounded-md px-3 py-2 text-sm font-semibold hover:bg-cream" href={href(to)}>{label}</a>)}
+          {[...NAV, ['/artefak', 'Artefak 3D'] as const].map(([to, label]) => <a key={to} className="rounded-md px-3 py-2 text-sm font-semibold hover:bg-cream" href={href(to)}>{label}</a>)}
         </nav>
       )}
       <RegionSearch onSelect={onSelect} />

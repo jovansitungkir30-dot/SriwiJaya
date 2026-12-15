@@ -8,9 +8,7 @@ import { shuffle } from '../questions';
 
 /** Which models belong to which room. Each has at least three marked parts, so there is a real choice. */
 const ROOMS: Record<string, string[]> = {
-  arsitektur: ['rumah-bolon', 'siwaluh-jabu', 'omo-sebua'],
-  bunyi: ['gondang'],
-  pamer: ['ulos', 'sigale-gale', 'hombo-batu'],
+  arsitektur: ['rumah-limas', 'arca-megalit', 'prasasti', 'songket'],
 };
 
 function Search({ artifact, topic }: { artifact: Artifact; topic: string }) {

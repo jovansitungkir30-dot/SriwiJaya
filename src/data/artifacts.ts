@@ -1,6 +1,6 @@
 import { fact, type Fact } from './types';
 
-export type ModelId = 'rumah-bolon' | 'siwaluh-jabu' | 'omo-sebua' | 'hombo-batu' | 'ulos' | 'gondang' | 'gordang' | 'sigale-gale' | 'gorga';
+export type ModelId = 'rumah-limas' | 'arca-megalit' | 'prasasti' | 'songket';
 
 export interface Hotspot {
   position: [number, number, number];
@@ -24,101 +24,47 @@ export interface Artifact {
 
 export const ARTIFACTS: Artifact[] = [
   {
-    id: 'rumah-bolon', name: 'Rumah Batak Toba (Rumah Bolon)', origin: 'Batak Toba', regionId: 'samosir', camera: [7, 3.5, 8],
-    description: 'Studi sederhana rumah panggung dengan atap pelana yang melengkung dan bagian depan atap yang berhias.',
-    history: fact('history', 'Arsitektur Batak Toba dikenal dengan rumah panggung kayu, bubungan atap melengkung, dan ujung atap yang menjorok.', 'batakArchitecture', 'tobaHouseForm'),
-    significance: fact('interpretation', 'Para peneliti membaca bentuk dan ornamen rumah ini sebagai pembawa makna budaya.', 'tobaHouseForm'),
+    id: 'rumah-limas', name: 'Rumah Limas', origin: 'Sumatera Selatan, tradisi Palembang', regionId: 'kota-palembang', camera: [8, 4.5, 9],
+    description: 'Studi sederhana rumah panggung dengan atap limas dan lantai bertingkat. Proporsi dan hiasannya disederhanakan.',
+    history: fact('history', 'Rumah Limas, juga disebut Rumah Bari, adalah rumah tradisional Sumatera Selatan berbentuk panggung dengan atap limas.', 'wLimas'),
+    significance: fact('tradition', 'Lantainya dibuat bertingkat. Tamu biasanya diterima di teras atau lantai kedua, sedangkan bagian bertingkat (bengkilas) dipakai untuk kepentingan keluarga seperti hajatan.', 'wLimas'),
     hotspots: [
-      { position: [0, 3.55, 2.35], label: 'Atap pelana', text: 'Bubungannya melandai di tengah dan naik ke arah kedua ujung.' },
-      { position: [0, 2.15, 2.05], label: 'Bagian depan atap', text: 'Bagian depan menjadi pusat ornamen ukir dan lukis. Pola di sini hanya pengganti abstrak untuk gorga, bukan salinan motif asli.' },
-      { position: [1.35, 0.55, 1.4], label: 'Tiang', text: 'Lantai hunian ditinggikan dari tanah dengan tiang kayu.' },
+      { position: [0, 3.6, 0], label: 'Atap limas', text: 'Atap berbentuk limas, yaitu piramida bersegi, memberi rumah ini namanya.' },
+      { position: [0, 1.5, 1.9], label: 'Lantai bertingkat', text: 'Lantai dibuat bertingkat. Model ini hanya menunjukkan dua tingkat; rumah asli bisa lebih rumit.' },
+      { position: [1.5, 0.6, 2], label: 'Tiang panggung', text: 'Rumah ditinggikan dari tanah dengan tiang kayu.' },
     ],
   },
   {
-    id: 'siwaluh-jabu', name: 'Rumah Karo (Siwaluh Jabu)', origin: 'Karo', regionId: 'karo', camera: [7.5, 4, 8.5],
-    description: 'Studi sederhana rumah besar bersama dengan atap tinggi berlapis.',
-    history: fact('history', 'Sebuah kajian mendokumentasikan rumah siwaluh jabu di Lingga, sebuah desa Karo.', 'karoSpace'),
-    significance: fact('tradition', 'Secara tradisi, delapan rumah tangga berbagi rumah ini pada tempat yang ditentukan adat. Kajian tahun 2020 menemukan penempatan itu sudah tidak dijalankan di Lingga.', 'karoSpace'),
+    id: 'arca-megalit', name: 'Studi arca megalit Besemah', origin: 'Dataran tinggi Besemah (Lahat dan Pagar Alam)', regionId: 'lahat', camera: [5, 3, 7],
+    description: 'Representasi sosok batu bergaya Besemah. Model ini tidak meniru arca tertentu; bentuknya sengaja sederhana.',
+    history: fact('history', 'Peninggalan megalitik Besemah pertama kali ditulis L. Ullmann pada 1850. Sedikitnya 19 situs tercatat pada 1996 di dataran tinggi seluas sekitar 80 km².', 'wMegalit'),
+    significance: fact('interpretation', 'Peneliti menafsirkan patung megalitik Besemah, yang dipahat dari batuan andesit, sebagai wujud arwah leluhur. Ini penafsiran, bukan fakta yang pasti.', 'wMegalit'),
     hotspots: [
-      { position: [0, 4.1, 0], label: 'Atap berlapis', text: 'Atap yang tinggi mendominasi bentuknya. Model ini menyederhanakan susunan dan ujung atapnya.' },
-      { position: [2.25, 1.35, 0], label: 'Ruang bersama', text: 'Secara tradisi, beberapa rumah tangga tinggal di bawah satu atap, masing-masing pada tempat adatnya.' },
-      { position: [0, 0.75, 2.2], label: 'Teras depan', text: 'Dalam representasi ini, teras yang ditinggikan mengantar ke pintu masuk.' },
+      { position: [0, 2.6, 0.5], label: 'Kepala', text: 'Wajah pada arca asli bervariasi. Model ini sengaja tidak memberi raut tertentu.' },
+      { position: [0, 1.2, 0.6], label: 'Badan', text: 'Arca asli dipahat dari batu andesit dengan bentuk yang disebut dinamis dan realistik oleh peneliti seni rupa.' },
+      { position: [0, 0.25, 1.5], label: 'Alas', text: 'Alas batu pada model ini hanya penanda tempat berdiri, bukan struktur situs yang sebenarnya.' },
     ],
   },
   {
-    id: 'omo-sebua', name: 'Rumah besar Nias (Omo Sebua)', origin: 'Nias, tradisi selatan', regionId: 'nias', camera: [7.5, 4.5, 9],
-    description: 'Studi sederhana rumah pemimpin dengan atap sangat tinggi serta susunan tiang dan penopang yang rapat.',
-    history: fact('history', 'Omo sebua adalah rumah besar para pemimpin, dibangun di atas tiang kayu yang sangat besar dengan atap curam.', 'omoSebua'),
-    significance: fact('history', 'Arsitektur kayu Nias dikaji karena ketahanannya terhadap gempa.', 'niasQuake'),
-    materials: fact('history', 'Tiang kayu keras yang berat, dengan bagian struktur yang disambung tanpa mengandalkan paku.', 'omoSebua'),
+    id: 'prasasti', name: 'Studi batu prasasti', origin: 'Palembang, masa Sriwijaya', regionId: 'kota-palembang', camera: [4.5, 3, 6.5],
+    description: 'Lempeng batu bergaris yang mengingatkan pada prasasti. Garis di permukaannya hanya hiasan dan bukan aksara.',
+    history: fact('history', 'Prasasti Kedukan Bukit ditemukan pada akhir 1920 di Palembang; tanggal pastinya berbeda antarsumber. Prasasti ini ditulis dalam bahasa Melayu Kuno dan bertarikh 682 (604 Saka).', 'wKedukan', 'unimedSriwijaya'),
+    significance: fact('history', 'Prasasti ini termasuk bukti tertulis tertua tentang Sriwijaya.', 'wKedukan', 'wSriwijaya'),
     hotspots: [
-      { position: [0, 4.9, 0.9], label: 'Atap curam', text: 'Ketinggian atap adalah salah satu ciri paling mencolok rumah ini.' },
-      { position: [1.2, 0.8, 1.55], label: 'Penopang menyilang', text: 'Kayu tegak dan miring bekerja bersama. Ini membantu bangunan merespons guncangan.' },
-      { position: [-1.4, 0.12, 1.55], label: 'Alas batu', text: 'Dalam representasi prinsip fondasi ini, tiang bertumpu di atas batu.' },
+      { position: [0, 1.6, 0.4], label: 'Bidang tulisan', text: 'Pada prasasti asli, permukaan dipenuhi aksara. Garis pada model ini hanya hiasan.' },
+      { position: [0, 3.1, 0.3], label: 'Puncak melengkung', text: 'Bentuk puncak pada model ini hanya penyederhanaan.' },
+      { position: [0, 0.15, 1], label: 'Alas', text: 'Alas hanyalah penopang model agar berdiri.' },
     ],
   },
   {
-    id: 'hombo-batu', name: 'Susunan lompat batu (Hombo Batu)', origin: 'Nias, tradisi selatan', regionId: 'nias', camera: [5.5, 3, 6.5],
-    description: 'Representasi susunan batu tinggi yang dilompati dalam fahombo. Pelompatnya tidak disimulasikan.',
-    history: fact('history', 'Sejumlah keterangan mengaitkan lompat batu dengan latihan pada masa pertikaian antarkampung.', 'hombo'),
-    significance: fact('contemporary', 'Kini tradisi ini menjadi peragaan budaya dan simbol Nias Selatan.', 'hombo'),
+    id: 'songket', name: 'Studi kain songket', origin: 'Tradisi tenun Palembang', regionId: 'kota-palembang', camera: [0, 0.8, 6.5],
+    description: 'Kain merah dengan garis dan belah ketupat emas rancangan sendiri. Tampilannya mengesankan songket dan bukan salinan motif tertentu.',
+    history: fact('tradition', 'Songket Palembang ditetapkan sebagai Warisan Budaya Takbenda Indonesia pada 2013. Benangnya emas dan perak, dengan motif yang masing-masing bermakna.', 'wSongket', 'artsSongket'),
+    significance: fact('tradition', 'Songket umumnya dipakai sebagai pakaian adat Palembang pada upacara perkawinan dan upacara cukur rambut bayi, serta sebagai busana penari Gending Sriwijaya.', 'wSongket'),
     hotspots: [
-      { position: [0, 2.7, 0], label: 'Puncak', text: 'Keterangan yang terbit menyebut tinggi sekitar dua meter atau lebih; angkanya beragam.' },
-      { position: [0.85, 1.2, 0.35], label: 'Susunan batu', text: 'Pola blok pada model ini hanya ilustrasi.' },
-      { position: [0, 0.35, 1.35], label: 'Batu tumpuan', text: 'Dalam representasi ini, batu kecil di depan susunan menandai tempat bertumpu sebelum melompat.' },
-    ],
-  },
-  {
-    id: 'ulos', name: 'Studi kain ulos', origin: 'Tradisi tenun Batak', regionId: 'toba', camera: [0, 1.2, 6.5],
-    description: 'Kain bergaris rancangan sendiri yang dibuat lewat kode. Tampilannya mengesankan tenunan dan bukan salinan jenis ulos tertentu.',
-    history: fact('contemporary', 'Menenun ulos masih menjadi kerajinan yang hidup di kawasan Toba.', 'unescoUlosProject'),
-    significance: fact('tradition', 'Memberikan ulos dapat mengungkapkan berkat dan kasih sayang dalam hubungan kekerabatan.', 'ulosStudy', 'ulosEncyclopedia'),
-    hotspots: [
-      { position: [0, 0.9, 0.25], label: 'Bidang tengah', text: 'Garis yang tampak di sini hanya hiasan. Jenis ulos asli punya rancangan dan nama khusus yang sebaiknya dipelajari dari para penenun.' },
-      { position: [-1.75, 0.1, 0.25], label: 'Tepi', text: 'Tepi dan garis adalah hasil nyata dari cara benang disusun di alat tenun.' },
-      { position: [0.6, -1.65, 0.2], label: 'Rumbai', text: 'Dalam representasi ini, ujung benang yang lepas membentuk rumbai.' },
-    ],
-  },
-  {
-    id: 'gondang', name: 'Taganing dan ogung', origin: 'Batak Toba', regionId: 'toba', camera: [4.5, 3, 7],
-    description: 'Sebagian dari gondang sabangunan: sederet gendang bernada dengan gong gantung.',
-    history: fact('tradition', 'Ansambel lengkapnya juga mencakup gendang gordang, sarune bolon, dan hesek. Jumlah alatnya beragam.', 'gondangRitual', 'taganing'),
-    significance: fact('tradition', 'Gondang dan tortor berkaitan erat dalam upacara Toba.', 'gondangRitual'),
-    hotspots: [
-      { position: [0, 2.05, 0.5], label: 'Taganing', text: 'Gendang berbeda ukuran menghasilkan nada berbeda. Taganing dapat membawakan pola melodi.' },
-      { position: [2.5, 1.6, 0.2], label: 'Ogung', text: 'Gong memainkan pola berulang yang saling mengisi.' },
-      { position: [-1.65, 0.7, 0.45], label: 'Rangka', text: 'Rangka pada model ini adalah penyangga yang disederhanakan.' },
-    ],
-  },
-  {
-    id: 'gordang', name: 'Gordang Sambilan', origin: 'Mandailing', regionId: 'mandailing', camera: [5, 3.5, 7.5],
-    description: 'Sembilan gendang dengan ukuran bertingkat. Proporsi dan penempatannya disederhanakan.',
-    history: fact('tradition', 'Gordang Sambilan secara harfiah berarti sembilan gendang.', 'gordang'),
-    significance: fact('tradition', 'Ansambel ini bagian dari upacara penting dan penggunaannya diatur adat.', 'gordang'),
-    hotspots: [
-      { position: [0, 2.55, 0], label: 'Gendang terbesar', text: 'Perbedaan ukuran menghasilkan karakter suara yang berbeda.' },
-      { position: [-2.4, 1.35, 0.2], label: 'Deret bertingkat', text: 'Kesembilan gendang dimainkan bersama oleh beberapa pemusik.' },
-    ],
-  },
-  {
-    id: 'sigale-gale', name: 'Studi boneka Sigale-gale', origin: 'Batak Toba, Samosir', regionId: 'samosir', camera: [3.5, 2.5, 7],
-    description: 'Representasi boneka kayu di atas peti yang sengaja dibuat polos. Model ini tidak meniru wajah, busana, atau mekanisme sigale-gale asli mana pun.',
-    history: fact('tradition', 'Sigale-gale adalah boneka kayu Batak Toba dari Samosir yang terkait dengan upacara kematian papurpur sapata bagi orang terpandang yang meninggal tanpa keturunan.', 'sigalegale'),
-    significance: fact('contemporary', 'Kini boneka ini juga dikenal luas oleh wisatawan. Latar upacara kematiannya patut dihormati ketika ditampilkan sebagai pertunjukan.', 'sigalegale'),
-    hotspots: [
-      { position: [0, 3.15, 0.35], label: 'Sosok', text: 'Boneka ini sosok kayu menyerupai manusia. Raut wajahnya sengaja dibiarkan polos.' },
-      { position: [0.74, 2.2, 0.3], label: 'Lengan', text: 'Boneka ini dibuat agar dapat bergerak. Sendi pada model ini hanya ilustrasi.' },
-      { position: [1.0, 0.55, 0.68], label: 'Peti alas', text: 'Dalam representasi ini, sosok berdiri di atas alas berbentuk peti.' },
-    ],
-  },
-  {
-    id: 'gorga', name: 'Studi panel ornamen', origin: 'Terinspirasi warna gorga Batak Toba', regionId: 'samosir', camera: [0, 0.6, 6],
-    description: 'Panel geometris rancangan sendiri dengan warna merah, putih, dan hitam. Sengaja tidak meniru motif gorga.',
-    history: fact('contemporary', 'Ukiran gorga adalah kerajinan Batak Toba yang pernah dimasukkan UNESCO dalam sebuah proyek pemulihan.', 'unescoUlosProject'),
-    significance: fact('interpretation', 'Tiap motif dipahami membawa makna. Situs ini tidak memberi makna pada motif tanpa sumber yang terverifikasi.'),
-    hotspots: [
-      { position: [0, 0, 0.35], label: 'Tiga warna', text: 'Merah, putih, dan hitam lazim dikaitkan dengan gorga.' },
-      { position: [1.45, 1.1, 0.3], label: 'Mengapa bukan salinan?', text: 'Mengarang motif tiruan lalu memberinya makna akan menyesatkan. Panel ini tidak mengklaim makna simbolis apa pun.' },
+      { position: [0, 0.3, 0.3], label: 'Belah ketupat emas', text: 'Pola ini rancangan sendiri. Motif songket asli punya nama dan makna yang sebaiknya dipelajari dari pengrajinnya.' },
+      { position: [0, 1.3, 0.3], label: 'Garis emas bagian atas', text: 'Pita emas di dekat tepi atas hanya hiasan pada model ini.' },
+      { position: [-1.75, 1.2, 0.3], label: 'Tepi', text: 'Garis emas di tepi menggambarkan benang logam yang ditenun bersama benang dasar.' },
     ],
   },
 ];

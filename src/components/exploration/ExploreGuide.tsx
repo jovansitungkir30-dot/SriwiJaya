@@ -1,10 +1,10 @@
-/** Butet on the map: short, step-by-step hints on how to explore, ending with an area the visitor has not opened yet. */
+/** The guide on the map: short, step-by-step hints on how to explore, ending with an area the visitor has not opened yet. */
 import { useMemo, useState } from 'react';
 import { ADMIN, fullName, visitedDistricts } from '../../data/atlas';
 import { useProgress } from '../../lib/progress';
 import Mascot from '../Mascot';
 
-const KEY = 'butet-guide';
+const KEY = 'atlas-guide';
 const read = () => {
   try {
     return sessionStorage.getItem(KEY) !== 'closed';
@@ -46,17 +46,17 @@ export default function ExploreGuide({ onOpen }: { onOpen: (id: string) => void 
 
   if (!open) {
     return (
-      <button type="button" onClick={() => toggle(true)} aria-label="Buka pemandu Butet" className="map-btn absolute bottom-40 left-3 z-20 grid size-14 place-items-center overflow-hidden !p-0 max-md:hidden">
-        <Mascot pose="tunjuk" className="h-12 w-auto" />
+      <button type="button" onClick={() => toggle(true)} aria-label="Buka pemandu atlas" className="map-btn absolute bottom-40 left-3 z-20 grid size-14 place-items-center overflow-hidden !p-0 max-md:hidden">
+        <Mascot pose="tunjuk" className="w-14" />
       </button>
     );
   }
 
   return (
-    <aside aria-label="Pemandu Butet" className="absolute bottom-40 left-3 z-20 flex w-[19rem] flex-col items-start gap-1 max-md:hidden">
+    <aside aria-label="Pemandu atlas" className="absolute bottom-40 left-3 z-20 flex w-[19rem] flex-col items-start gap-1 max-md:hidden">
       <div className="hud relative rounded-xl p-3 text-sm leading-snug" aria-live="polite">
         <button type="button" className="absolute top-1 right-1 grid size-7 cursor-pointer place-items-center rounded-full text-base hover:bg-black/10" aria-label="Tutup pemandu" onClick={() => toggle(false)}>✕</button>
-        <p className="m-0 pr-6 text-xs font-semibold opacity-70">Butet · langkah {Math.min(step + 1, TIPS.length + 1)} dari {TIPS.length + 1}</p>
+        <p className="m-0 pr-6 text-xs font-semibold opacity-70">Pemandu · langkah {Math.min(step + 1, TIPS.length + 1)} dari {TIPS.length + 1}</p>
         {last ? (
           suggestion ? (
             <p className="mt-1 mb-0">
@@ -75,7 +75,7 @@ export default function ExploreGuide({ onOpen }: { onOpen: (id: string) => void 
         <span aria-hidden="true" className="absolute -bottom-1.5 left-12 size-3 rotate-45 border-r border-b border-black/15 bg-[rgb(246_240_225)]" />
       </div>
       {/* The mascot sits below the bubble and points right, at the map. */}
-      <Mascot pose="tunjuk" className="ml-2 h-36 w-auto drop-shadow-[0_6px_10px_rgb(0_0_0/0.45)]" />
+      <Mascot pose="tunjuk" className="ml-2 w-32" />
     </aside>
   );
 }

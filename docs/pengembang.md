@@ -2,6 +2,8 @@
 
 Kembali ke [README](../README.md).
 
+> Catatan: dokumen ini ditulis untuk versi Sumatera Utara dan belum diperbarui seluruhnya. Bagian Supabase dan build masih berlaku; rujukan ke data, foto, dan skrip lama perlu dibaca dengan hati-hati.
+
 ## Menjalankan dan mem-build
 
 ```bash

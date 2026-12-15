@@ -1,3 +1,5 @@
+import { ARTIFACTS } from './artifacts';
+import { LANDMARKS } from './landmarks';
 import { fact, type Fact } from './types';
 
 export interface DioramaSpot {
@@ -27,75 +29,83 @@ export interface Diorama {
   quiz: DioramaQuestion[];
 }
 
+type At = [number, number, number];
+type Topic = DioramaSpot['topic'];
+
+/** Re-uses a sourced fact from the landmark of the same area, so the diorama and the landmark page never disagree. */
+const lm = (area: string, i: number, position: At, topic: Topic, title?: string): DioramaSpot => {
+  const s = LANDMARKS[area].spots[i];
+  return { id: `s${i}`, title: title ?? s.title, topic, position, info: s.info };
+};
+const fromFact = (id: string, title: string, topic: Topic, position: At, info: Fact): DioramaSpot => ({ id, title, topic, position, info });
+const art = (id: string) => ARTIFACTS.find((a) => a.id === id)!;
+const q = (text: string, options: string[], answer: number, why: string): DioramaQuestion => ({ q: text, options, answer, why });
+const facts = (area: string) => LANDMARKS[area].facts;
+
+/**
+ * Hand-built scenes. Every other area has a scene built from its landmark (see scenes.ts); an entry here replaces it
+ * with a richer one. Shapes are artistic interpretations, never surveys or replicas.
+ */
 export const DIORAMAS: Record<string, Diorama> = {
-  samosir: {
-    id: 'samosir', title: 'Tepi danau di Samosir',
-    summary: 'Rumah panggung Batak Toba di dekat Danau Toba.',
-    caveat: 'Tata letak, perahu, pepohonan, dan bukit adalah ilustrasi suasana, bukan rekaman kampung tertentu. Pola pada atap bukan motif gorga asli.',
+  'kota-palembang': {
+    id: 'kota-palembang',
+    title: 'Palembang di tepi Sungai Musi',
+    summary: 'Sungai Musi dengan Jembatan Ampera, prasasti, Rumah Limas, dan kain songket: empat penanda Palembang dalam satu meja.',
+    caveat: 'Tata letak, jarak, dan bentuk disederhanakan. Ampera tanpa bandul dan bagian tengah yang dahulu dapat diangkat; prasasti tanpa aksara; Rumah Limas dan songket rancangan sendiri. Perahu dan rumah di seberang hanya ilustrasi suasana.',
     spots: [
-      { id: 'atap', title: 'Atap pelana', topic: 'Struktur', position: [-2.1, 4.5, 1.4], info: fact('history', 'Rumah Batak Toba beratap lengkung menyerupai pelana, dengan ujung atap yang menjorok.', 'batakArchitecture', 'tobaHouseForm') },
-      { id: 'tiang', title: 'Rumah panggung', topic: 'Struktur', position: [-0.9, 0.8, 0.4], info: fact('history', 'Lantai hunian ditinggikan di atas tiang-tiang kayu.', 'batakArchitecture') },
-      { id: 'gorga', title: 'Bagian depan berhias', topic: 'Ornamen', position: [-2.25, 2.5, 1], info: fact('tradition', 'Bagian depan rumah menjadi tempat gorga, seni ukir dan lukis yang dikenal dengan warna merah, putih, dan hitam.') },
-      { id: 'makna', title: 'Makna bentuk', topic: 'Makna budaya', position: [4.4, 3.5, -1.2], info: fact('interpretation', 'Para peneliti membaca bentuk rumah dan bagian dalamnya sebagai pembawa makna budaya.', 'tobaHouseForm') },
-      { id: 'danau', title: 'Danau Toba', topic: 'Lanskap', position: [-1.6, 0.5, 7.3], info: fact('history', 'Danau Toba mengisi kaldera besar, cekungan yang terbentuk akibat amblesan saat letusan gunung api dahsyat.', 'nasaToba') },
+      lm('kota-palembang', 0, [0.95, 5.7, 1.1], 'Struktur'),
+      lm('kota-palembang', 1, [0, 1.6, 2.6], 'Makna budaya'),
+      lm('kota-palembang', 2, [-5.5, 0.3, 2.2], 'Lanskap'),
+      fromFact('prasasti', 'Prasasti Kedukan Bukit', 'Makna budaya', [5.3, 1.5, -5], art('prasasti').history),
+      fromFact('limas', 'Rumah Limas', 'Fungsi ruang', [-5.2, 2.2, -5.6], art('rumah-limas').significance),
+      fromFact('songket', 'Songket', 'Tradisi', [-1.3, 1.0, -5.2], art('songket').significance),
     ],
     quiz: [
-      { q: 'Seperti apa bentuk atap rumah Batak Toba?', options: ['Kubah bundar', 'Lengkung menyerupai pelana', 'Datar'], answer: 1, why: 'Bubungannya melandai di tengah dan naik ke ujung.' },
-      { q: 'Cekungan Danau Toba terbentuk oleh…', options: ['Amblesan kaldera vulkanik', 'Galian manusia', 'Meteor'], answer: 0, why: 'Danau ini mengisi sebuah kaldera.' },
-      { q: 'Warna yang lekat dengan gorga adalah…', options: ['Biru, kuning, ungu', 'Merah, putih, hitam', 'Hijau dan emas'], answer: 1, why: 'Gorga dikenal dengan tiga warna itu.' },
+      ...LANDMARKS['kota-palembang'].quiz.slice(0, 2),
+      q('Di Rumah Limas, tamu biasanya diterima di…', ['Teras atau lantai kedua', 'Dapur', 'Kolong rumah'], 0, 'Tamu biasanya diterima di teras atau lantai kedua; bagian bertingkat dipakai keluarga untuk hajatan.'),
+      q('Songket Palembang ditetapkan sebagai Warisan Budaya Takbenda Indonesia pada…', ['2013', '1962', '1943'], 0, 'Penetapannya pada 2013.'),
     ],
   },
-  karo: {
-    id: 'karo', title: 'Dataran tinggi Karo',
-    summary: 'Rumah besar siwaluh jabu di lingkungan dataran tinggi.',
-    caveat: 'Gunung, ladang, dan pagar adalah ilustrasi suasana dataran tinggi, bukan tempat tertentu. Susunan atap disederhanakan.',
+  'kota-pagar-alam': {
+    id: 'kota-pagar-alam',
+    title: 'Kaki Gunung Dempo',
+    summary: 'Gunung Dempo menjulang di atas kebun teh, dengan pabrik teh dan arca-arca batu Besemah di padang.',
+    caveat: 'Kerucut Dempo, petak teh, pabrik, dan arca batu disederhanakan dan ditata ulang. Kawah, hutan, jalur pendakian, dan letak sebenarnya situs megalit tidak digambarkan akurat.',
     spots: [
-      { id: 'rumah', title: 'Satu atap, delapan rumah tangga', topic: 'Fungsi ruang', position: [-1.2, 2.5, 1], info: fact('history', 'Nama siwaluh jabu merujuk pada delapan rumah tangga di bawah satu atap. Rumah panggung ini dapat mencapai tinggi sekitar 12 meter dengan dinding yang miring ke luar.', 'karoSpace') },
-      { id: 'ruang', title: 'Batas yang tak terlihat', topic: 'Fungsi ruang', position: [0.9, 1.6, 0.4], info: fact('tradition', 'Secara tradisi antarruang tidak berdinding. Adatlah yang menandai batas dan menentukan siapa menempati tiap tempat, beserta tanggung jawabnya.', 'karoSpace') },
-      { id: 'kini', title: 'Keadaan masa kini', topic: 'Makna budaya', position: [5.2, 3.4, -1.4], info: fact('contemporary', 'Kajian tahun 2020 di Desa Lingga menemukan sekat tambahan, rumah yang tidak lagi dihuni delapan keluarga, dan perawatan yang menurun.', 'karoSpace') },
-      { id: 'atap', title: 'Atap tinggi berlapis', topic: 'Struktur', position: [-1.2, 4.4, -0.9], info: fact('interpretation', 'Atap yang tinggi mendominasi sosok rumah. Model ini menyederhanakan lapisan dan ujung atapnya.') },
-      { id: 'teras', title: 'Teras depan (ture)', topic: 'Fungsi ruang', position: [-1.2, 1.05, 1.5], info: fact('contemporary', 'Menurut kajian di Lingga, ture sudah tidak lagi dipakai sebagai tempat melahirkan seperti dahulu.', 'karoSpace') },
+      lm('kota-pagar-alam', 0, [0, 6.4, -6.4], 'Lanskap'),
+      lm('kota-pagar-alam', 1, [0.4, 1.0, 0.5], 'Lanskap'),
+      lm('kota-pagar-alam', 2, [-5.6, 1.6, 3.6], 'Fungsi ruang'),
+      fromFact('megalit', 'Arca batu Besemah', 'Makna budaya', [5.2, 1.9, 2.6], facts('lahat').traditions![0]!),
+      fromFact('situs', 'Situs di bukit dan lembah', 'Lanskap', [7.0, 1.6, 0.8], facts('lahat').architecture![0]!),
     ],
-    quiz: [
-      { q: '“Siwaluh jabu” merujuk pada…', options: ['Delapan rumah tangga', 'Sembilan gendang', 'Lima wilayah adat'], answer: 0, why: 'Delapan rumah tangga berbagi satu rumah.' },
-      { q: 'Secara tradisi, apa yang membatasi ruang di dalamnya?', options: ['Tembok batu', 'Aturan adat', 'Tidak ada aturan'], answer: 1, why: 'Batasnya tidak berupa dinding, melainkan adat.' },
-      { q: 'Menurut kajian 2020 di Lingga, penempatan berdasarkan peran…', options: ['Masih dijalankan penuh', 'Sudah tidak dijalankan', 'Baru saja dimulai'], answer: 1, why: 'Kajian itu mencatat praktiknya sudah berubah.' },
-    ],
+    quiz: LANDMARKS['kota-pagar-alam'].quiz,
   },
-  'mandailing-natal': {
-    id: 'mandailing-natal', title: 'Pusat huta Mandailing',
-    summary: 'Bagas Godang, halaman luas, dan Sopo Godang sebagai satu kesatuan.',
-    caveat: 'Susunan ini ilustrasi dari keterangan tertulis, bukan replika terukur. Penempatan Gordang Sambilan di balai dipakai sebagai contoh; sumber berbeda soal tempat penyimpanannya.',
+  'oku-selatan': {
+    id: 'oku-selatan',
+    title: 'Danau Ranau dan Gunung Seminung',
+    summary: 'Danau kaldera di perbatasan OKU Selatan dan Lampung Barat, dengan Gunung Seminung dan Pulau Marisa.',
+    caveat: 'Bentuk danau, lereng gunung, dan pulau digambar sederhana. Pondok di Pulau Marisa, perahu, dan dermaga hanyalah ilustrasi.',
     spots: [
-      { id: 'bagas', title: 'Bagas Godang', topic: 'Fungsi ruang', position: [-2.6, 2.4, -1.9], info: fact('history', 'Bagas Godang adalah rumah panggung kediaman raja adat. Bangunan ini juga pernah menjadi tempat upacara adat dan tempat berlindung warga.', 'mandailingBuildings') },
-      { id: 'bindu', title: 'Ornamen bindu', topic: 'Ornamen', position: [-0.4, 3.9, -1.2], info: fact('interpretation', 'Ornamen segitiga bindu di bagian depan atap dimaknai sebagai lambang Dalihan Na Tolu. Pola pada model ini disederhanakan.', 'mandailingBuildings') },
-      { id: 'halaman', title: 'Halaman luas', topic: 'Struktur', position: [-1.6, 0.3, 1.6], info: fact('history', 'Sopo Godang terletak di depan Bagas Godang, dipisahkan oleh halaman yang luas.', 'mandailingBuildings') },
-      { id: 'sopo', title: 'Sopo Godang', topic: 'Fungsi ruang', position: [5.4, 3.6, 2.6], info: fact('history', 'Sopo Godang adalah balai terbuka tanpa dinding untuk musyawarah, peradilan adat, pertunjukan, dan belajar.', 'mandailingBuildings') },
-      { id: 'gordang', title: 'Gordang Sambilan', topic: 'Tradisi', position: [5.1, 1.45, 2.7], info: fact('tradition', 'Gordang Sambilan adalah ansambel sembilan gendang dengan ukuran bertingkat yang dimainkan pada upacara penting. Penggunaannya diatur adat.', 'gordang') },
+      lm('oku-selatan', 0, [0, 0.4, 0.8], 'Lanskap'),
+      lm('oku-selatan', 1, [-3.8, 5.2, -8.2], 'Lanskap'),
+      lm('oku-selatan', 2, [1.6, 1.2, -1.2], 'Lanskap'),
+      fromFact('kaldera', 'Letusan dan kaldera', 'Lanskap', [3.8, 0.4, 3.2], facts('oku-selatan').history![1]!),
+      fromFact('nelayan', 'Nelayan danau', 'Tradisi', [-2.6, 0.7, 0.6], facts('oku-selatan').traditions![0]!),
     ],
-    quiz: [
-      { q: 'Apa ciri bangunan Sopo Godang?', options: ['Balai terbuka tanpa dinding', 'Rumah tertutup bertingkat', 'Menara batu'], answer: 0, why: 'Balai ini terbuka dan dipakai untuk musyawarah.' },
-      { q: 'Ornamen bindu dimaknai sebagai lambang…', options: ['Dalihan Na Tolu', 'Silima Suak', 'Hombo batu'], answer: 0, why: 'Bentuk segitiganya dikaitkan dengan Dalihan Na Tolu.' },
-      { q: 'Gordang Sambilan terdiri atas…', options: ['Tiga gong', 'Sembilan gendang', 'Dua belas seruling'], answer: 1, why: 'Sambilan berarti sembilan.' },
-    ],
+    quiz: LANDMARKS['oku-selatan'].quiz,
   },
-  'nias-selatan': {
-    id: 'nias-selatan', title: 'Permukiman batu Nias Selatan',
-    summary: 'Jalan berlapis batu, rumah adat, dan susunan lompat batu.',
-    caveat: 'Ini bukan denah Bawomataluo. Jumlah rumah, letak batu, dan posisi susunan lompat batu hanya ilustrasi; rumah-rumah samping memakai model yang disederhanakan.',
+  lahat: {
+    id: 'lahat',
+    title: 'Padang megalit Besemah',
+    summary: 'Lima arca batu bergaya Besemah di padang berbukit, dengan penjelasan penelitian dan penafsirannya.',
+    caveat: 'Arca-arca ini tafsir artistik bentuk megalit Besemah (sikap condong ke depan, kaki ditekuk), bukan replika arca tertentu. Jumlah, ukuran, dan susunan hanya ilustrasi; situs asli tersebar di bukit dan lembah.',
     spots: [
-      { id: 'sebua', title: 'Omo sebua', topic: 'Struktur', position: [0, 5.2, -5.2], info: fact('history', 'Omo sebua, rumah besar para pemimpin, berdiri di atas tiang kayu yang sangat besar dengan atap yang tinggi dan curam.', 'omoSebua') },
-      { id: 'gempa', title: 'Struktur dan gempa', topic: 'Material', position: [1, 0.9, -4.7], info: fact('history', 'Penelitian tentang gempa 2004 dan 2005 menemukan rumah tradisional Nias bertahan sangat baik, walaupun ada yang miring, roboh, atau rusak.', 'niasQuake') },
-      { id: 'batu', title: 'Karya batu', topic: 'Makna budaya', position: [-2.35, 1.4, -2.2], info: fact('history', 'Bawomataluo dikenal dengan karya batu monumental yang menyatu dengan tata permukimannya.', 'unescoBawomataluo') },
-      { id: 'hombo', title: 'Hombo batu', topic: 'Tradisi', position: [0.2, 3, 4.2], info: fact('history', 'Sejumlah keterangan mengaitkan lompat batu dengan persiapan menghadapi pertikaian antarkampung. Kini tradisi ini menjadi peragaan dan simbol budaya.', 'hombo') },
-      { id: 'unesco', title: 'Status warisan', topic: 'Makna budaya', position: [4.4, 3.4, 0.1], info: fact('contemporary', 'Permukiman tradisional Bawomataluo tercantum dalam Daftar Sementara UNESCO sejak 2009. Statusnya belum ditetapkan sebagai Situs Warisan Dunia.', 'unescoBawomataluo') },
+      lm('lahat', 0, [0.6, 2.7, -0.4], 'Struktur'),
+      lm('lahat', 1, [-3.2, 2.2, 1.2], 'Makna budaya'),
+      lm('lahat', 2, [0.3, 0.6, 3.6], 'Lanskap'),
+      fromFact('ullmann', 'Penelitian pertama', 'Makna budaya', [3.8, 1.8, 1.6], facts('lahat').history![0]!),
+      fromFact('survei', 'Sebaran situs', 'Lanskap', [5.4, 1.6, -2.6], facts('lahat').history![1]!),
     ],
-    quiz: [
-      { q: 'Omo sebua adalah…', options: ['Rumah besar para pemimpin', 'Alat musik', 'Kain tenun'], answer: 0, why: 'Itu rumah monumental para pemimpin.' },
-      { q: 'Kini hombo batu terutama menjadi…', options: ['Latihan perang aktif', 'Peragaan dan simbol budaya', 'Cara membangun rumah'], answer: 1, why: 'Tujuannya sudah berubah seiring waktu.' },
-      { q: 'Status UNESCO Bawomataluo menurut sumber di sini…', options: ['Daftar Sementara', 'Situs Warisan Dunia', 'Tidak pernah diusulkan'], answer: 0, why: 'Masuk Daftar Sementara belum berarti ditetapkan.' },
-    ],
+    quiz: LANDMARKS['lahat'].quiz,
   },
 };
-
-export const SPOT_COUNT = Object.values(DIORAMAS).reduce((n, d) => n + d.spots.length, 0);

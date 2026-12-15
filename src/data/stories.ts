@@ -19,60 +19,30 @@ export interface Story {
 
 export const STORIES: Story[] = [
   {
-    id: 'legend', title: 'Legenda Danau Toba', kicker: 'Cerita tutur', kind: 'folklore',
-    intro: 'Penceritaan ulang dengan kata-kata kami sendiri atas legenda yang dikenal luas. Para penutur berbeda dalam hal nama, tempat, dan rincian.',
+    id: 'musi', title: 'Sungai yang menyatukan', kicker: 'Sejarah dan bentang alam', kind: 'history',
+    intro: 'Dari Sriwijaya sampai sekarang, Sungai Musi dan sungai-sungai besarnya menjadi jalan hidup banyak komunitas.',
     chapters: [
-      { title: 'Tangkapan berwarna emas', photo: 'toba-panorama', fact: fact('folklore', 'Seorang petani bernama Toba, yang hidup sendiri, menarik seekor ikan emas yang tidak biasa dari air. Ikan itu berubah menjadi seorang perempuan.', 'legendGnfi') },
-      { title: 'Sebuah janji', photo: 'samosir-ferry', fact: fact('folklore', 'Perempuan itu bersedia hidup bersamanya dengan satu syarat: asal-usulnya tidak boleh disebut. Mereka dikaruniai seorang anak laki-laki, Samosir.', 'legendGnfi', 'legendDetik') },
-      { title: 'Kata yang tak bisa ditarik', photo: 'ulos-weaving', fact: fact('folklore', 'Suatu hari, karena marah kepada anaknya, Toba menyebut asal-usul ibunya. Janji itu pun terlanggar.', 'legendGnfi') },
-      { title: 'Air dan pulau', photo: 'toba-panorama', fact: fact('folklore', 'Sang anak naik ke tempat tinggi. Ibunya kembali ke air, daratan terendam menjadi danau, dan tempat tinggi itu tersisa sebagai pulau.', 'legendGnfi', 'legendDetik') },
+      { title: 'Sembilan sungai', photo: 'temam', fact: fact('history', 'Sungai Musi sepanjang sekitar 720 km dijuluki Batanghari Sembilan bersama delapan sungai besar yang bermuara ke dalamnya: Komering, Rawas, Batanghari Leko, Lakitan, Kelingi, Lematang, Rupit, dan Ogan.', 'wMusi') },
+      { title: 'Kedatuan di muara', photo: 'taman-sriwijaya', fact: fact('history', 'Sriwijaya adalah kedatuan bahari yang berpusat di Palembang dari sekitar abad ke-7 sampai ke-11. Sejak masa itu Sungai Musi menjadi sarana transportasi utama.', 'wSriwijaya', 'wMusi') },
+      { title: 'Kota yang bertumpu pada sungai', photo: 'ampera', fact: fact('history', 'Jembatan Ampera, yang pembangunannya dimulai pada April 1962, menghubungkan dua sisi kota yang dibelah Sungai Musi.', 'wAmpera') },
     ],
   },
   {
-    id: 'earth', title: 'Apa yang direkam bebatuan', kicker: 'Geologi', kind: 'history',
-    intro: 'Penjelasan ilmiah tentang bentang alam yang sama, dipisahkan dari legendanya.',
+    id: 'megalit', title: 'Batu dan leluhur di Besemah', kicker: 'Arkeologi dan penafsiran', kind: 'interpretation',
+    intro: 'Apa yang tercatat tentang megalit Besemah, dan apa yang masih penafsiran.',
     chapters: [
-      { title: 'Sebuah kaldera', photo: 'samosir-ferry', fact: fact('history', 'Danau Toba mengisi kaldera besar, yaitu cekungan yang terbentuk akibat amblesan saat letusan gunung api dahsyat.', 'nasaToba') },
-      { title: 'Letusan raksasa terakhir', photo: 'toba-panorama', fact: fact('history', 'Letusan raksasa terakhir umumnya diperkirakan terjadi sekitar 74.000 tahun lalu. Perkiraan yang terbit berbeda beberapa ribu tahun.', 'britannicaToba') },
-      { title: 'Pertanyaan terbuka', photo: 'toba-panorama', fact: fact('interpretation', 'Klaim bahwa letusan itu menyebabkan populasi manusia nyaris punah masih diperdebatkan.', 'britannicaToba') },
+      { title: 'Tercatat sejak 1850', photo: 'batu-surau', fact: fact('history', 'L. Ullmann menulis tentang peninggalan megalitik Besemah pada 1850. Van der Hoop pada 1932 menilai usianya lebih tua daripada dugaan awal.', 'wMegalit') },
+      { title: 'Sebaran situs', photo: 'dempo', fact: fact('history', 'Survei 1996 mencatat sedikitnya 19 situs pada sekitar 80 km², sebagian di bukit dan sebagian di lembah.', 'wMegalit') },
+      { title: 'Arca andesit', photo: 'arca-macan', fact: fact('history', 'Patung-patungnya dipahat dari batuan andesit.', 'wMegalit') },
+      { title: 'Tafsir tentang leluhur', photo: 'arca-macan', fact: fact('interpretation', 'Peneliti menafsirkan patung itu sebagai wujud arwah leluhur dalam kosmologi masyarakat Besemah masa itu. Ini penafsiran, bukan fakta yang pasti.', 'wMegalit') },
     ],
   },
   {
-    id: 'kinship', title: 'Tiga kedudukan, satu upacara', kicker: 'Nilai bersama', kind: 'tradition',
-    intro: 'Sistem kekerabatan mengatur siapa yang memberi, siapa yang melayani, dan siapa yang menasihati. Tiap komunitas menamai dan menjalankannya dengan cara sendiri.',
+    id: 'kemaro', title: 'Pulau Kemaro', kicker: 'Cerita rakyat', kind: 'folklore',
+    intro: 'Sebuah pulau kecil di Sungai Musi dan kisah yang dikaitkan dengannya. Ceritanya legenda, bukan catatan sejarah.',
     chapters: [
-      { title: 'Dalihan Na Tolu', photo: 'angkola-tortor', fact: fact('tradition', 'Di lingkungan Toba, Angkola, dan Mandailing, Dalihan Na Tolu menyebut tiga kedudukan kekerabatan yang saling bergantung. Istilahnya berbeda antarkomunitas.', 'dalihanCore') },
-      { title: 'Gambaran tungku', photo: 'tortor', fact: fact('interpretation', 'Ungkapan ini sering dijelaskan lewat tungku dari tiga batu: periuk baru kokoh bila ketiganya menopang.', 'dalihanCore') },
-      { title: 'Falsafah Simalungun', photo: 'simalungun-house', fact: fact('tradition', 'Adat Simalungun mengenal Tolu Sahundulan: tondong untuk nasihat, sanina untuk musyawarah, dan boru untuk tenaga. Ini falsafah milik Simalungun sendiri.', 'simalungunAdat') },
-      { title: 'Peran berpindah', photo: 'tortor', fact: fact('tradition', 'Sebuah kedudukan menggambarkan hubungan, bukan pangkat tetap. Seseorang bisa melayani di satu upacara dan dimuliakan di upacara lain.', 'dalihanCore') },
-    ],
-  },
-  {
-    id: 'ulos', title: 'Kain yang membawa hubungan', kicker: 'Kain tenun', kind: 'tradition',
-    intro: 'Mengapa ulos bermakna lebih daripada benangnya.',
-    chapters: [
-      { title: 'Di alat tenun', photo: 'ulos-weaving', fact: fact('contemporary', 'Menenun ulos masih menjadi kerajinan yang dikerjakan di kawasan Toba.', 'unescoUlosProject') },
-      { title: 'Mangulosi', photo: 'tortor', fact: fact('tradition', 'Menyampirkan ulos kepada seseorang menyampaikan berkat dan kasih sayang. Siapa boleh memberi kain apa kepada siapa mengikuti hubungan kekerabatan.', 'ulosStudy', 'ulosEncyclopedia') },
-      { title: 'Beragam kain', photo: 'ulos-museum', fact: fact('tradition', 'Ragidup, ragihotang, dan sibolang termasuk jenis yang dikenal. Keterangan tentang penggunaannya berbeda menurut tempat dan upacara.', 'ulosStudy') },
-    ],
-  },
-  {
-    id: 'sound', title: 'Gendang yang mengumpulkan orang', kicker: 'Musik dan upacara', kind: 'tradition',
-    intro: 'Dua tradisi gendang yang sering tertukar padahal berbeda.',
-    chapters: [
-      { title: 'Gondang sabangunan', photo: 'gondang', fact: fact('tradition', 'Ansambel Toba memadukan gendang bernada taganing, gendang besar gordang, gong yang disebut ogung, alat tiup berlidah sarune bolon, dan penjaga tempo hesek. Jumlah pastinya berbeda-beda.', 'gondangRitual', 'taganing') },
-      { title: 'Musik dan gerak', photo: 'tortor', fact: fact('tradition', 'Dalam suasana adat, gondang dan tortor terikat erat.', 'gondangRitual') },
-      { title: 'Gordang Sambilan', photo: 'gordang-sambilan', fact: fact('tradition', 'Gordang Sambilan Mandailing adalah tradisi tersendiri yang bertumpu pada sembilan gendang bertingkat.', 'gordang') },
-    ],
-  },
-  {
-    id: 'nias', title: 'Batu dan kayu di Nias', kicker: 'Warisan Nias', kind: 'history',
-    intro: 'Warisan pulau dengan bahasa dan sejarahnya sendiri.',
-    chapters: [
-      { title: 'Permukiman yang dirancang', photo: 'nias-house', fact: fact('history', 'Di Bawomataluo, karya batu monumental dan rumah-rumah membentuk satu permukiman yang dirancang.', 'unescoBawomataluo') },
-      { title: 'Dibangun untuk bergerak', photo: 'nias-house', fact: fact('history', 'Rumah kayu tradisional sebagian besar bertahan baik saat gempa 2004 dan 2005, walaupun ada yang rusak.', 'niasQuake') },
-      { title: 'Lompatan', photo: 'nias-hombo', fact: fact('history', 'Sejumlah keterangan mengaitkan lompat batu dengan latihan perang di masa lalu, dan kini menjadi simbol serta peragaan budaya.', 'hombo') },
-      { title: 'Seni yang hidup', photo: 'nias-dance', fact: fact('contemporary', 'Tarian, maena, dan seni pertunjukan lain menjadi sasaran upaya pelestarian saat ini di Nias Selatan.', 'niasMinistry') },
+      { title: 'Pulau di tengah sungai', photo: 'ampera', fact: fact('history', 'Pulau Kemaro adalah delta kecil di Sungai Musi dengan pagoda berlantai sembilan, klenteng, dan makam.', 'wKemaro') },
+      { title: 'Kisah cinta', photo: 'ampera', fact: fact('folklore', 'Legenda mengaitkan pulau ini dengan kisah cinta saudagar Tionghoa Tan Bun An dan putri Siti Fatimah. Penutur dapat berbeda dalam rincian.', 'wKemaro') },
     ],
   },
 ];

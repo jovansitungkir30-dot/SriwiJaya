@@ -57,7 +57,7 @@ function OnMap({ ask, result, onAnswer }: AnswerProps<Extract<Ask, { type: 'map'
   const choose = (id: string) => { if (!done) { setMine(id); onAnswer(id === ask.answer); } };
   return (
     <div>
-      <svg viewBox={`${-HALF_WIDTH - 0.5} ${-HALF_HEIGHT - 0.5} ${HALF_WIDTH * 2 + 1} ${HALF_HEIGHT * 2 + 1}`} className="max-h-[52dvh] w-full rounded-lg bg-[#124a56]" role="img" aria-label="Peta Sumatera Utara dengan empat wilayah berhuruf A sampai D">
+      <svg viewBox={`${-HALF_WIDTH - 0.5} ${-HALF_HEIGHT - 0.5} ${HALF_WIDTH * 2 + 1} ${HALF_HEIGHT * 2 + 1}`} className="max-h-[52dvh] w-full rounded-lg bg-[#124a56]" role="img" aria-label="Peta Sumatera Selatan dengan empat wilayah berhuruf A sampai D">
         {paths.map(({ d, path }) => {
           const i = ask.candidates.indexOf(d.id);
           const fill = i < 0 ? (d.type === 'air' ? '#3a93a8' : '#547a58') : done && d.id === ask.answer ? '#2f9e6b' : done && d.id === mine ? '#c0432f' : '#e2c47c';

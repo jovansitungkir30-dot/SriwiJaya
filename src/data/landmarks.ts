@@ -1,5 +1,5 @@
 /**
- * One curated landmark for each of the 25 regencies and 8 cities.
+ * One curated landmark for each of the 13 regencies and 4 cities of South Sumatra.
  * A landmark is one representative element, never a claim that an area has a single culture.
  */
 import { fact, type Fact } from './types';
@@ -65,628 +65,493 @@ const q = (text: string, options: string[], answer: number, why: string): Questi
 const MIXED = 'Wilayah ini dihuni beragam komunitas. Susunan komunitasnya belum kami riset dengan sumber yang cukup.';
 
 export const LANDMARKS: Record<string, Landmark> = {
-  asahan: {
-    id: 'asahan', name: 'Air Terjun Ponot dan Sungai Asahan', category: 'Warisan alam', evidence: 'cukup',
-    preview: 'Jeram sungai yang dikenal pegiat arung jeram.', place: 'Kabupaten di sisi timur provinsi, dilalui Sungai Asahan.', communities: MIXED,
-    why: 'Air Terjun Ponot berada di kabupaten ini dan, bersama Sungai Asahan, menjadi penanda bentang alam yang dikenal luas. Ini penanda alam, bukan simbol satu kebudayaan.',
-    modelNote: 'Tebing, jeram, dan perahu karet bergaya miniatur. Tinggi dan bentuk air terjun tidak diukur dari aslinya.',
+  'kota-palembang': {
+    id: 'kota-palembang', name: 'Jembatan Ampera dan Sungai Musi', category: 'Bangunan bersejarah', evidence: 'cukup',
+    preview: 'Jembatan di atas Sungai Musi yang menghubungkan Seberang Ulu dan Seberang Ilir.', place: 'Ibu kota provinsi, dibelah Sungai Musi menjadi bagian Ilir dan Ulu.',
+    communities: 'Masyarakat Palembang dan banyak komunitas pendatang. Kota ini juga dihuni komunitas Tionghoa, Arab, Jawa, dan lainnya.',
+    why: 'Ampera adalah ikon kota yang paling dikenal, dan berdiri di sungai yang menjadi jalan hidup Palembang sejak masa Sriwijaya. Ia mewakili kota modern; warisan Sriwijaya, kesultanan, dan budaya Melayu Palembang punya penanda sendiri di halaman ini.',
+    modelNote: 'Menara, geladak, dan kabel disederhanakan. Bandul pemberat dan bagian tengah yang dahulu dapat diangkat tidak digambarkan. Perahu dan tepi sungai hanyalah ilustrasi suasana.',
     facts: {
       history: [
-        fact('contemporary', 'Air Terjun Ponot berada di Desa Tangga, Kecamatan Aek Songsongan. Ia jatuh dalam tiga tingkat setinggi sekitar 250 meter di Sungai Ponot, anak Sungai Asahan.', 'ponotWiki'),
-        fact('contemporary', 'Sungai Asahan berhulu di Danau Toba dan bermuara di Selat Malaka. Alirannya melintasi lebih dari satu kabupaten, jadi arung jeramnya tidak hanya berlangsung di Kabupaten Asahan.', 'asahanJeram'),
+        fact('history', 'Jembatan Ampera menghubungkan Seberang Ulu dan Seberang Ilir yang dipisahkan Sungai Musi. Pembangunannya dimulai pada April 1962 setelah Presiden Soekarno menyetujuinya.', 'wAmpera'),
+        fact('history', 'Sejak 1970 bagian tengahnya tidak lagi diangkat untuk memberi jalan kapal besar, dan bandul pemberatnya dibongkar pada 1990 karena dikhawatirkan membahayakan.', 'wAmpera'),
+        fact('history', 'Sriwijaya adalah kedatuan bahari yang berpusat di Palembang pada sekitar abad ke-7 sampai ke-11. Bukti tertulis tertua mengenainya adalah Prasasti Kedukan Bukit, yang bertarikh 682.', 'wSriwijaya', 'wKedukan'),
+        fact('history', 'Kesultanan Palembang Darussalam diproklamasikan pada 1659 dan dihapus oleh pemerintah kolonial Belanda pada 7 Oktober 1823.', 'wKesultanan'),
       ],
-      traditions: [fact('contemporary', 'Jeramnya berada pada tingkat kesulitan 4–5 dari 6, sehingga ditujukan bagi pengarung berpengalaman. Festival arung jeram Asahan disebut digelar sejak tahun 2000.', 'asahanSungai')],
-    },
-    spots: [
-      spot('Air terjun', 'Lanskap', [0, 3.4, -2.2], fact('contemporary', 'Air Terjun Ponot berada di Desa Tangga dengan tinggi sekitar 250 meter dalam tiga tingkat.', 'ponotWiki', 'asahanJeram')),
-      spot('Jeram', 'Lanskap', [0, 0.8, 0.5], fact('contemporary', 'Arung jeram di Sungai Asahan ditujukan bagi pengarung berpengalaman.', 'asahanJeram')),
-      spot('Reputasi', 'Makna', [2.8, 1.4, 2], fact('contemporary', 'Sumber pariwisata menyebut sungai ini dikenal hingga mancanegara.', 'asahanSungai')),
-    ],
-    quiz: [
-      q('Sungai Asahan dikenal sebagai lokasi…', ['Arung jeram', 'Balap perahu layar', 'Tambak garam'], 0, 'Jeramnya menarik pegiat arung jeram.'),
-      q('Landmark Asahan di atlas ini termasuk jenis…', ['Warisan alam', 'Tempat ibadah', 'Kerajinan'], 0, 'Ini penanda bentang alam.'),
-      q('Mengapa Sungai Asahan tidak disebut milik satu kabupaten saja?', ['Alirannya melintasi lebih dari satu kabupaten', 'Sungainya tidak punya air', 'Namanya baru dibuat'], 0, 'Batas administrasi tidak memotong bentang alam.'),
-    ],
-  },
-  'batu-bara': {
-    id: 'batu-bara', name: 'Istana Niat Lima Laras', category: 'Bangunan bersejarah', evidence: 'cukup',
-    preview: 'Istana kayu peninggalan Kerajaan Lima Laras.', place: 'Kabupaten di pesisir timur Sumatera Utara.', communities: 'Istana ini terkait sejarah kerajaan Melayu setempat. Penduduk kabupaten ini lebih beragam daripada itu.',
-    why: 'Peninggalan arsitektur yang paling jelas terdokumentasi untuk wilayah ini dalam penelusuran kami.',
-    modelNote: 'Dua lantai dengan satu anjungan depan. Jumlah anjungan, pintu, jendela, ukuran, dan hiasan disederhanakan.',
-    facts: {
-      history: [
-        fact('history', 'Istana di Desa Lima Laras, Kecamatan Tanjung Tiram, dibangun oleh Datuk Matyoeda Sri Diraja (Datuk Muhammad Yuda), penguasa ke-12 Lima Laras. Sumber menyebut tahun 1912, tetapi juga mencatat keluarga sudah menempatinya sejak 1883.', 'limaLaras'),
-        fact('contemporary', 'Istana ini ditetapkan sebagai bangunan cagar budaya pada Maret 2024.', 'limaLaras'),
-      ],
-      architecture: [fact('history', 'Lantai dasarnya beton berhias gaya Tionghoa dan lantai atasnya kayu. Disebut ada 6 anjungan, 28 pintu, dan 66 pasang jendela, dikerjakan tukang dari Tiongkok dan Penang.', 'limaLaras')],
-      stories: [
-        fact('tradition', 'Pembangunannya dikisahkan sebagai pemenuhan nazar setelah pelayaran dagang berlangsung selamat.', 'limaLaras'),
-        fact('contemporary', 'Bangunan ini mengalami pelapukan dan pemerintah merencanakan pemulihannya.', 'limaLaras'),
-      ],
-    },
-    spots: [
-      spot('Atap', 'Struktur', [0, 4, -0.1], fact('history', 'Istana menggabungkan beberapa gaya arsitektur.', 'limaLarasJurnal')),
-      spot('Anjungan', 'Struktur', [0, 2.7, 1.5], fact('history', 'Satu laporan menyebut istana ini memiliki enam anjungan. Model ini hanya menampilkan satu di depan.', 'limaLaras')),
-      spot('Asal nama', 'Cerita', [-1.8, 1.3, 1], fact('tradition', 'Nama Niat Lima Laras dikaitkan dengan niat atau nazar pendirinya.', 'limaLaras')),
-    ],
-    quiz: [
-      q('Istana Niat Lima Laras dibangun sekitar…', ['Awal abad ke-20', 'Abad ke-11', 'Tahun 1990-an'], 0, 'Sumber menempatkannya pada awal abad ke-20.'),
-      q('Gaya arsitekturnya digambarkan sebagai…', ['Campuran Melayu, Tiongkok, dan Eropa', 'Murni gaya Jawa', 'Gaya modern minimalis'], 0, 'Ketiga unsur itu disebut berpadu.'),
-      q('Sumber menyebut tahun 1912, tetapi keluarga disebut menempati istana sejak 1883. Sikap yang tepat adalah…', ['Mencatat bahwa keterangannya belum seragam', 'Memilih tahun yang paling tua tanpa alasan', 'Menganggap istana tidak pernah ada'], 0, 'Perbedaan antarketerangan perlu disampaikan apa adanya.'),
-    ],
-  },
-  dairi: {
-    id: 'dairi', name: 'Kopi Sidikalang', category: 'Kuliner dan hasil bumi', evidence: 'cukup',
-    preview: 'Kopi dari Sidikalang yang namanya dikenal luas.', place: 'Kabupaten di dataran tinggi barat Danau Toba, beribu kota Sidikalang.', communities: 'Komunitas Pakpak termasuk yang tinggal di Dairi, bersama komunitas lain.',
-    why: 'Kopi Sidikalang adalah hasil bumi yang melekat pada nama daerah. Dipilih sebagai warisan pertanian, bukan sebagai simbol satu suku.',
-    modelNote: 'Pohon kopi, karung biji, dan cangkir sebagai komposisi simbolis.',
-    facts: {
-      culinary: [fact('contemporary', 'Daerah Sidikalang dikenal sebagai penghasil kopi, terutama robusta; petani juga menanam arabika.', 'sidikalang')],
-      history: [fact('contemporary', 'Kopi Robusta Sidikalang tercantum dalam daftar indikasi geografis Indonesia bertanggal 2019. Cek status terbarunya pada daftar resmi.', 'sidikalangIg')],
-    },
-    spots: [
-      spot('Pohon kopi', 'Hasil bumi', [-1.6, 1.7, -1], fact('contemporary', 'Kopi ditanam petani di kawasan Sidikalang.', 'sidikalang')),
-      spot('Biji kopi', 'Material', [0.5, 1.8, 0.9], fact('contemporary', 'Robusta adalah jenis yang paling lekat dengan nama Sidikalang.', 'sidikalang')),
-      spot('Indikasi geografis', 'Makna', [2.5, 1.4, 1.4], fact('contemporary', 'Indikasi geografis melindungi nama produk yang mutunya terkait daerah asal.', 'sidikalangIg')),
-    ],
-    quiz: [
-      q('Kopi Sidikalang berasal dari kabupaten…', ['Dairi', 'Asahan', 'Nias'], 0, 'Sidikalang adalah ibu kota Dairi.'),
-      q('Jenis yang paling lekat dengan nama Sidikalang adalah…', ['Robusta', 'Liberika', 'Excelsa'], 0, 'Robusta Sidikalang yang paling dikenal.'),
-      q('Mengapa kopi di sini tidak disebut simbol satu suku?', ['Ini hasil bumi daerah yang dihuni beragam komunitas', 'Kopi tidak ditanam manusia', 'Dairi tidak berpenghuni'], 0, 'Hasil bumi melekat pada daerah, bukan otomatis pada satu kelompok.'),
-    ],
-  },
-  'deli-serdang': {
-    id: 'deli-serdang', name: 'Situs Benteng Putri Hijau', category: 'Situs arkeologi', evidence: 'cukup',
-    preview: 'Sisa benteng tanah di Deli Tua.', place: 'Kabupaten yang mengelilingi sebagian Kota Medan.', communities: MIXED,
-    why: 'Situs cagar budaya tingkat provinsi yang berada di wilayah ini.',
-    modelNote: 'Tanggul tanah melingkar sebagai gambaran benteng. Ini bukan denah situs.',
-    facts: {
-      history: [
-        fact('contemporary', 'Situs di Desa Deli Tua, Namorambe, ditetapkan sebagai cagar budaya tingkat provinsi pada 2019.', 'putriHijauBerita'),
-        fact('interpretation', 'Situs ini dikaitkan dengan Kerajaan Aru.', 'putriHijau'),
-      ],
-      stories: [fact('folklore', 'Menurut legenda, nama situs berasal dari Putri Hijau yang berlindung di sini saat menghindari pasukan Aceh. Ini cerita rakyat, bukan catatan sejarah.', 'putriHijau'), fact('folklore', 'Di situs ini ada dua pancuran, Pancuran Putri dan Pancuran Panglima. Sebagian pengunjung percaya airnya berkhasiat. Kepercayaan itu tidak terbukti secara medis.', 'putriHijau')],
-    },
-    spots: [
-      spot('Tanggul tanah', 'Struktur', [-2.6, 1.3, 0.4], fact('contemporary', 'Wujudnya berupa gundukan tanah, berbeda dari bayangan benteng berdinding batu.', 'putriHijau')),
-      spot('Status', 'Makna', [-0.9, 1.4, 1.5], fact('contemporary', 'Statusnya cagar budaya tingkat provinsi, dan kawasan intinya masih rawan dirusak.', 'putriHijauBerita')),
-      spot('Putri Hijau', 'Cerita', [0.2, 0.7, 0.2], fact('folklore', 'Nama situs terhubung dengan cerita tentang Putri Hijau.', 'putriHijau')),
-    ],
-    quiz: [
-      q('Benteng Putri Hijau berada di wilayah…', ['Deli Tua', 'Barus', 'Bawomataluo'], 0, 'Situsnya di Desa Deli Tua.'),
-      q('Cerita tentang Putri Hijau sebaiknya dipahami sebagai…', ['Cerita rakyat', 'Laporan geologi', 'Data sensus'], 0, 'Itu cerita tutur masyarakat.'),
-      q('Kepercayaan bahwa air pancuran berkhasiat sebaiknya dipahami sebagai…', ['Kepercayaan setempat yang tidak terbukti medis', 'Hasil uji klinis', 'Aturan pemerintah'], 0, 'Kepercayaan bisa dihormati tanpa dianggap fakta medis.'),
-    ],
-  },
-  'humbang-hasundutan': {
-    id: 'humbang-hasundutan', name: 'Kompleks Istana Sisingamangaraja, Bakkara', category: 'Bangunan bersejarah', evidence: 'cukup',
-    preview: 'Pusat dinasti Sisingamangaraja di Lembah Bakkara.', place: 'Kabupaten dataran tinggi di barat daya Danau Toba.', communities: 'Situs ini terkait sejarah Batak Toba. Kabupaten ini juga dihuni komunitas lain, termasuk Pakpak.',
-    why: 'Situs sejarah yang kuat kaitannya dengan wilayah ini.',
-    modelNote: 'Tiga rumah dalam pagar batu sebagai gambaran kompleks. Ukuran dan letak tidak diukur.',
-    facts: {
-      history: [fact('history', 'Kompleks di Kecamatan Baktiraja digambarkan sebagai pusat kekuasaan dinasti Sisingamangaraja; di sinilah Sisingamangaraja XII menyusun strategi melawan Belanda.', 'bakkara', 'bakkaraMongabay')],
-      architecture: [fact('contemporary', 'Di dalam kompleks disebut ada beberapa rumah adat.', 'bakkaraMongabay')],
-    },
-    spots: [
-      spot('Rumah utama', 'Struktur', [0, 3.1, -1.2], fact('history', 'Kompleks ini dikaitkan dengan kedudukan Sisingamangaraja.', 'bakkara')),
-      spot('Pagar batu', 'Struktur', [-2.5, 0.7, 2.5], fact('interpretation', 'Pagar batu pada model menandai satu kompleks; bentuk aslinya tidak ditiru.')),
-      spot('Perlawanan', 'Sejarah', [2.3, 2.2, 0.5], fact('history', 'Sisingamangaraja XII adalah pemimpin perlawanan terhadap Belanda dan dimakamkan di Balige.', 'bakkara')),
-    ],
-    quiz: [
-      q('Kompleks istana di Bakkara terkait dengan dinasti…', ['Sisingamangaraja', 'Kesultanan Deli', 'Kerajaan Lima Laras'], 0, 'Itu pusat dinasti Sisingamangaraja.'),
-      q('Bakkara berada di kabupaten…', ['Humbang Hasundutan', 'Langkat', 'Padang Lawas'], 0, 'Kecamatan Baktiraja ada di Humbang Hasundutan.'),
-      q('Apakah semua warga Humbang Hasundutan berbudaya sama?', ['Tidak, kabupaten ini dihuni lebih dari satu komunitas', 'Ya, selalu sama', 'Budaya ditentukan oleh nama kabupaten'], 0, 'Komunitas Batak Toba dan Pakpak termasuk yang disebut.'),
-    ],
-  },
-  karo: {
-    id: 'karo', name: 'Rumah Siwaluh Jabu', category: 'Arsitektur adat', evidence: 'cukup',
-    preview: 'Rumah besar untuk delapan rumah tangga.', place: 'Dataran tinggi di utara Danau Toba.', communities: 'Karo, dengan bahasa dan adatnya sendiri.',
-    why: 'Bentuk arsitektur Karo yang terdokumentasi dalam kajian.', modelNote: 'Susunan atap disederhanakan.', facts: {}, spots: [], quiz: [],
-  },
-  'kota-binjai': {
-    id: 'kota-binjai', name: 'Stasiun Binjai', category: 'Bangunan bersejarah', evidence: 'cukup',
-    preview: 'Stasiun kereta cagar budaya dari jalur Deli.', place: 'Kota di barat Medan, di jalur kereta Medan–Binjai.', communities: MIXED,
-    why: 'Stasiun ini termasuk lima bangunan yang ditetapkan Wali Kota Binjai sebagai cagar budaya.',
-    modelNote: 'Bangunan stasiun, kanopi peron, rel, dan satu gerbong digambarkan bebas. Ukuran, jumlah pintu, dan detail fasad tidak diukur.',
-    facts: {
-      history: [
-        fact('history', 'Stasiun dibuka pada 1 Mei 1887 oleh perusahaan swasta Deli Spoorweg Maatschappij, semula bernama Stasiun Timbang Langkat. Bangunan yang dipakai sekarang adalah generasi kedua, dibangun sekitar 1920.', 'binjaiStasiun'),
-        fact('contemporary', 'Lewat keputusan wali kota tahun 2021, stasiun ini menjadi cagar budaya bersama Masjid Raya Kota Binjai, gedung pengadilan lama, Kuil Sri Mariamman, dan Vihara Setia Buddha.', 'binjaiCagar'),
-      ],
-      architecture: [fact('history', 'Gaya bangunannya digambarkan sebagai arsitektur Indis (Indische Empire), perpaduan unsur Eropa dan setempat.', 'binjaiStasiun')],
-      culinary: [fact('contemporary', 'Binjai juga dijuluki Kota Rambutan, dan nama Binjai dipakai untuk salah satu varietas rambutan.', 'rambutan')],
-      stories: [fact('contemporary', 'Lima bangunan cagar budaya itu mencakup masjid, kuil Hindu, dan vihara, cerminan kota yang dihuni umat dari berbagai keyakinan.', 'binjaiCagar')],
-    },
-    spots: [
-      spot('Gedung stasiun', 'Arsitektur', [0, 3.1, -1], fact('history', 'Bangunan generasi kedua ini berasal dari sekitar 1920 dan bergaya Indis.', 'binjaiStasiun')),
-      spot('Peron dan rel', 'Fungsi', [-2.4, 0.9, 1.3], fact('contemporary', 'Stasiun masih melayani kereta komuter Sri Lelawangsa yang menghubungkan Binjai dengan Medan.', 'binjaiStasiun')),
-      spot('Menara air', 'Peninggalan', [3.2, 3.2, -1.3], fact('history', 'Menara air dan sumur termasuk peninggalan lama yang disebut masih ada di kawasan stasiun. Bentuknya pada model direka.', 'binjaiStasiun')),
-    ],
-    quiz: [
-      q('Mengapa Stasiun Binjai dianggap penting sebagai warisan?', ['Ditetapkan sebagai cagar budaya kota', 'Merupakan candi kuno', 'Baru dibangun tahun ini'], 0, 'Ia ditetapkan lewat keputusan wali kota tahun 2021.'),
-      q('Siapa yang membuka stasiun ini pada 1887?', ['Deli Spoorweg Maatschappij', 'Kesultanan Asahan', 'Yayasan Pusaka Nias'], 0, 'Perusahaan kereta swasta di wilayah Deli.'),
-      q('Apa yang ditunjukkan oleh daftar lima cagar budaya Binjai?', ['Warisan dari beragam komunitas dan fungsi', 'Hanya satu jenis bangunan', 'Semua bangunannya adalah stasiun'], 0, 'Ada rumah ibadah berbagai agama, gedung pengadilan, dan stasiun.'),
-    ],
-  },
-  'kota-gunungsitoli': {
-    id: 'kota-gunungsitoli', name: 'Museum Pusaka Nias', category: 'Museum', evidence: 'cukup',
-    preview: 'Museum yang merawat ribuan benda budaya Nias.', place: 'Kota di pesisir timur Pulau Nias.', communities: 'Ono Niha (orang Nias) dan warga lain.',
-    why: 'Lembaga pelestarian budaya Nias yang berkedudukan di kota ini.',
-    modelNote: 'Beberapa paviliun mengelilingi bangunan tengah. Denah dan fasad tidak ditiru.',
-    facts: {
-      history: [fact('contemporary', 'Museum ini dikelola Yayasan Pusaka Nias, sebuah yayasan nirlaba. Gempa Maret 2005 merusak sebagian pajangan dan koleksi.', 'museumNiasRri', 'museumNias')],
-      arts: [fact('contemporary', 'Koleksinya mencakup benda sejarah, budaya, dan seni, antara lain patung leluhur, perhiasan, dan kursi batu kebesaran.', 'museumNias')],
-    },
-    spots: [
-      spot('Bangunan tengah', 'Fungsi', [0, 3, -0.5], fact('contemporary', 'Museum menjadi tempat pameran dan pelestarian budaya Nias.', 'museumNiasRri')),
-      spot('Koleksi batu', 'Koleksi', [0, 1.6, 1.9], fact('contemporary', 'Benda kebesaran dari batu termasuk dalam koleksi yang disebut.', 'museumNias')),
-      spot('Paviliun', 'Struktur', [-2.4, 1.9, 1.1], fact('contemporary', 'Koleksinya berjumlah ribuan, dan hanya sebagian yang dipamerkan.', 'museumNiasRri')),
-    ],
-    quiz: [
-      q('Museum Pusaka Nias berada di…', ['Gunungsitoli', 'Sibolga', 'Medan'], 0, 'Museumnya di Kota Gunungsitoli.'),
-      q('Peran utama museum ini adalah…', ['Melestarikan budaya Nias', 'Memproduksi kendaraan', 'Menambang batu'], 0, 'Museum merawat dan memamerkan warisan Nias.'),
-      q('Apa gunanya museum merawat benda budaya?', ['Agar warisan dapat dipelajari generasi berikutnya', 'Agar benda cepat rusak', 'Agar tidak ada yang melihat'], 0, 'Pelestarian membuat pengetahuan bisa diteruskan.'),
-    ],
-  },
-  'kota-medan': {
-    id: 'kota-medan', name: 'Istana Maimun', category: 'Bangunan bersejarah', evidence: 'cukup',
-    preview: 'Istana Kesultanan Deli di pusat kota.', place: 'Ibu kota provinsi.', communities: 'Kota majemuk: Melayu, berbagai kelompok Batak, Jawa, Tionghoa, Minangkabau, keturunan India, dan lainnya.',
-    why: 'Bangunan bersejarah utama kota yang terdokumentasi. Ia mewakili satu lapisan sejarah, bukan seluruh warga Medan.',
-    modelNote: 'Fasad kuning memanjang dengan serambi depan; jumlah lengkung dan atap disederhanakan.',
-    facts: {
-      history: [fact('history', 'Istana Maimun dibangun sekitar 1887 hingga 1892 untuk Kesultanan Deli; tanggalnya sedikit berbeda antarsumber.', 'maimun')],
-      architecture: [fact('history', 'Rancangannya memadukan beberapa tradisi arsitektur. Rumah Tjong A Fie di kota yang sama memadukan gaya Tionghoa, Melayu, dan pengaruh Eropa.', 'maimun', 'medanSites')],
-    },
-    spots: [
-      spot('Serambi depan', 'Struktur', [0, 2.6, 1.4], fact('history', 'Istana ini menjadi kediaman resmi Sultan Deli pada masanya.', 'maimun')),
-      spot('Lengkung', 'Ornamen', [-2.2, 1.2, 0.9], fact('interpretation', 'Deretan lengkung memberi irama pada wajah bangunan.')),
-      spot('Kota majemuk', 'Makna', [2.4, 3.2, -0.3], fact('contemporary', 'Warisan istana Melayu hidup berdampingan dengan warisan banyak komunitas lain di Medan.', 'medanWiki')),
-    ],
-    quiz: [
-      q('Istana Maimun terkait dengan…', ['Kesultanan Deli', 'Kerajaan Lima Laras', 'Dinasti Sisingamangaraja'], 0, 'Ini istana Kesultanan Deli.'),
-      q('Medan paling tepat digambarkan sebagai…', ['Kota dengan satu budaya', 'Kota majemuk', 'Kota tanpa sejarah'], 1, 'Banyak komunitas hidup di Medan.'),
-      q('Istana Maimun mewakili…', ['Satu lapisan sejarah kota yang majemuk', 'Seluruh budaya semua warga Medan', 'Budaya yang hanya ada di museum'], 0, 'Medan punya banyak warisan dari banyak komunitas.'),
-    ],
-  },
-  'kota-padangsidimpuan': {
-    id: 'kota-padangsidimpuan', name: 'Salak Sidimpuan', category: 'Kuliner dan hasil bumi', evidence: 'cukup',
-    preview: 'Buah khas dari “Kota Salak”.', place: 'Kota di Tapanuli bagian selatan, dikelilingi perbukitan.', communities: 'Termasuk kawasan budaya Angkola, dengan warga dari berbagai latar.',
-    why: 'Salak adalah julukan sekaligus buah tangan khas kota ini.', modelNote: 'Buah diperbesar sebagai simbol.',
-    facts: {
-      culinary: [fact('contemporary', 'Padangsidimpuan dijuluki Kota Salak karena dikelilingi kebun salak di perbukitan. Salak menjadi buah tangan khasnya.', 'salak')],
-    },
-    spots: [
-      spot('Kulit bersisik', 'Ciri', [0.3, 2.4, 0.8], fact('interpretation', 'Kulit bersisik cokelat membuat salak mudah dikenali.')),
-      spot('Keranjang', 'Buah tangan', [1.8, 0.9, 1], fact('contemporary', 'Salak mudah dijumpai di pasar dan lazim dibawa sebagai oleh-oleh.', 'salak')),
-      spot('Tanaman salak', 'Hasil bumi', [-2.4, 2.2, -1.2], fact('contemporary', 'Kebun salak berada di kawasan perbukitan sekitar kota.', 'salak')),
-    ],
-    quiz: [
-      q('Julukan Padangsidimpuan adalah…', ['Kota Salak', 'Kota Ikan', 'Kota Rambutan'], 0, 'Kota ini lekat dengan salak.'),
-      q('Salak di kota ini lazim menjadi…', ['Buah tangan khas', 'Bahan bangunan', 'Alat musik'], 0, 'Banyak dibawa sebagai oleh-oleh.'),
-      q('Julukan “Kota Salak” terutama memberi tahu tentang…', ['Hubungan kota dengan kebun dan buah salak', 'Agama semua warganya', 'Bentuk atap rumahnya'], 0, 'Julukan hasil bumi tidak menjelaskan seluruh budaya.'),
-    ],
-  },
-  'kota-pematangsiantar': {
-    id: 'kota-pematangsiantar', name: 'Becak BSA Siantar', category: 'Warisan transportasi', evidence: 'cukup',
-    preview: 'Becak bermesin motor tua Inggris.', place: 'Kota yang berada di tengah wilayah Simalungun.', communities: MIXED,
-    why: 'Becak motor BSA diangkat sebagai ikon kota dan punya tugu sendiri.', modelNote: 'Bentuk motor dan bak penumpang disederhanakan; bukan model BSA tertentu.',
-    facts: {
-      history: [fact('history', 'Sepeda motor BSA (Birmingham Small Arms) asal Inggris diubah menjadi becak motor, dan menjadi ikon kota terutama sejak sekitar 1970-an.', 'becakBsa')],
-      traditions: [fact('contemporary', 'Jumlah becak BSA terus berkurang; komunitas pemiliknya berupaya menjaganya. Tugu Becak BSA diresmikan pada 2016.', 'becakBsa')],
-    },
-    spots: [
-      spot('Mesin', 'Teknik', [0, 1.4, 0.9], fact('history', 'Penggeraknya motor BSA buatan Inggris.', 'becakBsa')),
-      spot('Bak penumpang', 'Fungsi', [0.1, 1.2, -0.6], fact('contemporary', 'Bak samping dipakai mengangkut penumpang di dalam kota.', 'becakBsa')),
-      spot('Ikon kota', 'Makna', [0.1, 2.8, -0.5], fact('contemporary', 'Becak BSA dipandang sebagai ikon Pematangsiantar.', 'becakBsa')),
-    ],
-    quiz: [
-      q('Motor yang dipakai becak ikonik Siantar adalah…', ['BSA', 'Skuter listrik', 'Sepeda kayuh'], 0, 'BSA berasal dari Inggris.'),
-      q('Tantangan becak BSA saat ini adalah…', ['Jumlahnya berkurang', 'Terlalu banyak diproduksi', 'Dilarang punya roda'], 0, 'Unitnya makin sedikit.'),
-      q('Mengapa kendaraan buatan Inggris bisa menjadi warisan kota?', ['Warga mengubah dan memakainya selama puluhan tahun', 'Karena warnanya', 'Karena tidak pernah dipakai'], 0, 'Warisan bisa tumbuh dari cara masyarakat memakai suatu benda.'),
-    ],
-  },
-  'kota-sibolga': {
-    id: 'kota-sibolga', name: 'Tangga Seratus', category: 'Bangunan bersejarah', evidence: 'cukup',
-    preview: 'Tangga bukit dengan jejak masa Belanda dan Jepang.', place: 'Kelurahan Pasar Baru, di perbukitan kota pelabuhan di pantai barat.', communities: 'Kota Pesisir yang majemuk, antara lain Batak, Minangkabau, Mandailing, dan Tionghoa.',
-    why: 'Pemerintah kota menetapkannya sebagai bagian situs cagar budaya, dan letaknya memperlihatkan hubungan bukit, kota, dan laut Sibolga.',
-    modelNote: 'Bukit, anak tangga, bangunan air, sirene, gua, dan kota di kaki bukit disusun bebas. Jumlah anak tangga pada model jauh lebih sedikit.',
-    facts: {
-      history: [
-        fact('history', 'Tangga ini memiliki 298 anak tangga, jauh lebih banyak daripada namanya. Usianya diyakini lebih dari seratus tahun.', 'tanggaDetik', 'tanggaGnfi'),
-        fact('history', 'Pembangunannya pada masa Hindia Belanda melibatkan kerja paksa warga. Bentuk awalnya dari bambu dan kayu tanpa pegangan.', 'tanggaDetik', 'tanggaGnfi'),
-        fact('history', 'Puncaknya dipakai sebagai tempat pengintaian kapal pada masa Agresi Militer Belanda II.', 'tanggaDetik', 'tanggaGnfi'),
-      ],
-      architecture: [fact('history', 'Di atas bukit ada bangunan perusahaan air dari 1929 dan sebuah gua pengintaian buatan Jepang berbentuk huruf Y.', 'tanggaDetik', 'tanggaGnfi')],
-      traditions: [fact('contemporary', 'Sirene lama di kawasan ini dibunyikan sebagai tanda berbuka puasa pada bulan Ramadan.', 'tanggaDetik', 'tanggaGnfi')],
-      arts: [fact('tradition', 'Kesenian Sikambang diteliti sebagai penanda identitas budaya Pesisir Sibolga dalam lingkungan yang multikultural.', 'sikambang')],
-      culinary: [fact('contemporary', 'Sibolga juga dijuluki Kota Ikan; perikanan dan perdagangan laut menjadi tumpuan ekonominya.', 'sibolgaIkan')],
-    },
-    spots: [
-      spot('Anak tangga', 'Struktur', [-0.4, 1.7, 1.2], fact('history', 'Anak tangganya berjumlah 298 dan telah direnovasi dengan semen serta pagar pegangan.', 'tanggaDetik')),
-      spot('Bangunan air 1929', 'Peninggalan', [1.3, 4.2, -1.6], fact('history', 'Bangunan perusahaan air peninggalan pemerintah Belanda ini bertahun 1929.', 'tanggaDetik', 'tanggaGnfi')),
-      spot('Sirene', 'Kebiasaan', [-1.5, 4.6, -1.7], fact('contemporary', 'Bunyi sirene menjadi penanda waktu berbuka puasa.', 'tanggaDetik', 'tanggaGnfi')),
-      spot('Gua pengintaian', 'Sejarah', [2.2, 1.9, 0.1], fact('history', 'Gua buatan Jepang ini bercabang menyerupai huruf Y.', 'tanggaDetik', 'tanggaGnfi')),
-    ],
-    quiz: [
-      q('Berapa jumlah anak Tangga Seratus menurut sumber?', ['298', 'Tepat 100', '33'], 0, 'Namanya Tangga Seratus, tetapi anak tangganya 298.'),
-      q('Bagaimana tangga ini dibangun pada masa Belanda?', ['Dengan kerja paksa warga', 'Dengan mesin modern', 'Sebagai taman kerajaan'], 0, 'Sejarahnya mengingatkan pada penderitaan warga di masa kolonial.'),
-      q('Apa fungsi sirene di kawasan ini sekarang?', ['Penanda berbuka puasa', 'Tanda keberangkatan kereta', 'Pemanggil perahu'], 0, 'Dibunyikan saat Ramadan.'),
-    ],
-  },
-  'kota-tanjungbalai': {
-    id: 'kota-tanjungbalai', name: 'Masjid Raya Sultan Ahmadsyah', category: 'Tempat ibadah', evidence: 'cukup',
-    preview: 'Masjid peninggalan Kesultanan Asahan.', place: 'Kota pelabuhan sungai di pesisir timur.', communities: 'Terkait sejarah Melayu Asahan; warga kota beragam.',
-    why: 'Disebut sebagai ikon kota dan bangunan cagar budaya.', modelNote: 'Ruang utama memanjang dan menara terpisah; detail fasad disederhanakan.',
-    facts: {
-      history: [fact('history', 'Pembangunan masjid di Jalan Mesjid, Indrasakti, dimulai pada 1883 dan dikaitkan dengan Sultan Ahmadsyah dari Kesultanan Asahan. Masjid ini tercantum di antara situs cagar budaya Tanjungbalai.', 'ahmadsyah')],
-      architecture: [fact('history', 'Bangunannya persegi panjang bergaya Melayu dengan tepi atap berukir pucuk rebung, kubah di bagian depan, dan ruang dalam tanpa tiang tengah. Mimbarnya berhias ornamen Tionghoa.', 'ahmadsyah')],
-      stories: [fact('contemporary', 'Di halaman masjid terdapat pemakaman keluarga kerajaan.', 'ahmadsyah')],
-    },
-    spots: [
-      spot('Atap', 'Struktur', [-0.4, 3.6, 0], fact('history', 'Tepi atapnya dihiasi ukiran pucuk rebung, motif yang dikenal dalam seni Melayu.', 'ahmadsyah')),
-      spot('Serambi', 'Fungsi', [-1.5, 1.1, 1.4], fact('history', 'Ruang dalamnya tidak memakai tiang tengah, dan mimbarnya didatangkan dari Tiongkok.', 'ahmadsyah')),
-      spot('Kesultanan', 'Sejarah', [2.75, 3.2, 0.5], fact('history', 'Masjid ini peninggalan Kesultanan Asahan.', 'ahmadsyah')),
-    ],
-    quiz: [
-      q('Masjid Raya Sultan Ahmadsyah terkait dengan…', ['Kesultanan Asahan', 'Kesultanan Langkat', 'Kerajaan Aru'], 0, 'Sultan Ahmadsyah adalah penguasa Asahan.'),
-      q('Masjid ini berada di kota…', ['Tanjungbalai', 'Binjai', 'Sibolga'], 0, 'Letaknya di Tanjungbalai.'),
-      q('Mimbar berornamen Tionghoa di masjid Melayu menunjukkan…', ['Perjumpaan unsur budaya yang berbeda', 'Bahwa masjid itu bukan masjid', 'Bahwa tidak ada pengaruh luar'], 0, 'Warisan sering memadukan beberapa unsur.'),
-    ],
-  },
-  'kota-tebing-tinggi': {
-    id: 'kota-tebing-tinggi', name: 'Lemang Tebing Tinggi', category: 'Kuliner dan hasil bumi', evidence: 'cukup',
-    preview: 'Ketan dalam bambu, identitas kuliner kota.', place: 'Kota di jalur lintas pesisir timur.', communities: 'Perdagangan lemang di kota ini dirintis pendatang Minangkabau; warganya beragam.',
-    why: 'Lemang dikenal luas sebagai identitas kuliner kota.', modelNote: 'Deretan bambu dan bara api sebagai gambaran cara memasak.',
-    facts: {
-      culinary: [fact('contemporary', 'Lemang menjadi identitas kuliner Tebing Tinggi, didukung pemerintah kota lewat bantuan kepada pedagang.', 'lemangStudi')],
-      history: [fact('history', 'Perdagangan lemang di kota ini dirintis warga Minangkabau dan populer sejak 1950-an. Pada 2013 kota ini mencatat rekor MURI terkait lemang.', 'lemangStudi', 'lemang')],
-    },
-    spots: [
-      spot('Bambu', 'Bahan', [-1.2, 2.2, -0.7], fact('interpretation', 'Ketan dimasak di dalam ruas bambu.')),
-      spot('Bara api', 'Cara masak', [0, 0.8, 1], fact('interpretation', 'Bambu disandarkan di dekat api agar matang perlahan.')),
-      spot('Sajian', 'Kuliner', [1.7, 1, 2.2], fact('contemporary', 'Lemang batok termasuk sajian yang terkenal dari kota ini.', 'lemang')),
-    ],
-    quiz: [
-      q('Lemang dibuat dari…', ['Ketan dalam bambu', 'Tepung yang digoreng', 'Ikan asap'], 0, 'Ketan dimasak dalam bambu.'),
-      q('Perdagangan lemang di kota ini dirintis oleh pendatang…', ['Minangkabau', 'Eropa', 'Nias'], 0, 'Menurut kajian yang dirujuk.'),
-      q('Lemang dirintis pedagang perantau lalu menjadi identitas kota. Ini menunjukkan…', ['Identitas kuliner bisa tumbuh dari perjumpaan warga', 'Makanan tidak pernah berpindah', 'Hanya satu komunitas yang boleh menyantapnya'], 0, 'Makanan berpindah bersama orang.'),
-    ],
-  },
-  labuhanbatu: {
-    id: 'labuhanbatu', name: 'Masjid Agung Rantauprapat', category: 'Tempat ibadah', evidence: 'terbatas',
-    preview: 'Masjid yang terkait Kesultanan Bilah.', place: 'Kabupaten di bagian tenggara pesisir timur, beribu kota Rantauprapat.', communities: MIXED,
-    why: 'Peninggalan terkait Kesultanan Bilah yang paling jelas dalam penelusuran kami.', modelNote: 'Warna kuning-hijau, kubah gelap, dan satu menara mengikuti foto terbuka masjid ini. Ukuran dan hiasannya disederhanakan.',
-    facts: {
-      history: [fact('history', 'Kesultanan Bilah berpusat di Negeri Lama, Bilah Hilir, dan disebut sebagai cikal bakal Kabupaten Labuhanbatu. Kesultanan ini tunduk kepada Belanda pada 1862 dan berakhir pada masa pergolakan 1945–1946.', 'bilahSejarah'), fact('interpretation', 'Tahun berdirinya disebut sekitar 1630, tetapi cerita tentang leluhur dinastinya tidak seragam.', 'bilahSejarah'), fact('history', 'Sebuah skripsi menyebut masjid agung ini dibangun pada 1933 di atas tanah pemberian Kesultanan Bilah.', 'rantauprapat')],
-      architecture: [fact('history', 'Arsitekturnya digambarkan memadukan gaya Timur Tengah, India, dan Eropa.', 'rantauprapat')],
-    },
-    spots: [
-      spot('Kubah', 'Struktur', [0, 4.4, 0], fact('history', 'Perpaduan beberapa gaya terlihat dalam rancangannya.', 'rantauprapat')),
-      spot('Lengkung', 'Ornamen', [-0.4, 1.4, 1.7], fact('interpretation', 'Bukaan melengkung pada model menegaskan nuansa Timur Tengah.')),
-      spot('Kesultanan Bilah', 'Sejarah', [1.6, 2.9, 1.6], fact('history', 'Masjid ini terhubung dengan sejarah Kesultanan Bilah.', 'rantauprapat')),
-    ],
-    quiz: [
-      q('Masjid ini terkait dengan kesultanan…', ['Bilah', 'Deli', 'Langkat'], 0, 'Tanahnya dari Kesultanan Bilah.'),
-      q('Ibu kota Kabupaten Labuhanbatu adalah…', ['Rantauprapat', 'Kisaran', 'Balige'], 0, 'Rantauprapat.'),
-      q('Cerita leluhur Kesultanan Bilah tidak seragam antar-keterangan. Artinya…', ['Perlu dibandingkan dan tidak diterima begitu saja', 'Kesultanan itu pasti rekaan', 'Semua versi pasti benar sekaligus'], 0, 'Membandingkan sumber adalah bagian dari belajar sejarah.'),
-    ],
-  },
-  'labuhanbatu-selatan': {
-    id: 'labuhanbatu-selatan', name: 'Puing Istana Bahran, Kotapinang', category: 'Bangunan bersejarah', evidence: 'cukup',
-    preview: 'Sisa istana Kesultanan Kotapinang.', place: 'Kabupaten di ujung tenggara provinsi.', communities: MIXED,
-    why: 'Jejak utama Kesultanan Kotapinang yang masih berdiri sebagian.', modelNote: 'Tiang dan dinding runtuh digambarkan bebas; ini bukan rekaman kondisi puing.',
-    facts: {
-      history: [fact('history', 'Istana Bahran adalah pusat Kesultanan Kotapinang. Tahun pembangunannya berbeda antarsumber, sekitar 1927–1934. Istana hancur pada masa revolusi sosial 1946.', 'bahran')],
-      stories: [fact('contemporary', 'Kini tersisa puing yang kurang terawat; ada dorongan untuk melestarikannya sebagai wisata sejarah. Status cagar budaya resminya belum kami pastikan.', 'bahran')],
-    },
-    spots: [
-      spot('Tiang tersisa', 'Struktur', [-1.7, 2.6, -1.2], fact('contemporary', 'Yang tampak hari ini hanyalah sebagian struktur.', 'bahran')),
-      spot('Tahun 1946', 'Sejarah', [0.2, 0.8, 0.4], fact('history', 'Revolusi sosial 1946 mengakhiri banyak istana di Sumatra Timur, termasuk ini.', 'bahran')),
-      spot('Pelestarian', 'Makna', [1.8, 2.5, -1.2], fact('contemporary', 'Peninggalan ini membutuhkan perlindungan.', 'bahran')),
-    ],
-    quiz: [
-      q('Istana Bahran adalah pusat kesultanan…', ['Kotapinang', 'Asahan', 'Serdang'], 0, 'Kesultanan Kotapinang.'),
-      q('Kondisi istana saat ini…', ['Tinggal puing', 'Baru selesai dibangun', 'Menjadi pasar modern'], 0, 'Yang tersisa puing.'),
-      q('Sikap yang tepat saat mengunjungi puing bersejarah adalah…', ['Tidak merusak atau mengambil bagiannya', 'Membawa pulang batanya', 'Mencoret dindingnya'], 0, 'Puing masih menyimpan informasi sejarah.'),
-    ],
-  },
-  'labuhanbatu-utara': {
-    id: 'labuhanbatu-utara', name: 'Masjid Raya Al-Haji Muhammad Syah (Kualuh)', category: 'Tempat ibadah', evidence: 'terbatas',
-    preview: 'Masjid peninggalan Kesultanan Kualuh.', place: 'Kabupaten di pesisir timur bagian tenggara.', communities: MIXED,
-    why: 'Peninggalan Kesultanan Kualuh yang tercatat dalam kajian lokal.', modelNote: 'Bentuk masjid adalah penafsiran dari keterangan tertulis.',
-    facts: {
-      history: [fact('history', 'Masjid di Tanjung Pasir ini dikaitkan dengan Kesultanan Kualuh; kajian yang paling konsisten menyebut pembangunan 1934–1937, sementara sumber lain menyebut tahun berbeda.', 'kualuh')],
-      architecture: [fact('history', 'Gayanya digambarkan memadukan arsitektur Melayu dan Timur Tengah.', 'kualuh')],
-    },
-    spots: [
-      spot('Kubah', 'Struktur', [0, 4, -0.35], fact('history', 'Unsur Timur Tengah berpadu dengan gaya Melayu.', 'kualuh')),
-      spot('Pintu depan', 'Fungsi', [0, 1.1, 1.5], fact('contemporary', 'Masjid berada di tepi jalan utama Dusun Tanjung Pasir.', 'kualuh')),
-      spot('Kesultanan Kualuh', 'Sejarah', [-2, 2.2, 1.2], fact('history', 'Masjid ini bagian dari jejak Kesultanan Kualuh.', 'kualuh')),
-    ],
-    quiz: [
-      q('Masjid ini peninggalan kesultanan…', ['Kualuh', 'Bilah', 'Deli'], 0, 'Kesultanan Kualuh.'),
-      q('Arsitekturnya digambarkan memadukan gaya…', ['Melayu dan Timur Tengah', 'Romawi dan Gotik', 'Jepang dan Jawa'], 0, 'Dua unsur itu disebut.'),
-      q('Tahun pembangunan masjid ini berbeda antarsumber. Yang sebaiknya dilakukan…', ['Menyebut bahwa sumbernya berbeda dan perlu dicek', 'Mengarang satu tahun baru', 'Menghapus masjid dari sejarah'], 0, 'Ketidakpastian perlu disampaikan dengan jujur.'),
-    ],
-  },
-  langkat: {
-    id: 'langkat', name: 'Masjid Azizi, Tanjung Pura', category: 'Tempat ibadah', evidence: 'cukup',
-    preview: 'Masjid warisan Kesultanan Langkat.', place: 'Kabupaten di barat laut provinsi, berbatasan dengan Aceh.', communities: 'Terkait sejarah Melayu Langkat; warga kabupaten ini beragam.',
-    why: 'Bangunan warisan paling dikenal dari Kesultanan Langkat.', modelNote: 'Kubah, serambi, dan menara disederhanakan.',
-    facts: {
-      history: [fact('history', 'Pembangunan dimulai pada masa Sultan Musa dan diteruskan Sultan Abdul Aziz; masjid diresmikan 13 Juni 1902. Tahun awal pembangunan berbeda antarsumber.', 'azizi', 'aziziWiki')],
-      architecture: [fact('history', 'Rancangannya memadukan unsur budaya Melayu dan arsitektur Islam.', 'aziziWiki')],
-      stories: [fact('tradition', 'Nama Azizi diambil dari nama Sultan Abdul Aziz.', 'azizi')],
-    },
-    spots: [
-      spot('Kubah utama', 'Struktur', [0, 4.6, 0], fact('history', 'Kubah besar menjadi ciri sosok masjid.', 'aziziWiki')),
-      spot('Gerbang depan', 'Fungsi', [0, 1.9, 2.4], fact('contemporary', 'Masjid ini masih dipakai beribadah.', 'azizi')),
-      spot('Menara', 'Struktur', [2.75, 3.9, 1.6], fact('history', 'Masjid diresmikan pada 1902.', 'azizi', 'aziziWiki')),
-    ],
-    quiz: [
-      q('Masjid Azizi berada di…', ['Tanjung Pura, Langkat', 'Perbaungan', 'Barus'], 0, 'Di Tanjung Pura.'),
-      q('Nama “Azizi” diambil dari…', ['Sultan Abdul Aziz', 'Nama sungai', 'Nama arsitek'], 0, 'Dari nama sang sultan.'),
-      q('Tahun awal pembangunan masjid ini berbeda antarsumber, sedangkan peresmiannya disebut…', ['13 Juni 1902', '17 Agustus 1945', '1 Januari 2000'], 0, 'Sumber yang dirujuk menyebut tanggal tersebut.'),
-    ],
-  },
-  'mandailing-natal': {
-    id: 'mandailing-natal', name: 'Bagas Godang dan Gordang Sambilan', category: 'Arsitektur adat', evidence: 'cukup',
-    preview: 'Rumah raja adat dan sembilan gendang.', place: 'Kabupaten paling selatan di pesisir barat daya.', communities: 'Mandailing, bersama komunitas pesisir dan lainnya.',
-    why: 'Arsitektur dan musik adat Mandailing yang terdokumentasi.', modelNote: 'Susunan dan ukuran disederhanakan.', facts: {}, spots: [], quiz: [],
-  },
-  nias: {
-    id: 'nias', name: 'Tari Moyo (Tari Elang)', category: 'Seni pertunjukan', evidence: 'cukup',
-    preview: 'Tarian yang meniru kepak elang.', place: 'Kabupaten di Pulau Nias.', communities: 'Ono Niha (orang Nias).',
-    why: 'Kami belum menemukan bangunan ikonik khusus untuk kabupaten ini. Tari Moyo dikenal di Nias dari utara sampai selatan, jadi ia bukan milik eksklusif kabupaten ini.',
-    modelNote: 'Sosok penari tanpa raut wajah; busana dan gerak hanya gambaran, bukan rekaman koreografi.',
-    facts: {
-      arts: [
-        fact('tradition', 'Dalam bahasa Nias, moyo berarti elang. Gerak tangan menyerupai kepak sayap, dengan langkah berjinjit dan mengentak.', 'tariMoyo'),
-        fact('tradition', 'Tarian diiringi musik gondra dan lagu.', 'tariMoyo'),
-      ],
-      stories: [fact('folklore', 'Cerita asal-usul tarian ini punya beberapa versi yang berbeda antarwilayah di Nias.', 'tariMoyo')],
-      traditions: [fact('contemporary', 'Kini tarian ini lazim ditampilkan untuk menyambut tamu, dalam pernikahan, dan acara adat.', 'tariMoyo')],
-    },
-    spots: [
-      spot('Gerak lengan', 'Gerak', [-1.7, 2.4, 0.6], fact('tradition', 'Lengan dikepakkan menyerupai elang yang terbang.', 'tariMoyo')),
-      spot('Irama pengiring', 'Musik', [0.7, 1.3, -2.3], fact('tradition', 'Gondra termasuk musik pengiringnya.', 'tariMoyo')),
-      spot('Fungsi', 'Makna', [0, 3.5, 0.5], fact('contemporary', 'Tari Moyo hadir dalam penyambutan dan perayaan.', 'tariMoyo')),
-    ],
-    quiz: [
-      q('Arti kata “moyo” dalam bahasa Nias adalah…', ['Elang', 'Gunung', 'Perahu'], 0, 'Moyo berarti elang.'),
-      q('Tari Moyo kini lazim ditampilkan untuk…', ['Menyambut tamu', 'Membajak sawah', 'Menangkap ikan'], 0, 'Antara lain penyambutan tamu.'),
-      q('Mengapa Tari Moyo tidak disebut milik Kabupaten Nias saja?', ['Tarian ini dikenal di berbagai bagian Pulau Nias', 'Karena tidak ada penarinya', 'Karena berasal dari Medan'], 0, 'Tradisi komunitas melampaui batas kabupaten.'),
-    ],
-  },
-  'nias-barat': {
-    id: 'nias-barat', name: 'Megalit Baladano Laina', category: 'Situs arkeologi', evidence: 'cukup',
-    preview: 'Kompleks tujuh peninggalan batu besar.', place: 'Kabupaten di sisi barat Pulau Nias.', communities: 'Ono Niha (orang Nias).',
-    why: 'Situs megalitik di Mandrehe yang tercatat sebagai cagar budaya.', modelNote: 'Bentuk dan letak batu digambar bebas.',
-    facts: {
-      history: [fact('history', 'Situs di Mandrehe ini memuat tujuh tinggalan batu besar dan tercatat sebagai cagar budaya.', 'baladano')],
-      architecture: [fact('history', 'Jenis megalit yang dikenal di Nias mencakup batu tegak seperti behu dan batu datar seperti daro-daro.', 'baladano')],
-      stories: [fact('contemporary', 'Peninggalan megalitik di Nias Barat dinilai rentan hilang dan belum terdata menyeluruh.', 'baladano')],
-    },
-    spots: [
-      spot('Batu tegak', 'Bentuk', [-0.4, 3.4, -1.5], fact('history', 'Batu tegak termasuk bentuk megalit yang dikenal di Nias.', 'baladano')),
-      spot('Batu meja', 'Bentuk', [0.4, 1.3, 0.6], fact('history', 'Batu datar juga termasuk di antaranya.', 'baladano')),
-      spot('Pelindungan', 'Makna', [0.3, 0.8, 2.2], fact('contemporary', 'Peninggalan batu perlu dijaga dari kerusakan dan pencurian.', 'baladano')),
-    ],
-    quiz: [
-      q('Baladano Laina adalah situs…', ['Megalitik', 'Candi bata', 'Istana kayu'], 0, 'Peninggalan batu besar.'),
-      q('Situs ini berada di wilayah…', ['Mandrehe, Nias Barat', 'Portibi', 'Deli Tua'], 0, 'Di Mandrehe.'),
-      q('Mengapa pendataan megalit penting?', ['Agar yang rusak atau hilang dapat diketahui dan dicegah', 'Agar batu bisa dijual', 'Agar situs bisa dipindah sesukanya'], 0, 'Pendataan adalah dasar pelindungan.'),
-    ],
-  },
-  'nias-selatan': {
-    id: 'nias-selatan', name: 'Omo Sebua dan Hombo Batu', category: 'Arsitektur adat', evidence: 'cukup',
-    preview: 'Rumah besar dan tradisi lompat batu.', place: 'Bagian selatan Pulau Nias beserta pulau-pulau di sekitarnya.', communities: 'Ono Niha, dengan tradisi khas Nias Selatan.',
-    why: 'Warisan arsitektur dan tradisi yang terdokumentasi di wilayah ini.', modelNote: 'Tata letak ilustratif, bukan denah desa.', facts: {}, spots: [], quiz: [],
-  },
-  'nias-utara': {
-    id: 'nias-utara', name: 'Omo Hada, rumah panggung warga', category: 'Arsitektur adat', evidence: 'terbatas',
-    preview: 'Rumah kayu bertumpu batu.', place: 'Bagian utara Pulau Nias.', communities: 'Ono Niha (orang Nias).',
-    why: 'Omo hada, rumah warga biasa, pernah diteliti untuk Nias bagian utara. Ciri denah khas utara belum kami verifikasi, jadi tidak ditiru.',
-    modelNote: 'Memakai bentuk rumah panggung Nias yang umum. Denah asli rumah Nias Utara belum dimodelkan.',
-    facts: {
       architecture: [
-        fact('history', 'Penelitian atas omo hada menunjukkan alas tiang yang bertumpu bebas di atas batu berperan dalam kestabilannya, walau tidak lagi efektif pada guncangan yang sangat kuat.', 'omoHada'),
-        fact('history', 'Rumah tradisional Nias bertumpu pada tiang tegak dan miring tanpa paku, dan umumnya bertahan baik saat gempa 2004–2005.', 'niasQuake'),
+        fact('contemporary', 'Panjang jembatan disebut 1.117 m, tetapi Setkab (merujuk Kementerian PUPR) menyebut 1.177 m, jadi angka pastinya berbeda antarsumber. Lebarnya 22 m, tinggi menaranya 63 m, dan jarak antarmenara 75 m.', 'wAmpera', 'setkabAmpera'),
+        fact('history', 'Benteng Kuto Besak di tepi Sungai Musi dibangun oleh penguasa setempat, bukan oleh Belanda; pembangunan benteng baru dimulai pada 1780 di masa Sultan Muhammad Bahauddin. Temboknya setebal 1,99 m dan setinggi 9,99 m.', 'wBKB'),
+        fact('history', 'Rumah Limas adalah rumah tradisional Sumatera Selatan berlantai bertingkat (bengkilas atau kijing), dengan atap limas. Tamu biasanya diterima di teras atau lantai kedua.', 'wLimas', 'unsriLimas'),
       ],
-    },
-    spots: [
-      spot('Alas batu', 'Struktur', [-1.3, 0.4, 0.6], fact('history', 'Tiang yang bertumpu di atas batu dapat bergeser saat diguncang.', 'omoHada')),
-      spot('Penopang miring', 'Struktur', [0.9, 0.9, 0.7], fact('history', 'Tiang miring membantu menahan guncangan.', 'niasQuake')),
-      spot('Rumah warga', 'Fungsi', [0, 3.9, -0.4], fact('contemporary', 'Omo hada adalah sebutan rumah warga, berbeda dari omo sebua milik pemimpin.', 'omoSebua')),
-    ],
-    quiz: [
-      q('Omo hada adalah…', ['Rumah warga', 'Alat musik', 'Kain tenun'], 0, 'Rumah tradisional warga biasa.'),
-      q('Bagian yang membantu menghadapi gempa antara lain…', ['Tiang bertumpu batu dan penopang miring', 'Dinding beton tebal', 'Atap logam berat'], 0, 'Menurut penelitian yang dirujuk.'),
-      q('Mengapa model rumah di halaman ini tidak disebut bentuk khas Nias Utara?', ['Ciri denah khas utara belum kami verifikasi', 'Di utara tidak ada rumah', 'Semua rumah di dunia sama'], 0, 'Yang belum terbukti tidak ditiru seolah pasti.'),
-    ],
-  },
-  'padang-lawas': {
-    id: 'padang-lawas', name: 'Biaro Sipamutung', category: 'Situs arkeologi', evidence: 'cukup',
-    preview: 'Candi bata Buddha di Barumun Tengah.', place: 'Kabupaten di pedalaman bagian selatan–timur.', communities: MIXED,
-    why: 'Candi yang disebut terbesar dalam gugus percandian Padang Lawas di wilayah kabupaten ini.', modelNote: 'Bentuk candi dan sisa bangunan adalah penafsiran.',
-    facts: {
-      history: [fact('interpretation', 'Biaro Sipamutung di Desa Siparau adalah candi bercorak Buddha, diperkirakan dari sekitar abad ke-11 dan dikaitkan dengan Kerajaan Pannai.', 'sipamutung')],
-      architecture: [fact('history', 'Candi ini terutama dibangun dari bata. Warga setempat menyebut bangunan semacam ini biaro.', 'sipamutung')],
-    },
-    spots: [
-      spot('Puncak candi', 'Struktur', [0, 4, -0.6], fact('interpretation', 'Sosok puncak pada model direka; bentuk asli perlu dilihat pada dokumentasi situs.')),
-      spot('Bata', 'Material', [-1.1, 1.5, 0.5], fact('history', 'Bata adalah bahan utamanya.', 'sipamutung')),
-      spot('Gugus candi', 'Lanskap', [2.5, 1.4, 0.8], fact('history', 'Sipamutung bagian dari gugus percandian Padang Lawas.', 'sipamutung')),
-    ],
-    quiz: [
-      q('Bahan utama Biaro Sipamutung adalah…', ['Bata', 'Kayu', 'Besi'], 0, 'Candi bata.'),
-      q('Istilah setempat untuk bangunan ini adalah…', ['Biaro', 'Sopo', 'Omo'], 0, 'Disebut biaro.'),
-      q('Perkiraan usia dan kaitan candi dengan suatu kerajaan diberi label penafsiran karena…', ['Masih berupa kesimpulan peneliti yang bisa diperdebatkan', 'Candinya tidak ada', 'Penafsiran sama dengan dongeng'], 0, 'Penafsiran berbasis bukti, tetapi belum tentu final.'),
-    ],
-  },
-  'padang-lawas-utara': {
-    id: 'padang-lawas-utara', name: 'Candi Bahal (Biaro Portibi)', category: 'Situs arkeologi', evidence: 'cukup',
-    preview: 'Kompleks candi bata Buddha Vajrayana.', place: 'Kabupaten pedalaman di bagian selatan–timur.', communities: MIXED,
-    why: 'Peninggalan arkeologi paling dikenal di wilayah ini.', modelNote: 'Satu candi utama dengan alas bertingkat; relief dan ukuran tidak ditiru.',
-    facts: {
-      history: [fact('history', 'Kompleks Biaro Bahal di Kecamatan Portibi terdiri atas Bahal I, II, dan III, bercorak Buddha Vajrayana. Perkiraan usianya berbeda antarsumber, sekitar abad ke-11 hingga ke-12.', 'bahalWiki', 'bahalSpasial')],
-      stories: [fact('interpretation', 'Kata biaro dikaitkan dengan vihara, dan Portibi dengan kata prithivi yang berarti bumi.', 'bahalWiki')],
-      architecture: [fact('history', 'Bangunannya dari bata merah.', 'bahalSpasial')],
-    },
-    spots: [
-      spot('Atap candi', 'Struktur', [0, 4.8, -0.15], fact('history', 'Candi berdiri dalam kompleks yang terdiri atas beberapa bangunan.', 'bahalSpasial')),
-      spot('Pintu', 'Struktur', [0, 1.7, 1.2], fact('history', 'Corak keagamaannya Buddha Vajrayana.', 'bahalWiki')),
-      spot('Nama', 'Cerita', [-1.8, 1.2, 1.8], fact('interpretation', 'Nama Portibi dikaitkan dengan arti bumi.', 'bahalWiki')),
-    ],
-    quiz: [
-      q('Candi Bahal bercorak…', ['Buddha Vajrayana', 'Arsitektur kolonial', 'Rumah adat'], 0, 'Buddha Vajrayana.'),
-      q('Candi Bahal terutama dibangun dari…', ['Bata', 'Bambu', 'Ijuk'], 0, 'Bata merah.'),
-      q('Adanya candi Buddha di wilayah ini menunjukkan…', ['Sejarah daerah ini berlapis dan pernah punya corak keagamaan berbeda', 'Semua warga sekarang beragama Buddha', 'Wilayah ini baru dihuni'], 0, 'Peninggalan lama tidak menggambarkan keyakinan warga sekarang.'),
-    ],
-  },
-  'pakpak-bharat': {
-    id: 'pakpak-bharat', name: 'Patung Batu Mejan', category: 'Situs arkeologi', evidence: 'cukup',
-    preview: 'Patung batu penunggang gajah atau kuda.', place: 'Kabupaten dataran tinggi di barat provinsi.', communities: 'Pakpak.',
-    why: 'Peninggalan batu yang disebut peneliti sebagai identitas khas masyarakat Pakpak Bharat.', modelNote: 'Patung disederhanakan tanpa detail ukiran; bukan salinan mejan tertentu.',
-    facts: {
-      history: [fact('history', 'Mejan adalah patung batu yang menggambarkan orang menunggang gajah atau kuda, peninggalan leluhur Pakpak yang diteliti arkeolog.', 'mejanUgm')],
-      traditions: [fact('interpretation', 'Mejan digambarkan sebagai lambang kepahlawanan.', 'mejanUgm')],
-      stories: [fact('contemporary', 'Banyak mejan dilaporkan rusak atau hilang, sehingga pelindungannya mendesak.', 'mejanUgm')],
-    },
-    spots: [
-      spot('Penunggang', 'Bentuk', [-0.5, 3, 0], fact('history', 'Sosok penunggang menjadi ciri mejan.', 'mejanUgm')),
-      spot('Hewan tunggangan', 'Bentuk', [1, 1.7, 0], fact('history', 'Hewannya berupa gajah atau kuda.', 'mejanUgm')),
-      spot('Identitas', 'Makna', [2.2, 1.7, 0.9], fact('contemporary', 'Mejan menjadi kebanggaan identitas masyarakat Pakpak Bharat.', 'mejanUgm')),
-    ],
-    quiz: [
-      q('Mejan adalah…', ['Patung batu penunggang', 'Kain tenun', 'Gendang'], 0, 'Patung batu.'),
-      q('Mejan terkait dengan masyarakat…', ['Pakpak', 'Nias', 'Melayu Deli'], 0, 'Warisan Pakpak.'),
-      q('Apa risiko utama bagi mejan saat ini?', ['Rusak atau hilang', 'Terlalu sering diperbanyak negara', 'Tumbuh terlalu besar'], 0, 'Karena itu pelindungannya mendesak.'),
-    ],
-  },
-  samosir: {
-    id: 'samosir', name: 'Rumah Batak Toba di tepi Danau Toba', category: 'Arsitektur adat', evidence: 'cukup',
-    preview: 'Rumah beratap pelana di pulau tengah danau.', place: 'Pulau Samosir dan tepi barat Danau Toba.', communities: 'Batak Toba.',
-    why: 'Arsitektur Batak Toba dan lanskap danau yang lekat dengan Samosir.', modelNote: 'Pola hias abstrak, bukan motif gorga asli.', facts: {}, spots: [], quiz: [],
-  },
-  'serdang-bedagai': {
-    id: 'serdang-bedagai', name: 'Masjid Raya Sulaimaniyah, Perbaungan', category: 'Tempat ibadah', evidence: 'terbatas',
-    preview: 'Masjid peninggalan Kesultanan Serdang.', place: 'Kabupaten pesisir timur di tenggara Medan.', communities: 'Terkait sejarah Melayu Serdang; warga kabupaten ini beragam.',
-    why: 'Peninggalan Kesultanan Serdang yang masih dikenal.', modelNote: 'Bentuk masjid adalah penafsiran. Hanya warna dinding kuning yang mengikuti foto bagian dalam serambinya.',
-    facts: {
-      history: [fact('history', 'Masjid di Perbaungan didirikan atas perintah Sultan Sulaiman Syariful Alamsyah ketika pusat Kesultanan Serdang dipindahkan; sebuah skripsi menyebut tahun 1894. Bangunan awalnya sederhana dan telah banyak diubah.', 'sulaimaniyah')],
-    },
-    spots: [
-      spot('Atap bertingkat', 'Struktur', [0, 3.9, -0.2], fact('interpretation', 'Atap pada model disusun bertingkat sebagai gambaran umum.')),
-      spot('Serambi', 'Fungsi', [-1.4, 1.5, 1.8], fact('history', 'Bentuk bangunan sekarang sudah berbeda dari bangunan awalnya.', 'sulaimaniyah')),
-      spot('Kesultanan Serdang', 'Sejarah', [2.55, 2.5, 1.9], fact('history', 'Masjid ini menjadi bukti warisan Kesultanan Melayu Serdang.', 'sulaimaniyah')),
-    ],
-    quiz: [
-      q('Masjid Sulaimaniyah Perbaungan terkait dengan kesultanan…', ['Serdang', 'Bilah', 'Asahan'], 0, 'Kesultanan Serdang.'),
-      q('Bangunan masjid sekarang…', ['Sudah banyak berubah dari awal', 'Sama persis dengan aslinya', 'Belum pernah dibangun'], 0, 'Telah mengalami perubahan.'),
-      q('Bangunan masjid sudah banyak berubah dari awalnya. Maka…', ['Wujud sekarang tidak boleh dianggap sama dengan bentuk 1890-an', 'Sejarahnya batal', 'Bentuk aslinya pasti sama persis'], 0, 'Bangunan hidup bisa berubah seiring waktu.'),
-    ],
-  },
-  simalungun: {
-    id: 'simalungun', name: 'Rumah Bolon Pematang Purba', category: 'Arsitektur adat', evidence: 'cukup',
-    preview: 'Rumah panggung bekas keluarga raja Purba.', place: 'Kabupaten luas di timur laut Danau Toba.', communities: 'Simalungun, bersama komunitas lain.',
-    why: 'Peninggalan arsitektur kerajaan yang menjadi rujukan budaya Simalungun.', modelNote: 'Ornamen dan proporsi disederhanakan.',
-    facts: {},
-    spots: [
-      spot('Atap', 'Struktur', [0, 4.2, 0], fact('history', 'Kompleks Rumah Bolon Pematang Purba terkait bekas keluarga raja Purba.', 'simalungunOrnament')),
-      spot('Ornamen', 'Ornamen', [1.5, 1.7, 0.6], fact('interpretation', 'Ornamennya pernah dikaji secara semiotika.', 'simalungunOrnament')),
-      spot('Dayok binatur', 'Kuliner adat', [0, 1.3, 2.7], fact('tradition', 'Ayam yang ditata teratur disajikan bersama nasihat pada acara adat Simalungun.', 'simalungunAdat')),
-    ],
-    quiz: [
-      q('Rumah Bolon ini berada di…', ['Pematang Purba', 'Tanjung Pura', 'Portibi'], 0, 'Pematang Purba.'),
-      q('Hidangan adat Simalungun yang ditata teratur adalah…', ['Dayok binatur', 'Lemang', 'Pelleng'], 0, 'Dayok binatur.'),
-      q('Apakah adat Simalungun sama persis dengan adat Batak Toba?', ['Tidak, Simalungun punya adat dan bahasanya sendiri', 'Ya, sama persis', 'Simalungun tidak punya adat'], 0, 'Komunitas yang berkerabat tetap punya identitas sendiri.'),
-    ],
-  },
-  'tapanuli-selatan': {
-    id: 'tapanuli-selatan', name: 'Tenun Sipirok (Abit Godang)', category: 'Kerajinan', evidence: 'cukup',
-    preview: 'Kain adat tenunan tangan dari Sipirok.', place: 'Kabupaten di Tapanuli bagian selatan.', communities: 'Angkola, bersama komunitas lain.',
-    why: 'Kerajinan tenun yang jelas terkait dengan Sipirok.', modelNote: 'Alat tenun dan garis kain adalah gambaran, bukan motif abit godang asli.',
-    facts: {
-      arts: [fact('tradition', 'Tenun Sipirok menghasilkan antara lain abit godang dan parompa sadun dengan alat tenun bukan mesin.', 'sipirokTenun')],
-      traditions: [fact('tradition', 'Abit godang dan parompa sadun dipakai dalam upacara adat; motifnya membawa makna.', 'sipirokTenun')],
-    },
-    spots: [
-      spot('Alat tenun', 'Teknik', [0, 2.7, -1], fact('contemporary', 'Penenunan memakai alat bukan mesin.', 'sipirokTenun')),
-      spot('Kain adat', 'Material', [0, 1.4, 0.6], fact('tradition', 'Abit godang termasuk kain adat utama.', 'sipirokTenun')),
-      spot('Parompa sadun', 'Makna', [2.15, 1.3, 0.7], fact('tradition', 'Parompa sadun adalah kain adat bermotif dengan makna tersendiri.', 'sipirokTenun')),
-    ],
-    quiz: [
-      q('Kain adat yang dihasilkan tenun Sipirok antara lain…', ['Abit godang', 'Uis nipes', 'Songket Palembang'], 0, 'Abit godang.'),
-      q('Alat tenun yang dipakai tergolong…', ['Bukan mesin', 'Robot pabrik', 'Cetak digital'], 0, 'Alat tenun bukan mesin.'),
-      q('Kain adat dalam upacara berfungsi…', ['Membawa makna sesuai konteks adat', 'Sekadar penutup barang', 'Hanya sebagai uang'], 0, 'Maknanya terkait dengan siapa, kapan, dan untuk apa dipakai.'),
-    ],
-  },
-  'tapanuli-tengah': {
-    id: 'tapanuli-tengah', name: 'Kompleks Makam Mahligai, Barus', category: 'Situs arkeologi', evidence: 'cukup',
-    preview: 'Makam tua di perbukitan Barus.', place: 'Kabupaten di pesisir barat; Barus adalah kota pelabuhan tua.', communities: MIXED,
-    why: 'Situs bersejarah penting di Barus. Ditampilkan dengan hormat sebagai kompleks makam.', modelNote: 'Nisan disederhanakan tanpa tulisan; letaknya direka.',
-    facts: {
-      history: [
-        fact('history', 'Kompleks di perbukitan Barus ini memuat makam kuno bernisan dengan inskripsi Islam yang dikaji peneliti.', 'mahligai'),
-        fact('interpretation', 'Barus kerap disebut titik awal Islam di Nusantara. Klaim ini penafsiran yang belum disepakati semua sejarawan, begitu pula pembacaan sebagian angka tahun pada nisan.', 'mahligai'),
-      ],
-    },
-    spots: [
-      spot('Nisan', 'Peninggalan', [0, 2.7, -1.2], fact('history', 'Inskripsi pada nisan menjadi bahan kajian sejarah.', 'mahligai')),
-      spot('Perbukitan', 'Lanskap', [-1.8, 1.3, 0.8], fact('contemporary', 'Makam berada di atas bukit di Barus Utara.', 'mahligai')),
-      spot('Sikap berkunjung', 'Etika', [0, 0.8, 3], fact('contemporary', 'Ini tempat pemakaman yang diziarahi, sehingga perlu dikunjungi dengan hormat.')),
-    ],
-    quiz: [
-      q('Makam Mahligai berada di kawasan…', ['Barus', 'Balige', 'Bakkara'], 0, 'Di Barus.'),
-      q('Sebutan Barus sebagai titik awal Islam di Nusantara adalah…', ['Penafsiran yang masih dikaji', 'Fakta yang disepakati semua ahli', 'Isi sebuah resep'], 0, 'Belum disepakati semua sejarawan.'),
-      q('Sikap yang tepat di kompleks makam bersejarah adalah…', ['Berperilaku hormat dan tidak menduduki atau memindahkan nisan', 'Menyalin nisan dengan cat', 'Memindahkan nisan untuk berfoto'], 0, 'Ini tempat pemakaman yang diziarahi.'),
-    ],
-  },
-  'tapanuli-utara': {
-    id: 'tapanuli-utara', name: 'Salib Kasih, Tarutung', category: 'Bangunan bersejarah', evidence: 'cukup',
-    preview: 'Ikon kota Tarutung di perbukitan.', place: 'Kabupaten dataran tinggi di selatan Danau Toba, beribu kota Tarutung.', communities: 'Batak Toba menjadi bagian besar sejarah wilayah ini; warganya tidak seragam.',
-    why: 'Salib Kasih adalah penanda Tarutung yang paling jelas terdokumentasi dalam penelusuran kami. Ia monumen modern, dan mewakili satu lapisan sejarah, bukan seluruh budaya kabupaten.', modelNote: 'Bukit, hutan, jalan setapak, dan monumen disederhanakan.',
-    facts: {
-      history: [
-        fact('history', 'Salib Kasih di bukit Siatas Barita dibangun pada 1993–1997 untuk mengenang misionaris Jerman I. L. Nommensen. Tingginya disebut sekitar 30–31 meter.', 'salibKasihWiki', 'salibKasih'),
-        fact('tradition', 'Dikisahkan bahwa di bukit inilah Nommensen mengucapkan tekad untuk mengabdikan hidupnya bagi pelayanan di Lembah Silindung.', 'salibKasihWiki'),
+      traditions: [
+        fact('tradition', 'Pulau Kemaro, delta kecil di Sungai Musi sekitar 6 km dari Ampera, memiliki pagoda berlantai sembilan, klenteng, dan makam yang dikaitkan dengan legenda Siti Fatimah.', 'wKemaro'),
       ],
       arts: [
-        fact('contemporary', 'Ulos dari Tapanuli Utara dipromosikan pemerintah daerah sebagai identitas budaya yang perlu dijaga, antara lain lewat peragaan busana pada 2026.', 'ulosTaput'),
-        fact('contemporary', 'Gedung Kesenian Tarutung disebut menjadi tempat pertunjukan musik, tari, dan seni Batak.', 'salibKasih'),
+        fact('tradition', 'Songket Palembang ditetapkan sebagai Warisan Budaya Takbenda Indonesia pada 2013. Songket dikaitkan dengan masa Sriwijaya, tetapi kaitan itu adalah anggapan umum.', 'wSongket'),
+        fact('tradition', 'Lagu Gending Sriwijaya digubah pada 1943; musiknya dikaitkan dengan A. Dahlan Muhibat dan syairnya dengan Nungcik AR, meski pembagian peran itu dilaporkan berbeda-beda. Dulmuluk, teater tradisional Palembang, berawal dari pembacaan syair Abdul Muluk.', 'wGending', 'wDulmuluk'),
       ],
-      traditions: [fact('contemporary', 'Tarutung dijuluki Kota Rohani, dan Salib Kasih menjadi ikonnya serta tujuan wisata rohani.', 'salibKasih', 'tarutungWiki')],
+      culinary: [
+        fact('tradition', 'Pempek, tekwan, model, celimpungan, burgo, lakso, dan laksan semuanya dicatat sebagai makanan khas Palembang.', 'wPempek', 'wTekwan', 'wModel', 'wCelimpungan', 'wBurgo', 'wLakso', 'wLaksan'),
+      ],
+      stories: [
+        fact('folklore', 'Legenda Pulau Kemaro menceritakan saudagar Tionghoa Tan Bun An dan putri raja Palembang Siti Fatimah. Kisah ini tertulis pada batu di samping klenteng pulau dan diceritakan dengan versi berbeda.', 'wKemaro'),
+      ],
     },
     spots: [
-      spot('Salib', 'Monumen', [0, 4.8, -0.3], fact('history', 'Salib setinggi sekitar 30 meter ini selesai pada 1997.', 'salibKasihWiki', 'salibKasih')),
-      spot('Bukit', 'Lanskap', [1.6, 1.5, 0.4], fact('contemporary', 'Tarutung dikelilingi perbukitan Bukit Barisan.', 'tarutungWiki')),
-      spot('Nommensen', 'Sejarah', [0, 1, 2.6], fact('history', 'Monumen ini terhubung dengan ingatan akan karya Nommensen.', 'tarutungWiki')),
+      spot('Menara', 'Struktur', [-1.4, 3.7, 0], fact('contemporary', 'Menara Ampera setinggi 63 m dengan jarak antarmenara 75 m.', 'wAmpera')),
+      spot('Bagian tengah', 'Sejarah', [0, 1.2, 0], fact('history', 'Bagian tengah jembatan semula dapat diangkat agar kapal besar lewat, tetapi sejak 1970 tidak diangkat lagi.', 'wAmpera')),
+      spot('Sungai Musi', 'Lanskap', [0, 0.35, 1.3], fact('history', 'Sungai Musi sepanjang 720 km membelah Palembang menjadi Ilir dan Ulu, dan menjadi sarana transportasi utama sejak masa Sriwijaya.', 'wMusi')),
+      spot('Seberang Ulu dan Ilir', 'Makna', [3.9, 1.0, 0], fact('history', 'Ampera dibangun dengan kaki di kawasan 7 Ulu dan 16 Ilir, di pusat kota.', 'wAmpera')),
     ],
     quiz: [
-      q('Salib Kasih adalah ikon kota…', ['Tarutung', 'Kisaran', 'Kabanjahe'], 0, 'Tarutung.'),
-      q('Tokoh yang lekat dengan sejarah ini adalah…', ['Nommensen', 'Sultan Abdul Aziz', 'Datuk Matyoeda'], 0, 'I. L. Nommensen.'),
-      q('Salib Kasih dibangun pada 1990-an. Jadi ia lebih tepat disebut…', ['Monumen modern yang mengenang peristiwa lebih lama', 'Bangunan dari abad ke-11', 'Rumah adat'], 0, 'Usia monumen berbeda dari usia peristiwa yang dikenang.'),
+      q('Sungai apa yang dilintasi Jembatan Ampera?', ['Sungai Musi', 'Sungai Ogan', 'Sungai Komering'], 0, 'Ampera menghubungkan Seberang Ulu dan Seberang Ilir di Sungai Musi.'),
+      q('Sejak kapan bagian tengah Ampera tidak lagi diangkat?', ['Sejak 1970', 'Sejak 1962', 'Tidak pernah dapat diangkat'], 0, 'Bagian tengahnya semula dapat diangkat, tetapi tidak lagi sejak 1970.'),
+      q('Bukti tertulis tertua tentang Sriwijaya yang ditemukan di Palembang adalah…', ['Prasasti Kedukan Bukit', 'Prasasti Kota Kapur', 'Prasasti Telaga Batu'], 0, 'Prasasti Kedukan Bukit bertarikh 682 dan ditemukan di Palembang.'),
     ],
   },
-  toba: {
-    id: 'toba', name: 'Onan Balerong, Pasar Balige', category: 'Bangunan bersejarah', evidence: 'cukup',
-    preview: 'Los pasar berornamen khas di Balige.', place: 'Kabupaten di tepi selatan Danau Toba, beribu kota Balige.', communities: 'Batak Toba.',
-    why: 'Landmark Balige yang memadukan fungsi pasar dan ornamen Batak.', modelNote: 'Tiga los dari enam bangunan asli; ornamen disederhanakan.',
+
+  banyuasin: {
+    id: 'banyuasin', name: 'Taman Nasional Sembilang', category: 'Warisan alam', evidence: 'cukup',
+    preview: 'Hutan mangrove dan rawa pesisir tempat burung pantai berkumpul.', place: 'Pesisir timur provinsi di tepi Selat Bangka, di antara Sungai Musi dan perbatasan Jambi.',
+    communities: 'Penduduk kabupaten ini terdiri atas Melayu Banyuasin (Melayu Pesisir), Jawa, Madura, Bugis, dan Bali. Taman nasional ini penanda alam, bukan simbol satu komunitas.',
+    why: 'Banyuasin adalah kabupaten pesisir yang wilayahnya dialiri Sungai Banyuasin dan mengelilingi dua pertiga Kota Palembang. Sembilang adalah penanda alam yang paling jelas terdokumentasi di sana.',
+    modelNote: 'Lumpur, alur air, pohon bakau, dan burung disederhanakan. Jumlah akar dan bentuk burung tidak mengikuti spesies tertentu.',
     facts: {
-      history: [fact('history', 'Situs pariwisata Kabupaten Toba menyebut Balerong dibangun pada masa kolonial, tahun 1928, terdiri atas enam bangunan berangka baja.', 'balerong')],
-      architecture: [fact('history', 'Bangunannya dihiasi ukiran bermotif Batak (gorga).', 'balerong')],
-      traditions: [fact('contemporary', 'Balerong tetap menjadi pasar tradisional dan penanda budaya Balige. Status cagar budayanya belum kami pastikan.', 'balerong')],
+      history: [
+        fact('history', 'Kabupaten Banyuasin dibentuk lewat UU No. 6 Tahun 2002, dimekarkan dari Musi Banyuasin. Namanya berasal dari Sungai Banyuasin: banyu (air) dan asin, merujuk pada air sungai yang terasa asin terutama ke arah pantai.', 'wBanyuasin'),
+        fact('history', 'Wilayah Banyuasin mengelilingi sekitar dua pertiga Kota Palembang, sehingga menjadi penyangga ibu kota provinsi.', 'wBanyuasin'),
+      ],
+      architecture: [],
+      traditions: [fact('contemporary', 'Penduduk asli disebut Melayu Banyuasin (Melayu Pesisir), hidup berdampingan dengan penduduk Jawa, Madura, Bugis, dan Bali.', 'wBanyuasin')],
     },
     spots: [
-      spot('Atap', 'Struktur', [1.1, 2.9, 0], fact('history', 'Deretan atap los menjadi ciri pasar ini.', 'balerong')),
-      spot('Ornamen', 'Ornamen', [-1.9, 1.8, 1.6], fact('history', 'Ornamen bermotif Batak menghiasi bangunan. Pola pada model hanya pengganti.', 'balerong')),
-      spot('Pasar', 'Fungsi', [-0.2, 1.4, 2.4], fact('contemporary', 'Los-los ini dipakai berdagang.', 'balerong')),
+      spot('Hutan bakau', 'Lanskap', [-2.5, 2.0, -1.2], fact('history', 'Taman Nasional Sembilang seluas 2.051 km² di pesisir timur Sumatra, didominasi rawa dan hutan gambut, dan menjadi lahan basah Ramsar bersama Taman Nasional Berbak.', 'wSembilang')),
+      spot('Burung pantai', 'Lanskap', [0.3, 1.0, 1.0], fact('history', 'Taman ini dianggap memiliki komunitas burung pantai yang paling kompleks di dunia, dengan 213 spesies yang tercatat.', 'wSembilang')),
+      spot('Satwa lain', 'Lanskap', [0.5, 0.4, -1.0], fact('history', 'Taman ini menjadi habitat harimau Sumatra, gajah Asia, tapir, siamang, buaya muara, dan lumba-lumba air tawar.', 'wSembilang')),
     ],
     quiz: [
-      q('Onan Balerong adalah…', ['Pasar tradisional di Balige', 'Candi di Portibi', 'Istana di Medan'], 0, 'Pasar di Balige.'),
-      q('Ornamen pada bangunannya bermotif…', ['Batak (gorga)', 'Batik pesisir Jawa', 'Mozaik Romawi'], 0, 'Motif Batak.'),
-      q('Wilayah budaya Batak Toba dibandingkan Kabupaten Toba…', ['Lebih luas daripada batas kabupaten', 'Persis sama', 'Hanya sebatas pasar'], 0, 'Batas administrasi bukan batas budaya.'),
+      q('Nama Banyuasin berasal dari…', ['Sungai Banyuasin yang airnya terasa asin', 'Tambang garam', 'Pantai berpasir putih'], 0, 'Banyu berarti air; air sungainya asin terutama ke arah pantai.'),
+      q('Taman Nasional Sembilang dikenal karena…', ['Burung pantai dan lahan basah Ramsar', 'Gunung berapi aktif', 'Candi kuno'], 0, 'Ini lahan basah internasional dengan komunitas burung pantai yang kompleks.'),
+      q('Berapa luas wilayah Palembang yang dikelilingi Banyuasin?', ['Sekitar dua pertiga', 'Seluruhnya', 'Sepersepuluh'], 0, 'Batas Banyuasin mengelilingi sekitar dua pertiga wilayah Palembang.'),
+    ],
+  },
+
+  oki: {
+    id: 'oki', name: 'Danau Teluk Gelam dan tradisi Kayuagung', category: 'Warisan alam', evidence: 'cukup',
+    preview: 'Danau alami berpohon gelam di tepi jalan lintas timur, di kawasan dengan tradisi arak-arakan Midang.', place: 'Kabupaten terluas di provinsi, dari dataran rawa dekat Palembang sampai pesisir timur.',
+    communities: 'Penduduk asli terdiri atas beberapa kelompok, antara lain Melayu dan Melayu Penesak, selain pendatang. Midang disebut sebagai tradisi milik kabupaten ini.',
+    why: 'Danau Teluk Gelam adalah penanda alam yang mudah dikenali di jalur lintas timur. Di kabupaten ini, tradisi Midang, Mulah, dan Kungayan memperlihatkan budaya pernikahan setempat.',
+    modelNote: 'Danau, dermaga, dan pohon gelam disederhanakan. Pavilion dan perahu hanya ilustrasi; bentuk dermaga aslinya tidak diukur.',
+    facts: {
+      history: [
+        fact('history', 'Pada masa kolonial wilayah ini termasuk onder afdeeling Komering Ilir dan Ogan Ilir di Keresidenan Palembang; di era kemerdekaan Keresidenan Palembang meliputi 26 marga. Setelah marga dibubarkan, wilayah dibagi menjadi kecamatan.', 'wOki'),
+        fact('contemporary', 'OKI adalah kabupaten terluas di Sumatera Selatan dengan luas 17.075,71 km², didominasi dataran rendah dan rawa.', 'wOki'),
+      ],
+      architecture: [
+        fact('history', 'Rumah Seratus Tiang di Desa Sugi Waras, Teluk Gelam, disebut demikian karena benar-benar memiliki seratus tiang penyangga. Rumah ini berawal dari pernikahan putra Pangeran Rejed (suku Rambang) dengan putri suku Kayuagung; penghuninya keturunan ketujuh.', 'wOki'),
+      ],
+      traditions: [
+        fact('tradition', 'Midang adalah arak-arakan yang diiringi musik tradisional seperti tanjidor. Disebut telah ada sejak abad ke-17. Midang Begorok menjadi bagian prosesi pernikahan, sedangkan Midang Bebuke dilakukan pada hari ketiga dan keempat Idulfitri.', 'wOki'),
+        fact('tradition', 'Malam mulah adalah malam sebelum akad nikah, ketika keluarga dan tetangga memasak bersama untuk hari persedekahan. Kungayan adalah rombongan bapak-bapak dari pihak calon mempelai perempuan yang menyaksikan ijab kabul.', 'wOki'),
+      ],
+      arts: [fact('history', 'Tari Penguton disebut lahir pada 1889 dan disempurnakan pada 1920 oleh keluarga Pangeran Bakri untuk menyambut kedatangan seorang gubernur jenderal.', 'wOki')],
+      stories: [
+        fact('folklore', 'Bukit Batu (Batu Gajah) di Pangkalan Lampam dikaitkan dengan legenda Serunting Sakti atau Si Pahit Lidah. Menurut kepercayaan setempat, ia meninggalkan jejak berupa situs di banyak tempat. Ini cerita rakyat, bukan catatan sejarah.', 'wOki'),
+      ],
+    },
+    spots: [
+      spot('Danau', 'Lanskap', [0, 0.5, 0.3], fact('contemporary', 'Danau Teluk Gelam seluas sekitar 250 hektare, berada di tepi Jalan Lintas Timur Sumatra, sekitar 92 km dari Palembang.', 'wTelukGelam', 'wOki')),
+      spot('Dermaga', 'Fungsi', [-0.4, 0.7, 3.3], fact('contemporary', 'Pengunjung dapat berolahraga air, memancing, berenang, atau berkeliling danau.', 'wOki')),
+      spot('Pohon gelam', 'Lanskap', [-3, 2.3, -1.9], fact('contemporary', 'Di tengah danau terdapat daratan yang ditumbuhi pohon gelam (Melaleuca leucadendron).', 'wOki')),
+    ],
+    quiz: [
+      q('Midang adalah…', ['Arak-arakan diiringi musik tradisional', 'Jenis kain tenun', 'Nama danau'], 0, 'Midang adalah tradisi arak-arakan, antara lain dalam pernikahan.'),
+      q('Pohon apa yang tumbuh di daratan tengah Danau Teluk Gelam?', ['Gelam', 'Durian', 'Kelapa sawit'], 0, 'Sumber menyebut pohon gelam (Melaleuca leucadendron).'),
+      q('Mengapa Rumah Seratus Tiang diberi nama itu?', ['Karena memiliki seratus tiang penyangga', 'Karena dibangun seratus hari', 'Karena dihuni seratus orang'], 0, 'Sumber menyebut rumah ini benar-benar memiliki seratus tiang.'),
+    ],
+  },
+
+  'muara-enim': {
+    id: 'muara-enim', name: 'Tunggu tubang di Semende', category: 'Arsitektur adat', evidence: 'terbatas',
+    preview: 'Rumah, sawah, dan tebat yang dijaga anak perempuan sulung menurut adat Semende.', place: 'Kabupaten di tengah provinsi; Semende Darat di bagian pegunungan selatan.',
+    communities: 'Semende adalah salah satu komunitas di wilayah ini. Penduduk kabupaten lebih beragam; sumber menyebut sebagian leluhurnya berasal dari Jawa dan Banten.',
+    why: 'Tunggu tubang adalah adat yang paling khas dan terdokumentasi dari Semende di Muara Enim. Pilihan ini terbatas: kami belum menemukan sumber arsitektur Semende yang lebih rinci.',
+    modelNote: 'Rumah panggung ini hanya sketsa suasana, bukan replika rumah Semende tertentu. Sumber kami belum memerinci bentuk rumahnya, jadi atap dan dinding adalah ilustrasi.',
+    facts: {
+      history: [
+        fact('history', 'Nama Muara Enim berasal dari “muara” (pertemuan sungai) dan Sungai Enim yang membelah wilayah ini. Kabupaten ini dahulu bernama Lematang Ilir Ogan Tengah (LIOT).', 'wMuaraEnim'),
+        fact('folklore', 'Menurut cerita rakyat “Asal Mula Berdirinya Semende”, para puyang masyarakat Semende adalah enam orang dari Pagaruyung dan satu dari Besemah. Ini cerita tutur, bukan catatan sejarah.', 'wMuaraEnim'),
+        fact('history', 'Pada abad ke-13 disebutkan Islam diperkenalkan di Muara Enim, dan wilayah ini pernah berada di bawah Kesultanan Palembang.', 'wMuaraEnim'),
+        fact('contemporary', 'Kantor pusat pertambangan batu bara PT Bukit Asam berada di Tanjung Enim, sekitar 15 km dari ibu kota kabupaten.', 'wMuaraEnim'),
+      ],
+      traditions: [
+        fact('tradition', 'Tunggu tubang memberi anak perempuan sulung kuasa menjaga dan mengelola warisan keluarga: rumah, kebun, sawah, kolam ikan, dan tebat. Ia menentukan waktu tanam dan panen serta penyimpanan dan pembagian hasilnya.', 'wTunggu'),
+        fact('tradition', 'Rumah tunggu tubang umumnya besar karena menjadi tempat singgah keluarga besar, terutama saat hajatan adat.', 'wTunggu'),
+      ],
+    },
+    spots: [
+      spot('Rumah', 'Fungsi ruang', [0, 3.0, 0], fact('tradition', 'Rumah tunggu tubang umumnya besar karena menjadi tempat berkumpul dan menginap keluarga besar.', 'wTunggu')),
+      spot('Tebat', 'Fungsi', [2.7, 0.5, 2.2], fact('tradition', 'Tebat (danau buatan) termasuk warisan yang dikelola tunggu tubang, bersama kolam ikan, kebun, dan sawah.', 'wTunggu')),
+      spot('Sawah', 'Fungsi', [-0.5, 1.7, -3.2], fact('tradition', 'Anak perempuan sulung menentukan waktu tanam dan panen serta pembagian hasilnya.', 'wTunggu')),
+    ],
+    quiz: [
+      q('Siapa yang menjaga warisan keluarga dalam tunggu tubang?', ['Anak perempuan sulung', 'Anak laki-laki bungsu', 'Kepala desa'], 0, 'Adat ini memberi tugas itu kepada anak perempuan sulung.'),
+      q('Tunggu tubang dikenal dalam masyarakat…', ['Semende', 'Komering', 'Bugis'], 0, 'Ia dikenal terutama di kawasan budaya Semende Darat.'),
+      q('Apa itu tebat?', ['Danau buatan', 'Alat tenun', 'Jenis kue'], 0, 'Tebat adalah danau buatan yang menjadi bagian warisan keluarga.'),
+    ],
+  },
+
+  lahat: {
+    id: 'lahat', name: 'Megalit Besemah', category: 'Situs arkeologi', evidence: 'cukup',
+    preview: 'Arca batu andesit di dataran tinggi Besemah, salah satu kumpulan megalit terbaik di Sumatra bagian selatan.', place: 'Dataran tinggi di kaki Bukit Barisan, bersebelahan dengan Pagar Alam.',
+    communities: 'Wilayah budaya Besemah (Pasemah) membentang melintasi Lahat, Pagar Alam, Empat Lawang, dan OKU Selatan, tidak terbatas pada kabupaten ini.',
+    why: 'Megalit Besemah adalah penanda yang paling terdokumentasi di Lahat. Sebagian situsnya berada di kota sebelahnya, Pagar Alam, jadi objek ini tidak dimiliki satu daerah saja.',
+    modelNote: 'Tiga arca di model ini adalah tafsir artistik bentuk-bentuk megalit Besemah (sikap condong ke depan, kaki ditekuk), bukan replika arca tertentu. Susunan dan ukurannya ilustratif.',
+    facts: {
+      history: [
+        fact('history', 'Megalit Besemah pertama kali ditulis oleh L. Ullmann (Ulmann), dalam artikel tahun 1850 berjudul "Hindoebelden in de binnenlanden van Palembang". Ia dan peneliti lain menduganya peninggalan masa Hindu, tetapi Van der Hoop pada 1932 menyatakan usianya lebih tua. Penelitian dilanjutkan para arkeolog nasional dan Balai Arkeologi Palembang.', 'wMegalit', 'jbaSukendar'),
+        fact('history', 'Survei Balai Arkeologi Palembang (1996) mencatat 19 lingkungan situs, sedangkan Van der Hoop (1930–1931) mencatat 22. Kawasan megalit Pasemah disebut seluas sekitar 80 km² (8.000 ha) dan membentang di Lahat, Pagar Alam, dan Empat Lawang.', 'wMegalit', 'jvadPasemah', 'mongabayPasemah'),
+        fact('history', 'Kabupaten Lahat mengalami pemekaran: Kota Pagar Alam pada 2001 dan Kabupaten Empat Lawang pada 2007.', 'wLahat'),
+      ],
+      architecture: [
+        fact('history', 'Situs Tinggihari, Tanjungsirih, dan Gunungkaya berada di atas bukit, sedangkan Belumai, Tanjung Ara, dan Tegurwangi berada di lembah.', 'wMegalit'),
+      ],
+      traditions: [
+        fact('interpretation', 'Penelitian seni rupa menafsirkan patung-patung itu sebagai representasi arwah leluhur dalam kosmologi masyarakat Besemah masa itu, bagian dari pemujaan leluhur. Ini penafsiran peneliti, bukan fakta yang pasti.', 'wMegalit'),
+        fact('history', 'Sekitar tahun 1830, pada masa Kesultanan Palembang, di Lahat telah ada marga yang terbentuk dari sumbai dan suku seperti Lematang, Besemah, Lintang, Gumai, Col, dan Kikim.', 'wLahat'),
+      ],
+    },
+    spots: [
+      spot('Arca batu', 'Struktur', [-1.4, 2.7, 0.2], fact('history', 'Patung megalitik Besemah dipahat dari batu andesit, sikapnya condong ke depan dengan wajah sedikit menengadah dan kaki ditekuk.', 'wMegalit', 'jvadPasemah')),
+      spot('Gaya pahatan', 'Makna', [1.5, 2.1, -0.6], fact('interpretation', 'Para peneliti menilai patungnya bergaya realistis dan dinamis, menampilkan kepala, badan, kaki, dan tangan secara lengkap.', 'wMegalit')),
+      spot('Situs di bukit dan lembah', 'Lanskap', [0.2, 1.6, 1.9], fact('history', 'Sebagian situs berada di atas bukit (Tinggihari), sebagian di lembah (Tanjung Ara).', 'wMegalit')),
+    ],
+    quiz: [
+      q('Dari batu apa patung megalitik Besemah dipahat?', ['Andesit', 'Kapur', 'Marmer'], 0, 'Sumber kami menyebut batu andesit.'),
+      q('Bagaimana para peneliti menafsirkan patung-patung itu?', ['Sebagai representasi arwah leluhur', 'Sebagai penanda jalan dagang', 'Sebagai hiasan istana'], 0, 'Ini penafsiran, bukan fakta yang pasti.'),
+      q('Mengapa megalit ini tidak dimiliki satu daerah saja?', ['Situsnya tersebar di beberapa kabupaten dan kota', 'Semua dibawa dari luar negeri', 'Sudah dipindahkan ke museum'], 0, 'Situsnya mencakup area sekitar 80 km² di dataran tinggi Besemah.'),
+    ],
+  },
+
+  'musi-rawas': {
+    id: 'musi-rawas', name: 'Kebun karet dan lembah Rawas', category: 'Kehidupan pesisir', evidence: 'terbatas',
+    preview: 'Perkebunan karet di dataran rendah sampai perbukitan, dialiri sungai-sungai Musi bagian utara.', place: 'Kabupaten di utara provinsi dengan ketinggian 25–1.000 m di atas permukaan laut.',
+    communities: MIXED,
+    why: 'Sumber awal kami untuk kabupaten ini terbatas pada sejarah administratif dan keadaan alam; belakangan kami menambahkan Candi Bingin Jungut di Muara Kelingi, yang belum dimodelkan. Karet adalah mata pencaharian yang tegas disebutkan, jadi kami memilih kebun karet. Ini pilihan sementara menunggu riset budaya setempat.',
+    modelNote: 'Deretan pohon karet, sungai, dan jembatan ini ilustrasi lanskap, bukan lokasi tertentu. Kami belum menemukan landmark budaya Musi Rawas yang terdokumentasi dengan baik.',
+    facts: {
+      history: [
+        fact('history', 'Musi Rawas termasuk wilayah Keresidenan Palembang (1825–1966), yang dibentuk Belanda setelah Kesultanan Palembang jatuh.', 'wMusiRawas'),
+        fact('history', 'Ibu kota kabupaten semula di Lubuklinggau, yang menjadi kota otonom pada 2001, lalu pindah ke Muara Beliti sejak 2005. Pada 2013 Musi Rawas Utara memisahkan diri.', 'wMusiRawas', 'wMuratara'),
+        fact('history', 'Candi Bingin Jungut berada di Desa Bingin Jungut, Kecamatan Muara Kelingi, di tepi Sungai Musi pada ketinggian sekitar 47 m dpl. Situsnya terdiri atas dua lokasi (Bingin Jungut 1 dan 2) dan, bersama candi Tingkip dan Lesung Batu di hulu Sungai Musi, termasuk situs keagamaan masa lalu di kawasan ini.', 'nwTingkip'),
+      ],
+      traditions: [fact('contemporary', 'Tanah di kabupaten ini umumnya cocok untuk perkebunan, khususnya karet, yang menopang ekonomi banyak masyarakatnya.', 'wMusiRawas')],
+    },
+    spots: [
+      spot('Kebun karet', 'Lanskap', [-2.2, 2.0, -1.2], fact('contemporary', 'Perkebunan, khususnya karet, menjadi tumpuan ekonomi banyak warga.', 'wMusiRawas')),
+      spot('Sungai', 'Lanskap', [2.8, 0.5, 0], fact('history', 'Sungai Rawas adalah satu dari delapan sungai besar yang bermuara ke Sungai Musi (Batanghari Sembilan).', 'wMusi')),
+      spot('Perbukitan', 'Lanskap', [-2.2, 1.8, -3.4], fact('contemporary', 'Ketinggian wilayah berkisar antara 25 dan 1.000 m di atas permukaan laut.', 'wMusiRawas')),
+    ],
+    quiz: [
+      q('Komoditas yang menopang ekonomi banyak warga Musi Rawas adalah…', ['Karet', 'Garam', 'Rempah laut'], 0, 'Tanahnya cocok untuk perkebunan, khususnya karet.'),
+      q('Sungai Rawas termasuk dalam…', ['Batanghari Sembilan', 'Daerah aliran Batanghari Jambi', 'Sungai Selat Bangka'], 0, 'Rawas adalah satu dari sembilan sungai besar kawasan Musi.'),
+      q('Mengapa landmark Musi Rawas diberi label “terbatas”?', ['Sumber budaya yang kami baca masih sedikit', 'Karena tidak ada sungai', 'Karena sudah ditutup'], 0, 'Kami menandai keterbatasan sumber, bukan mengisinya dengan klaim yang belum terbukti.'),
+    ],
+  },
+
+  'musi-banyuasin': {
+    id: 'musi-banyuasin', name: 'Sungai Musi di Sekayu', category: 'Warisan alam', evidence: 'terbatas',
+    preview: 'Sungai Musi yang menghidupi permukiman tepi sungai di ibu kota kabupaten.', place: 'Kabupaten di bagian utara provinsi, beribu kota di Sekayu.',
+    communities: MIXED,
+    why: 'Musi Banyuasin menyandang nama sungai yang menyatukan sebagian besar provinsi. Sumber budaya spesifik masih sedikit, jadi landmark ini adalah penanda bentang alam dan sungai.',
+    modelNote: 'Rumah panggung dan perahu adalah ilustrasi suasana tepi sungai, bukan rekaman Sekayu. Bentuk atap, warna, dan jumlah rumah dikarang untuk komposisi.',
+    facts: {
+      history: [
+        fact('history', 'Pada awal kemerdekaan Musi Banyuasin terdiri atas dua kewedanaan di Keresidenan Palembang: Musi Ilir yang berkedudukan di Sekayu, dan Banyuasin.', 'wMuba'),
+        fact('history', 'Kabupaten ini berluas ±14.265,96 km², bermotto “Serasan Sekate”, dan beribu kota di Sekayu.', 'wMuba'),
+      ],
+      traditions: [fact('history', 'Sungai Musi (720 km) dijuluki “Batanghari Sembilan”: Musi bersama delapan sungai besar yang bermuara ke dalamnya, yaitu Komering, Rawas, Batanghari Leko, Lakitan, Kelingi, Lematang, Rupit, dan Ogan.', 'wMusi')],
+    },
+    spots: [
+      spot('Sungai', 'Lanskap', [0, 0.35, 0.8], fact('history', 'Sejak masa Sriwijaya sampai sekarang, Sungai Musi dikenal sebagai sarana transportasi utama.', 'wMusi')),
+      spot('Rumah panggung', 'Fungsi ruang', [-0.8, 2.1, -2.5], fact('contemporary', 'Ini ilustrasi permukiman tepi sungai. Kami belum memiliki sumber tentang bentuk rumah di Sekayu.', 'wMuba')),
+      spot('Perahu', 'Fungsi', [-1.2, 0.9, 0.6], fact('history', 'Sungai Musi menjadi jalur transportasi utama masyarakat.', 'wMusi')),
+    ],
+    quiz: [
+      q('Apa julukan sistem Sungai Musi dan delapan anak sungai besarnya?', ['Batanghari Sembilan', 'Sungai Tujuh', 'Lima Marga'], 0, 'Sembilan sungai besar termasuk Musi sendiri.'),
+      q('Ibu kota Musi Banyuasin adalah…', ['Sekayu', 'Baturaja', 'Lahat'], 0, 'Kabupaten ini beribu kota di Sekayu.'),
+      q('Panjang Sungai Musi sekitar…', ['720 km', '72 km', '7.200 km'], 0, 'Sumber kami menyebut panjangnya 720 km.'),
+    ],
+  },
+
+  oku: {
+    id: 'oku', name: 'Karst Padang Bindu: Gua Harimau dan Gua Putri', category: 'Warisan alam', evidence: 'cukup',
+    preview: 'Perbukitan karst dengan gua hunian prasejarah, termasuk Gua Harimau yang lapisan budayanya berusia sekitar 22.000 tahun.', place: 'Kabupaten di bagian barat daya provinsi; ibu kotanya Baturaja.',
+    communities: 'Suku Ogan paling banyak, bersama Komering, Daya, Tionghoa, Jawa, Minang, Batak, dan lainnya.',
+    why: 'Nama kabupaten ini diambil dari Sungai Ogan dan Sungai Komering. Baturaja terbelah Sungai Ogan dan Lengkayap. Awalnya kami hanya menemukan daftar wisata Baturaja; setelah menelusuri artikel BRIN dan BPK Wilayah VI kami beralih ke karst Padang Bindu, tempat Gua Harimau (cagar budaya peringkat nasional) dan Gua Putri berada.',
+    modelNote: 'Bukit karst, mulut gua, dan jembatan disederhanakan. Ini ilustrasi, bukan replika Gua Harimau, Gua Putri, atau gua tertentu.',
+    facts: {
+      history: [
+        fact('history', 'Gua Harimau berada di Desa Padang Bindu, Kecamatan Semidang Aji, di perbukitan karst. Nilai pentingnya tersimpan dalam empat lapisan budaya, dari sekitar 22.000 tahun lalu hingga abad-abad awal Masehi (sekitar 164 ± 36 M di lapisan teratas).', 'kmsGuaHarimau'),
+        fact('history', 'Gua Harimau ditetapkan sebagai Situs Cagar Budaya oleh Bupati OKU pada 2017 (Keputusan Bupati OKU Nomor 430/338A/XV/2017) dan sebagai cagar budaya peringkat nasional pada 2019 (Kepmendikbud No. 224/P/2019).', 'kmsGuaHarimau'),
+        fact('history', 'Sedikitnya sepuluh gua dan ceruk lain di karst Padang Bindu, di antaranya Gua Putri dan Gua Selabe, dinilai berpotensi arkeologis serupa. Kajian BPCB Jambi pada 2014 mendasarinya.', 'kmsGuaHarimau'),
+        fact('folklore', 'Nama Gua Putri berasal dari legenda setempat tentang Putri Dayang Merindu dan Serunting Sakti (tokoh Si Pahit Lidah). Ini cerita rakyat, bukan catatan sejarah.', 'mozaikGoaPutri'),
+        fact('history', 'Nama Ogan Komering Ulu diambil dari dua sungai besar yang melintasi wilayahnya, Ogan dan Komering. Tahun 1878 ditetapkan sebagai tahun kelahiran nama itu menurut Perda tahun 1997.', 'wOku'),
+        fact('history', 'Baturaja, ibu kotanya, dibelah Sungai Ogan dan Sungai Lengkayap, dan memiliki semboyan “Baturaja Kota Beras”.', 'wBaturaja'),
+      ],
+      traditions: [
+        fact('contemporary', 'OKU dikenal sebagai wilayah dengan penduduk Suku Ogan terbanyak di Sumatera Selatan. Di sini juga tinggal suku Komering, Jawa, Lampung, Minang, Batak, dan Bali.', 'wOku', 'wOgan'),
+        fact('contemporary', 'Suku Ogan bermukim di sepanjang Sungai Ogan, di Kabupaten OKU, OKI, Ogan Ilir, dan juga banyak di Lampung.', 'wOgan'),
+      ],
+    },
+    spots: [
+      spot('Karst Padang Bindu', 'Lanskap', [-1.6, 3.0, -1.5], fact('history', 'Gua Harimau terletak di perbukitan karst Padang Bindu; dari kajian zonasi 2014 sedikitnya ada sepuluh gua dan ceruk lain di kawasan itu yang berpotensi serupa.', 'kmsGuaHarimau')),
+      spot('Mulut gua', 'Sejarah', [-1.5, 1.4, 0.6], fact('history', 'Gua Harimau memiliki empat lapisan budaya, dari sekitar 22.000 tahun lalu hingga abad-abad awal Masehi.', 'kmsGuaHarimau')),
+      spot('Sungai Ogan', 'Lanskap', [0.4, 0.5, 2.3], fact('history', 'Kota Baturaja dibelah oleh Sungai Ogan dan Sungai Lengkayap.', 'wBaturaja')),
+    ],
+    quiz: [
+      q('Nama Ogan Komering Ulu berasal dari…', ['Dua sungai: Ogan dan Komering', 'Dua gunung', 'Dua kerajaan'], 0, 'Kedua sungai besar itu melintasi wilayah kabupaten.'),
+      q('Suku mana yang paling banyak di OKU?', ['Ogan', 'Bugis', 'Madura'], 0, 'OKU dikenal dengan jumlah penduduk Suku Ogan terbanyak di Sumatera Selatan.'),
+      q('Lapisan budaya tertua di Gua Harimau, Padang Bindu, berusia sekitar…', ['22.000 tahun', '2.000 tahun', '500 tahun'], 0, 'Empat lapisan budayanya membentang dari sekitar 22.000 tahun lalu hingga abad-abad awal Masehi.'),
+      q('Semboyan Baturaja adalah…', ['Baturaja Kota Beras', 'Baturaja Kota Minyak', 'Baturaja Kota Durian'], 0, 'BERAS di sini singkatan dari Bersih, Elok, Rapi, Aman, Sejahtera.'),
+    ],
+  },
+
+  'oku-timur': {
+    id: 'oku-timur', name: 'Bendungan Perjaya dan dataran Belitang', category: 'Warisan transportasi', evidence: 'terbatas',
+    preview: 'Bendungan yang mengairi sawah transmigran dan menjadikan OKU Timur salah satu penghasil beras terbesar.', place: 'Kabupaten di tenggara OKU; ibu kotanya Martapura.',
+    communities: 'Suku Komering adalah salah satu suku asli. Banyak warga Jawa menetap di Belitang lewat program transmigrasi sejak masa kolonial Belanda.',
+    why: 'Bendungan Perjaya disebut sebagai salah satu ikon daerah dan menandai sejarah transmigrasi. Budaya Komering di kabupaten ini belum kami teliti dengan sumber yang cukup, sehingga kami menandainya terbatas.',
+    modelNote: 'Pintu air, bendungan, dan petak sawah digambarkan sangat sederhana. Ukuran dan bentuk bendungan asli tidak diukur.',
+    facts: {
+      history: [
+        fact('history', 'Bendungan Perjaya dibangun pada 1991 untuk mendukung pertanian dan transmigrasi.', 'wOkuTimur'),
+        fact('history', 'Warga Jawa terutama di Belitang membuka lahan pertanian melalui program transmigrasi sejak zaman kolonial Belanda.', 'wOkuTimur'),
+      ],
+      traditions: [fact('contemporary', 'Suku Komering adalah salah satu suku asli kabupaten ini, dan tanah air Komering meliputi sepanjang aliran Sungai Komering di beberapa kabupaten.', 'wOkuTimur', 'wKomering')],
+    },
+    spots: [
+      spot('Bendungan', 'Struktur', [0, 2.3, 0], fact('history', 'Bendungan Perjaya dibangun tahun 1991 untuk pertanian dan transmigrasi.', 'wOkuTimur')),
+      spot('Sawah', 'Lanskap', [0, 0.5, 2.1], fact('contemporary', 'OKU Timur menjadi salah satu penghasil beras terbesar di Sumatera Selatan.', 'wOkuTimur')),
+      spot('Waduk', 'Lanskap', [0, 1.1, -2.5], fact('history', 'Pengairan ini mendukung pertanian di dataran Belitang.', 'wOkuTimur')),
+    ],
+    quiz: [
+      q('Apa fungsi utama Bendungan Perjaya?', ['Mendukung pertanian dan transmigrasi', 'Membangkitkan listrik tenaga angin', 'Menahan air laut'], 0, 'Dibangun 1991 untuk pertanian dan transmigrasi.'),
+      q('Kecamatan yang menerima banyak transmigran Jawa adalah…', ['Belitang', 'Pulau Kemaro', 'Sembilang'], 0, 'Belitang dan sekitarnya membuka lahan lewat transmigrasi.'),
+      q('Suku asli yang disebut di OKU Timur adalah…', ['Komering', 'Besemah', 'Semende'], 0, 'Sumber menyebut suku Komering sebagai salah satu suku asli.'),
+    ],
+  },
+
+  'oku-selatan': {
+    id: 'oku-selatan', name: 'Danau Ranau dan Gunung Seminung', category: 'Warisan alam', evidence: 'cukup',
+    preview: 'Danau vulkanik terbesar kedua di Sumatra, dengan gunung api di tepinya.', place: 'Perbatasan OKU Selatan dan Lampung Barat, di kaki Bukit Barisan.',
+    communities: 'Danau ini dikelilingi permukiman dua provinsi. Wilayah OKU Selatan juga mencakup komunitas Semende Lembak dan penduduk lain.',
+    why: 'Danau Ranau adalah penanda alam yang paling jelas di kabupaten ini. Danau ini dibagi dua provinsi, jadi bukan milik satu kabupaten saja.',
+    modelNote: 'Danau, gunung, dan pulau digambar sederhana. Pondok di Pulau Marisa dan perahu hanyalah ilustrasi.',
+    facts: {
+      history: [
+        fact('history', 'Kabupaten OKU Selatan dibentuk lewat UU No. 37 Tahun 2003 dan diresmikan pada 16 Januari 2004, dimekarkan dari Ogan Komering Ulu; ibu kotanya Muaradua. Undang-undangnya, UU No. 37 Tahun 2003, ditetapkan 18 Desember 2003 dan sekaligus membentuk OKU Timur dan Ogan Ilir.', 'wOkuSelatan', 'uu37_2003'),
+        fact('history', 'Danau Ranau terbentuk oleh letusan besar yang melepaskan sedikitnya 150 km³ material vulkanik dan meruntuhkan ruang magma, membentuk cekungan kaldera.', 'wRanau'),
+      ],
+      architecture: [
+        fact('contemporary', 'Danau berada pada ketinggian sekitar 540 m dengan kedalaman maksimum sekitar 229 m (sumber lain menyebut 174–228 m). Luasnya sekitar 125,9 km² (satu kajian geologi menyebut sekitar 127 km²).', 'wRanau', 'jpsRanau'),
+      ],
+      traditions: [fact('contemporary', 'Nelayan danau mencari ikan seperti mujair, kepor, kepiat, dan harongan.', 'wRanau')],
+    },
+    spots: [
+      spot('Danau Ranau', 'Lanskap', [0.8, 0.5, 1], fact('history', 'Danau terbesar kedua di Sumatra setelah Danau Toba, berada di perbatasan OKU Selatan dan Lampung Barat.', 'wRanau')),
+      spot('Gunung Seminung', 'Lanskap', [-1.4, 3.7, -2.3], fact('history', 'Gunung Seminung adalah stratovolcano pascakaldera di tepi selatan danau.', 'wRanau')),
+      spot('Pulau Marisa', 'Lanskap', [1.2, 1.1, 1.2], fact('contemporary', 'Di tengah danau terdapat Pulau Marisa dengan sumber air panas dan air terjun.', 'wRanau')),
+    ],
+    quiz: [
+      q('Danau Ranau terbentuk oleh…', ['Letusan vulkanik besar dan amblesnya kaldera', 'Galian manusia', 'Aliran sungai biasa'], 0, 'Danau mengisi cekungan kaldera.'),
+      q('Pulau di tengah Danau Ranau bernama…', ['Pulau Marisa', 'Pulau Kemaro', 'Pulau Bangka'], 0, 'Pulau Marisa memiliki sumber air panas.'),
+      q('Di provinsi mana lagi Danau Ranau berada?', ['Lampung', 'Jambi', 'Bengkulu'], 0, 'Danau ini berbatasan dengan Lampung Barat.'),
+    ],
+  },
+
+  'ogan-ilir': {
+    id: 'ogan-ilir', name: 'Indralaya dan jalur Palembang–Indralaya', category: 'Warisan transportasi', evidence: 'terbatas',
+    preview: 'Kota satelit Palembang di dataran rendah, dihubungkan jalan tol dengan ibu kota provinsi.', place: 'Kabupaten di jalur lintas timur Sumatra, sekitar 35 km dari Palembang.',
+    communities: MIXED,
+    why: 'Kami belum menemukan sumber tepercaya tentang penanda budaya tradisional Ogan Ilir. Pilihan ini jujur tentang peran kabupaten sebagai penyangga Palembang Raya, dan perlu diganti bila riset budaya lebih lanjut tersedia.',
+    modelNote: 'Sawah, jalan layang, dan rumah panggung adalah ilustrasi umum, bukan lokasi tertentu.',
+    facts: {
+      history: [
+        fact('history', 'Ogan Ilir dimekarkan dari Ogan Komering Ilir lewat UU No. 37 Tahun 2003 (ditetapkan 18 Desember 2003). Ibu kotanya Indralaya.', 'wOganIlir', 'uu37_2003'),
+        fact('contemporary', 'Indralaya berjarak sekitar 31 km dari Palembang dan termasuk kawasan metropolitan Palembang Raya. Tol Palembang–Indralaya (Palindra) mempersingkat jarak, termasuk bagi mahasiswa Universitas Sriwijaya.', 'wIndralaya'),
+      ],
+      traditions: [fact('history', 'Suku Ogan bermukim di sepanjang Sungai Ogan, termasuk di Kecamatan Muara Kuang, Ogan Ilir.', 'wOgan')],
+    },
+    spots: [
+      spot('Sawah', 'Lanskap', [-1.3, 0.5, -1.5], fact('contemporary', 'Ogan Ilir berada di dataran rendah jalur lintas timur Sumatra.', 'wOganIlir')),
+      spot('Jalan tol', 'Fungsi', [0, 1.9, 1.9], fact('contemporary', 'Tol Palindra menghubungkan Palembang dan Indralaya.', 'wIndralaya')),
+      spot('Penyangga ibu kota', 'Makna', [0, 0.4, 0.5], fact('contemporary', 'Ogan Ilir termasuk kawasan Palembang Raya (Patungraya Agung).', 'wIndralaya', 'wPalembang')),
+    ],
+    quiz: [
+      q('Ibu kota Kabupaten Ogan Ilir adalah…', ['Indralaya', 'Baturaja', 'Kayuagung'], 0, 'Indralaya adalah pusat pemerintahan Ogan Ilir.'),
+      q('Ogan Ilir dimekarkan dari…', ['Ogan Komering Ilir', 'Lahat', 'Musi Rawas'], 0, 'Dasarnya UU No. 37 Tahun 2003.'),
+      q('Tol apa yang menghubungkan Palembang dan Indralaya?', ['Palindra', 'Trans Jawa', 'Cipularang'], 0, 'Palindra mempersingkat jarak kedua kota.'),
+    ],
+  },
+
+  'empat-lawang': {
+    id: 'empat-lawang', name: 'Curug Tanjung Alam dan Air Lintang', category: 'Warisan alam', evidence: 'terbatas',
+    preview: 'Air terjun dan pertemuan sungai di kabupaten pegunungan bagian barat provinsi.', place: 'Kabupaten di barat provinsi, dimekarkan dari Lahat, beribu kota di Tebing Tinggi.',
+    communities: 'Suku Lintang adalah yang terbanyak (sekitar 55%), bersama Pasemah, Saling, Musi, dan Kisam.',
+    why: 'Sumber kami hanya menyebut curug dan pertemuan sungai sebagai wisata alam. Ini penanda alam sementara, bukan klaim tentang kebudayaan Empat Lawang.',
+    modelNote: 'Air terjun bertingkat ini ilustrasi umum, bukan rupa Curug Tanjung Alam yang sebenarnya.',
+    facts: {
+      history: [
+        fact('history', 'Dasar hukum Empat Lawang adalah UU No. 1 Tahun 2007 (ditetapkan 2 Januari 2007). Kabupaten ini diresmikan pada 20 April 2007 setelah RUU-nya disetujui DPR pada 8 Desember 2006, dimekarkan dari Lahat.', 'wEmpatLawang', 'uu1_2007'),
+      ],
+      traditions: [
+        fact('contemporary', 'Penduduknya terutama suku Lintang (Jemo Lintang, sekitar 55%), selain Pasemah, Saling, Musi, dan Kisam.', 'wEmpatLawang'),
+        fact('tradition', 'Dikir adalah arak-arakan mengiringi kedua mempelai menuju rumah sebelum ijab kabul.', 'wEmpatLawang'),
+      ],
+      culinary: [fact('tradition', 'Makanan khas yang disebut sumber antara lain kelicuk, lempeng, serabi, bubur suro, gulai kojo, dan lempuk durian.', 'wEmpatLawang')],
+    },
+    spots: [
+      spot('Air terjun', 'Lanskap', [0, 2.7, -2.0], fact('contemporary', 'Curug Tanjung Alam berada di Kecamatan Lintang Kanan.', 'wEmpatLawang')),
+      spot('Pertemuan sungai', 'Lanskap', [0, 0.5, 0.9], fact('contemporary', 'Air Lintang di Kecamatan Pendopo merupakan pertemuan Air Bayau dan Air Lintang.', 'wEmpatLawang')),
+      spot('Hutan', 'Lanskap', [-3.3, 2.2, -0.5], fact('contemporary', 'Selain bertani, warga mengandalkan wisata alam setempat.', 'wEmpatLawang')),
+    ],
+    quiz: [
+      q('Empat Lawang dimekarkan dari…', ['Lahat', 'Muara Enim', 'Banyuasin'], 0, 'Diresmikan 20 April 2007.'),
+      q('Suku yang terbanyak di Empat Lawang adalah…', ['Lintang', 'Bugis', 'Madura'], 0, 'Sekitar 55% penduduk.'),
+      q('Dikir adalah…', ['Arak-arakan pengantin', 'Alat musik', 'Jenis ikan'], 0, 'Dikir mengiringi mempelai sebelum ijab kabul.'),
+    ],
+  },
+
+  pali: {
+    id: 'pali', name: 'Lapangan minyak Pendopo dan Talang Akar', category: 'Warisan transportasi', evidence: 'cukup',
+    preview: 'Sumur minyak yang telah ditambang sejak masa Hindia Belanda.', place: 'Kabupaten di tengah provinsi, 160 km dari Palembang dan 67 km dari Prabumulih.',
+    communities: MIXED,
+    why: 'Minyak adalah identitas PALI yang paling jelas tercatat. Percandian Bumiayu adalah penanda budaya lain yang belum dimodelkan. Penanda ini bersifat ekonomi dan sejarah industri, bukan penanda budaya masyarakat tertentu.',
+    modelNote: 'Pompa angguk, menara bor, dan tangki disederhanakan dan tidak menggambarkan fasilitas tertentu.',
+    facts: {
+      history: [
+        fact('history', 'PALI adalah daerah otonom baru hasil pemekaran Muara Enim, ditetapkan 11 Januari 2013 lewat UU No. 7 Tahun 2013, beribu kota di Talang Ubi.', 'wPali', 'uu7_2013'),
+        fact('history', 'Percandian Bumiayu berada di Desa Bumi Ayu, Kecamatan Tanah Abang. Saat artikel BRIN ditulis, lokasinya tercatat di Kabupaten Muara Enim; kecamatan itu kini termasuk PALI. Di Candi 1 ditemukan arca Siwa, Agastya, dan Nandi serta lempengan emas yang menyebut Dewi Prtiwi dan Dewa Agni, sehingga candi itu berlatar Hindu dan diduga berasal sekitar abad ke-8.', 'jbaBumiayu', 'wPali'),
+        fact('interpretation', 'Peneliti memandang temuan di Bumiayu sebagai bukti adanya budaya lain di samping Sriwijaya, yang selama ini mendominasi sejarah lokal Sumatera Selatan.', 'jbaBumiayu'),
+        fact('history', 'Kawasan Pendopo dan Talang Akar dikenal sebagai penghasil minyak bumi dan telah ditambang sejak masa Hindia Belanda; kini dikelola Pertamina EP.', 'wPali'),
+        fact('contemporary', 'Nama Penukal Abab Lematang Ilir adalah nama kabupaten/kota terpanjang kedua di Indonesia (26 karakter dengan spasi).', 'wPali'),
+      ],
+    },
+    spots: [
+      spot('Pompa angguk', 'Fungsi', [-1.7, 1.9, 0.3], fact('history', 'Sumur minyak di Pendopo dan Talang Akar telah ditambang sejak masa Hindia Belanda.', 'wPali')),
+      spot('Menara bor', 'Sejarah', [2.2, 2.9, 1.8], fact('history', 'Penambangan minyak di kawasan ini berlangsung sejak masa Hindia Belanda.', 'wPali')),
+      spot('Tangki', 'Fungsi', [-2.9, 1.5, -2], fact('contemporary', 'Sumur dikelola PT Pertamina EP Asset 2 Pendopo Field.', 'wPali')),
+    ],
+    quiz: [
+      q('Hasil bumi yang menjadi ciri PALI adalah…', ['Minyak bumi', 'Nanas', 'Durian'], 0, 'Pendopo dan Talang Akar dikenal sebagai penghasil minyak.'),
+      q('PALI dimekarkan dari…', ['Muara Enim', 'Lahat', 'OKI'], 0, 'Disahkan 11 Januari 2013.'),
+      q('Sejak masa apa minyak di kawasan ini ditambang?', ['Hindia Belanda', 'Sriwijaya', 'Kemerdekaan'], 0, 'Penambangannya tercatat sejak masa Hindia Belanda.'),
+    ],
+  },
+
+  muratara: {
+    id: 'muratara', name: 'Sungai Rawas dan Rupit', category: 'Warisan alam', evidence: 'terbatas',
+    preview: 'Lanskap sungai di kabupaten termuda hasil pemekaran Musi Rawas.', place: 'Kabupaten di barat laut provinsi, beribu kota di Rupit.',
+    communities: MIXED,
+    why: 'Sumber awal kami hanya memuat sejarah administratif Muratara; belakangan kami menambahkan kajian arkeologi candi Tingkip dan Lesung Batu di Rawas Ulu, yang belum dimodelkan. Untuk miniatur kami memilih Sungai Rawas, sungai besar yang tercatat di sistem Musi, sebagai penanda sementara dan menandainya terbatas.',
+    modelNote: 'Jembatan gantung, rumah panggung, dan tepi sungai adalah ilustrasi umum, bukan lokasi di Muratara. Kami belum memiliki sumber tentang arsitektur setempat.',
+    facts: {
+      history: [fact('history', 'Muratara dibentuk lewat UU No. 16 Tahun 2013 (ditetapkan 10 Juli 2013) dengan memisahkan diri dari Musi Rawas. Ibu kotanya berada di Kecamatan Rupit.', 'wMuratara', 'uu16_2013'),
+        fact('history', 'Candi Tingkip dan Candi Lesung Batu berada di Kecamatan Rawas Ulu, di tepi Sungai Rawas. Artikel tahun 2017 menuliskannya di Kabupaten Musi Rawas; Rawas Ulu kini termasuk Muratara. Arca Buddha dari Tingkip diperkirakan berasal dari abad ke-8 karena gayanya mirip arca di Tuol Prah Theat, Thailand, dan mungkin buatan setempat.', 'nwTingkip', 'mongabayUluRawas'),
+        fact('history', 'Mongabay melaporkan bahwa manusia sudah ada di lanskap Ulu Rawas sekitar 4.000 tahun lalu.', 'mongabayUluRawas'),
+      ],
+      traditions: [fact('history', 'Sungai Rawas dan Sungai Rupit termasuk delapan sungai besar yang bermuara ke Sungai Musi.', 'wMusi')],
+    },
+    spots: [
+      spot('Sungai Rawas', 'Lanskap', [0, 0.5, 0], fact('history', 'Sungai Rawas termasuk sungai besar yang bermuara ke Sungai Musi.', 'wMusi')),
+      spot('Jembatan', 'Fungsi', [0, 2.6, 0], fact('contemporary', 'Ini ilustrasi: sungai besar sering diseberangi dengan jembatan gantung.', 'wMuratara')),
+      spot('Permukiman', 'Fungsi', [-3.8, 1.9, -1.9], fact('contemporary', 'Muratara terdiri atas 7 kecamatan dan 89 desa/kelurahan.', 'wMuratara')),
+    ],
+    quiz: [
+      q('Ibu kota Muratara adalah…', ['Rupit', 'Lahat', 'Sekayu'], 0, 'Rupit adalah ibu kota kabupaten ini.'),
+      q('Muratara dimekarkan dari…', ['Musi Rawas', 'Musi Banyuasin', 'Lahat'], 0, 'Berpisah pada 2013.'),
+      q('Rawas dan Rupit adalah…', ['Anak sungai Musi', 'Nama gunung', 'Nama kota'], 0, 'Keduanya termasuk Batanghari Sembilan.'),
+    ],
+  },
+
+  'kota-prabumulih': {
+    id: 'kota-prabumulih', name: 'Nanas dan ladang minyak Prabumulih', category: 'Kuliner dan hasil bumi', evidence: 'cukup',
+    preview: 'Kota yang dijuluki kota nanas dan kota minyak.', place: 'Kota di tengah provinsi, hasil pemekaran Muara Enim.',
+    communities: MIXED,
+    why: 'Nanas madu dan minyak bumi sama-sama tercatat sebagai ciri Prabumulih. Keduanya mewakili ekonomi kota, bukan satu komunitas budaya.',
+    modelNote: 'Tanaman nanas dan pompa angguk digambar sederhana dan tidak menunjuk kebun tertentu.',
+    facts: {
+      history: [
+        fact('history', 'Prabumulih berstatus kota administratif di bawah Muara Enim lewat PP No. 18 Tahun 1982, lalu menjadi kota lewat UU No. 6 Tahun 2001. Nama Prabumulih diterangkan berarti “tanah yang meninggi”.', 'wPrabumulih'),
+      ],
+      culinary: [fact('contemporary', 'Nanas madu menjadi komoditas unggulan, dan nanas Prabumulih terkenal manis dengan pemasaran sampai ke Pulau Jawa.', 'wPrabumulih')],
+      traditions: [fact('contemporary', 'Wilayah ini berada di Cekungan Sumatra Selatan yang kaya minyak, dengan Prabumulih Field yang dikelola Pertamina EP.', 'wPrabumulih')],
+    },
+    spots: [
+      spot('Nanas', 'Fungsi', [-1.6, 1.1, 0.4], fact('contemporary', 'Nanas madu adalah komoditas unggulan kota ini.', 'wPrabumulih')),
+      spot('Pompa angguk', 'Fungsi', [2.5, 2.0, -2.2], fact('contemporary', 'Prabumulih dijuluki kota minyak karena produksi minyak dan gas buminya.', 'wPrabumulih')),
+      spot('Tanah subur', 'Lanskap', [0, 0.3, 1.3], fact('contemporary', 'Jenis tanah utama podsolik merah kuning dan aluvial yang subur untuk pertanian.', 'wPrabumulih')),
+    ],
+    quiz: [
+      q('Julukan Prabumulih karena hasil pertaniannya adalah…', ['Kota nanas', 'Kota apel', 'Kota kopi'], 0, 'Nanas Prabumulih terkenal manis.'),
+      q('Julukan lain Prabumulih adalah…', ['Kota minyak', 'Kota garam', 'Kota batik'], 0, 'Wilayahnya kaya minyak bumi.'),
+      q('Prabumulih menjadi kota lewat…', ['UU No. 6 Tahun 2001', 'UU No. 7 Tahun 2013', 'PP No. 18 Tahun 1982'], 0, 'PP 1982 hanya menjadikannya kota administratif.'),
+    ],
+  },
+
+  'kota-pagar-alam': {
+    id: 'kota-pagar-alam', name: 'Gunung Dempo dan kebun teh', category: 'Warisan alam', evidence: 'cukup',
+    preview: 'Gunung tertinggi di Sumatera Selatan, dikelilingi kebun teh di Bukit Barisan.', place: 'Kota di barat daya provinsi, sekitar 298 km dari Palembang.',
+    communities: 'Pagar Alam berada di wilayah budaya Besemah, yang juga mencakup Lahat, Empat Lawang, dan OKU Selatan.',
+    why: 'Gunung Dempo adalah penanda alam yang paling jelas di Pagar Alam. Peninggalan megalitik di kota ini dibahas di halaman Lahat, karena wilayah Besemah melintasi keduanya.',
+    modelNote: 'Kerucut gunung dan petak teh disederhanakan. Kawah, hutan, dan jalur pendakian tidak digambarkan secara akurat.',
+    facts: {
+      history: [
+        fact('history', 'Kota Pagar Alam dibentuk lewat UU No. 8 Tahun 2001 (ditetapkan 21 Juni 2001), sebelumnya kota administratif di bawah Lahat. Luasnya sekitar 633,66 km².', 'wPagarAlam', 'uu8_2001'),
+        fact('history', 'Gunung Dempo (Besemah: Dimpu) berada di Pagar Alam; sumber menyebut tingginya 3.159 atau 3.178 mdpl, sedangkan sebagian laporan lain menyebut angka lebih rendah (sekitar 3.050 hingga 3.140 mdpl). Yang mana pun angkanya, ia tertinggi di Bukit Barisan wilayah ini.', 'wDempo', 'wMegalit'),
+      ],
+      traditions: [
+        fact('contemporary', 'Pagar Alam memiliki banyak objek wisata alam, juga lokasi-lokasi purbakala.', 'wPagarAlam'),
+        fact('contemporary', 'Jalan menuju kaki gunung melewati kebun teh dan Pabrik Teh PTPN VII sekitar 8 km dari terminal; di dekat sana terdapat air terjun, danau, dan kawah.', 'wDempo'),
+      ],
+    },
+    spots: [
+      spot('Gunung Dempo', 'Lanskap', [0, 4.7, -1.4], fact('history', 'Gunung Dempo setinggi sekitar 3.159–3.178 mdpl, tertinggi di Bukit Barisan sekitar Pagar Alam.', 'wDempo', 'wMegalit')),
+      spot('Kebun teh', 'Fungsi', [0, 0.9, 1.2], fact('contemporary', 'Jalan menuju kaki Dempo melewati kebun teh hijau.', 'wDempo')),
+      spot('Pabrik teh', 'Fungsi', [-2.3, 1.5, 3], fact('contemporary', 'Pabrik Teh PTPN VII berjarak sekitar 8 km dari terminal Pagar Alam.', 'wDempo')),
+    ],
+    quiz: [
+      q('Gunung tertinggi di sekitar Pagar Alam adalah…', ['Gunung Dempo', 'Gunung Seminung', 'Gunung Kerinci'], 0, 'Dempo adalah puncak tertinggi Bukit Barisan di wilayah ini.'),
+      q('Tanaman apa yang tumbuh di lereng Dempo?', ['Teh', 'Tebu', 'Nanas'], 0, 'Jalan menuju gunung melewati kebun teh.'),
+      q('Pagar Alam sebelumnya…', ['Kota administratif di Lahat', 'Bagian Muara Enim', 'Bagian OKI'], 0, 'Dibentuk jadi kota lewat UU No. 8 Tahun 2001.'),
+    ],
+  },
+
+  'kota-lubuklinggau': {
+    id: 'kota-lubuklinggau', name: 'Air Terjun Temam', category: 'Warisan alam', evidence: 'cukup',
+    preview: 'Tebing batu setinggi 12 meter yang dijuluki “Niagara Kecil” Sumatera Selatan.', place: 'Kota di barat laut provinsi, persimpangan Lintas Tengah Sumatra.',
+    communities: MIXED,
+    why: 'Air Terjun Temam adalah penanda wisata alam yang tercatat dan punya sejarah dikenal sejak 1920-an. Julukan “Kota Durian” kami tampilkan lewat pohon durian di model.',
+    modelNote: 'Tebing bertingkat, tangga, dan pohon durian disederhanakan; jumlah tingkat tidak sama dengan aslinya.',
+    facts: {
+      history: [
+        fact('history', 'Lubuklinggau memperoleh status kota lewat UU No. 7 Tahun 2001 (ditetapkan 21 Juni 2001; judul undang-undangnya menulis "Lubuk Linggau"), diresmikan 17 Agustus 2001, dimekarkan dari Musi Rawas. Pada 1929 statusnya ibu kota Marga Sindang Kelingi Ilir.', 'wLubuklinggau', 'uu7_2001'),
+        fact('history', 'Pada Agresi Belanda II (1947–1949), Lubuklinggau menjadi pusat komando tertinggi tentara Indonesia di Sumatra bagian selatan.', 'wLubuklinggau'),
+        fact('history', 'Air Terjun Temam pertama kali dikenalkan Belanda pada 1920-an karena kawasan ini menjadi tempat liburan mereka.', 'wTemam'),
+      ],
+      architecture: [fact('contemporary', 'Tebing batu air terjun ini setinggi 12 m dengan lebar 25 m, dan jembatan gantung membentang sekitar 50 m di atasnya.', 'wTemam')],
+      culinary: [fact('contemporary', 'Lubuklinggau dijuluki Kota Durian karena menjadi penghasil durian setiap musimnya.', 'wLubuklinggau')],
+    },
+    spots: [
+      spot('Air terjun', 'Lanskap', [0, 2.0, -2.5], fact('contemporary', 'Tebing setinggi 12 m dan lebar 25 m membuat Temam dijuluki “Niagara Kecil”.', 'wTemam')),
+      spot('Jembatan dan tangga', 'Fungsi', [2.6, 2.0, -1.3], fact('contemporary', 'Jembatan gantung di atas aliran air terjun membentang sekitar 50 m.', 'wTemam')),
+      spot('Durian', 'Fungsi', [-2.6, 3.3, 1.4], fact('contemporary', 'Lubuklinggau dijuluki Kota Durian.', 'wLubuklinggau')),
+    ],
+    quiz: [
+      q('Julukan Air Terjun Temam adalah…', ['Niagara Kecil', 'Air Terjun Pelangi', 'Curug Seribu'], 0, 'Karena bentangan dinding batu yang lebar.'),
+      q('Siapa yang pertama mengenalkan Temam sebagai tempat liburan?', ['Belanda', 'Portugis', 'Jepang'], 0, 'Sekitar 1920-an.'),
+      q('Julukan Lubuklinggau karena buahnya…', ['Kota Durian', 'Kota Nanas', 'Kota Salak'], 0, 'Kota ini menghasilkan durian setiap musimnya.'),
     ],
   },
 };

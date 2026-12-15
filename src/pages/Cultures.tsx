@@ -76,12 +76,14 @@ function Reader({ story }: { story: Story }) {
 }
 
 const TIMELINE: { when: string; what: string; kind: Knowledge }[] = [
-  { when: 'Sekitar 74.000 tahun lalu', what: 'Letusan raksasa terakhir di kaldera Toba (perkiraan beragam).', kind: 'history' },
-  { when: 'Sekitar 1887–1892', what: 'Istana Maimun dibangun untuk Kesultanan Deli (sumber sedikit berbeda).', kind: 'history' },
-  { when: 'Awal 1900-an', what: 'Pemerintahan kolonial memisahkan wilayah adat Pakpak ke satuan yang berbeda.', kind: 'history' },
-  { when: '2004–2005', what: 'Gempa melanda Nias; rumah tradisional sebagian besar bertahan baik.', kind: 'history' },
-  { when: '2009', what: 'Bawomataluo masuk Daftar Sementara UNESCO. Rumah Tjong A Fie dibuka sebagai museum.', kind: 'contemporary' },
-  { when: 'Setelah 2020', what: 'Proyek UNESCO mendukung penenun ulos dan pengukir gorga dalam pemulihan pascapandemi.', kind: 'contemporary' },
+  { when: 'Abad ke-7 sampai ke-11', what: 'Sriwijaya berpusat di Palembang (periode menurut ringkasan rujukan; rincian berbeda antar sumber).', kind: 'history' },
+  { when: '29 November 1920', what: 'Prasasti Kedukan Bukit ditemukan di Palembang.', kind: 'history' },
+  { when: '1659', what: 'Kesultanan Palembang Darussalam diproklamasikan.', kind: 'history' },
+  { when: '1780', what: 'Pembangunan Benteng Kuto Besak dimulai pada masa Sultan Muhammad Bahauddin.', kind: 'history' },
+  { when: '1823', what: 'Kesultanan Palembang dihapus oleh pemerintah kolonial (7 Oktober).', kind: 'history' },
+  { when: '1962', what: 'Pembangunan Jembatan Ampera dimulai.', kind: 'history' },
+  { when: '2013', what: 'Songket Palembang ditetapkan sebagai Warisan Budaya Takbenda Indonesia.', kind: 'contemporary' },
+  { when: '2021', what: 'Burgo dicatat sebagai Warisan Budaya Takbenda dari Sumatera Selatan.', kind: 'contemporary' },
 ];
 
 export default function Cultures({ params }: { params: URLSearchParams }) {
@@ -104,7 +106,7 @@ export default function Cultures({ params }: { params: URLSearchParams }) {
             </SectionHead>
             <div className="hidden items-center gap-3 lg:flex">
               <p className="relative m-0 max-w-[16rem] rounded-2xl border border-ivory/15 bg-forest-900 px-4 py-3 text-sm leading-snug">
-                <strong className="block font-display text-lg text-gold-300">Horas!</strong>
+                <strong className="block font-display text-lg text-gold-300">Salam!</strong>
                 Ada {STORIES.length} cerita di sini. Sekarang kamu membaca <em className="not-italic font-semibold">{story.title}</em>. Lihat dulu labelnya: sejarah, legenda, atau tafsiran.
                 <span aria-hidden="true" className="absolute top-1/2 -right-1.5 size-3 -translate-y-1/2 rotate-45 border-t border-r border-ivory/15 bg-forest-900" />
               </p>
@@ -160,7 +162,7 @@ export default function Cultures({ params }: { params: URLSearchParams }) {
         </div>
       </section>
 
-      <section className="py-16"><div className=""><div className="wrap flex flex-wrap items-center justify-between gap-4 border-y border-gold-500/40 py-6"><div><p className="m-0 font-display text-3xl">Bagaimana alat-alat ini dimainkan?</p><p className="mt-1 mb-0 max-w-xl text-sm opacity-80">Pukul gordang, petik hasapi, bunyikan aramba.</p></div><a className="btn btn-gold" href={href('/alat-musik')}>Buka ruang alat musik →</a></div></div></section>
+      <section className="py-16"><div className=""><div className="wrap flex flex-wrap items-center justify-between gap-4 border-y border-gold-500/40 py-6"><div><p className="m-0 font-display text-3xl">Seperti apa rumah dan kain ini dari dekat?</p><p className="mt-1 mb-0 max-w-xl text-sm opacity-80">Putar Rumah Limas, arca megalit, prasasti, dan songket dalam 3D.</p></div><a className="btn btn-gold" href={href('/artefak')}>Buka artefak 3D →</a></div></div></section>
     </>
   );
 }

@@ -9,8 +9,8 @@ export default function LifeStories({ areaId, topics }: { areaId: string; topics
     <div className="space-y-12">
       {topics.map((t, i) => (
         <Reveal key={t.title}>
-          <article className="grid items-start gap-5 md:grid-cols-2 md:gap-8">
-            <Figure item={lifePicture(areaId, t)!} className={i % 2 ? 'md:order-2' : ''} />
+          <article className={`grid items-start gap-5 md:gap-8 ${lifePicture(areaId, t) ? 'md:grid-cols-2' : ''}`}>
+            {lifePicture(areaId, t) ? <Figure item={lifePicture(areaId, t)!} className={i % 2 ? 'md:order-2' : ''} /> : <span aria-hidden="true" className="hidden" />}
             <div>
               <h3 className="mt-0 mb-2 text-2xl sm:text-3xl">{t.title}</h3>
               <p className="my-0 max-w-[60ch] text-lg leading-(--leading-reading)">{t.text}<SourceLinks ids={t.sources} /></p>

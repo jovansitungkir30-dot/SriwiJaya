@@ -1,4 +1,4 @@
-/** All 33 areas on one spread: a large spotlight and a complete index that drives it. */
+/** All 17 areas on one spread: a large spotlight and a complete index that drives it. */
 import { useMemo, useState } from 'react';
 import { AREAS } from '../../data/area-content';
 import { ADMIN, DISTRICTS, districtById, fullName } from '../../data/atlas';

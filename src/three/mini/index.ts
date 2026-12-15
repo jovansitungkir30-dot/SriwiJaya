@@ -1,10 +1,8 @@
 import type { BufferGeometry } from 'three';
 import { Builder } from './builder';
-import { mainland, type Model } from './mainland';
-import { coast } from './coast';
-import { citiesAndNias } from './cities-nias';
+import { sumsel, type Model } from './sumsel';
 
-export const MODELS_BY_AREA: Record<string, Model> = { ...mainland, ...coast, ...citiesAndNias };
+export const MODELS_BY_AREA: Record<string, Model> = sumsel;
 
 const cache = new Map<string, BufferGeometry>();
 

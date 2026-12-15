@@ -8,6 +8,7 @@ import SafeImage from './SafeImage';
 
 function Pictures({ items }: { items: MediaItem[] }) {
   const [at, setAt] = useState(0);
+  if (!items.length) return <div className="p-3"><div className="grid aspect-[4/3] place-items-center rounded-lg border border-dashed border-ivory/30 p-6 text-center text-sm opacity-80">Belum ada foto yang terverifikasi untuk tempat ini.</div></div>;
   return (
     <div className="p-3 [&_figcaption]:text-ivory [&_figcaption_span]:!text-ivory">
       <Figure key={items[at].file} item={items[at]} imgClass="aspect-[4/3] max-h-[28rem]" />
@@ -55,7 +56,7 @@ export default function PlacesExplorer({ areaId, places }: { areaId: string; pla
           return (
             <li key={p.name} className="list-none">
               <button type="button" aria-pressed={i === at} onClick={() => pick(i)} className={`relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-md border-2 bg-white/70 text-left transition ${i === at ? 'border-terracotta-500 shadow-lg' : 'border-transparent hover:border-ink/30'}`}>
-                <SafeImage src={`./${thumb.file}`} alt="" className="block aspect-[4/3] w-full object-cover" />
+                {thumb ? <SafeImage src={`./${thumb.file}`} alt="" className="block aspect-[4/3] w-full object-cover" /> : <span aria-hidden="true" className="block aspect-[4/3] w-full bg-forest-900/10" />}
                 <span className="block grow p-2.5">
                   <span className="block font-display text-lg leading-tight">{p.name}</span>
                   {p.kind && <span className="mt-1 block text-xs opacity-70">{p.kind}</span>}

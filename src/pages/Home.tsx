@@ -3,17 +3,18 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import SourcesPanel from '../components/credits/SourcesPanel';
 import { MascotStage, StageChip } from '../components/Mascot';
 import ExplorationProgress from '../components/region/ExplorationProgress';
-import AskButet from '../components/home/AskButet';
+import AskAtlas from '../components/home/AskAtlas';
 import RegionShowcase from '../components/home/RegionShowcase';
 import { Reveal } from '../components/ui';
 import { ADMIN, DISTRICTS } from '../data/atlas';
-import { INSTRUMENTS } from '../data/instruments';
+import { ARTIFACTS } from '../data/artifacts';
 import { JOURNEYS } from '../data/journeys';
-import { HERITAGE_PHOTOS } from '../data/media';
+import { photo, type PhotoId } from '../data/photos';
 import { HALF_HEIGHT, HALF_WIDTH, svgPath } from '../lib/geo';
 import { go, href } from '../lib/router';
 import type { Look } from '../three/HeroMapScene';
 
+const ARTIFACT_COUNT = ARTIFACTS.length;
 const HeroCanvas = lazy(() => import('../three/HeroCanvas'));
 
 /** Flat map of the real boundaries, shown while 3D loads and on devices without WebGL. */
@@ -58,7 +59,7 @@ function Hero() {
       <div
         className="absolute inset-0 cursor-grab touch-pan-y select-none active:cursor-grabbing"
         tabIndex={0}
-        aria-label="Peta 3D Sumatera Utara. Geser, atau gunakan tombol panah kiri dan kanan, untuk memutar."
+        aria-label="Peta 3D Sumatera Selatan. Geser, atau gunakan tombol panah kiri dan kanan, untuk memutar."
         role="application"
         onPointerDown={(e) => { drag.current = e.clientX; e.currentTarget.setPointerCapture(e.pointerId); }}
         onPointerMove={onMove}
@@ -73,12 +74,12 @@ function Hero() {
           </div>
         </Suspense>
       </div>
-      <p className="pointer-events-none absolute bottom-1 left-3 z-10 m-0 max-w-[60%] text-xs leading-tight opacity-60">Citra: Sentinel-2 cloudless 2016, EOX (CC BY 4.0) · Ketinggian: Mapzen/SRTM</p>
+      <p className="pointer-events-none absolute bottom-1 left-3 z-10 m-0 max-w-[60%] text-xs leading-tight opacity-60">Citra: Sentinel-2 cloudless 2018, EOX (CC BY 4.0) · Ketinggian: Mapterhorn</p>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/45 via-35% to-transparent lg:bg-gradient-to-r lg:from-forest-950/90 lg:via-forest-950/45 lg:to-transparent lg:to-65%" />
       <motion.div style={{ y: textY, opacity: textFade }} className="wrap pointer-events-none relative flex h-full flex-col justify-end pb-20 lg:justify-center lg:pb-0">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.15 }} className="max-w-xl [text-shadow:0_2px_16px_rgb(0_0_0/0.45)]">
-          <h1 className="display display-hero m-0">Budaya 33 kabupaten dan kota</h1>
-          <p className="mt-5 max-w-lg text-base leading-relaxed text-cream sm:text-lg">Jelajahi peta 3D, kuliner, tradisi, dan alat musik Sumatera Utara.</p>
+          <h1 className="display display-hero m-0">Warisan budaya 17 kabupaten dan kota</h1>
+          <p className="mt-5 max-w-lg text-base leading-relaxed text-cream sm:text-lg">Menjelajahi Warisan Budaya Sumatera Selatan melalui Atlas Digital Interaktif 3D.</p>
           <div className="pointer-events-auto mt-7 flex flex-wrap gap-3">
             <button type="button" className="btn btn-gold" onClick={() => go('/explore')}>Jelajahi peta</button>
             <button type="button" className="btn btn-line text-ivory" onClick={() => go('/learn')}>Mulai belajar</button>
@@ -95,13 +96,13 @@ function Hero() {
 }
 
 /** Editorial spread of finds from different parts of the province. */
-const FINDS = [
-  { photo: 'fahombo', kind: 'Tradisi · Nias', title: 'Melompati batu', text: 'Dahulu penanda kedewasaan, kini simbol budaya.', area: 'nias-selatan', span: 'md:col-span-2 md:row-span-2' },
-  { photo: 'bika', kind: 'Kuliner · Medan', title: 'Bika Ambon', text: 'Kue kuning berongga khas Kota Medan.', area: 'kota-medan', span: '' },
-  { photo: 'pelleng', kind: 'Kuliner · Pakpak', title: 'Pelleng', text: 'Nasi kuning pedas khas Pakpak.', area: 'pakpak-bharat', span: '' },
-  { photo: 'gubang', kind: 'Seni · Asahan', title: 'Tari Gubang', text: 'Tari Melayu dari Asahan.', area: 'asahan', span: 'md:col-span-2' },
-  { photo: 'ulos', kind: 'Tradisi · Toba', title: 'Mangulosi', text: 'Kain sebagai ungkapan berkat.', area: 'toba', span: '' },
-  { photo: 'cimpa', kind: 'Kuliner · Karo', title: 'Cimpa', text: 'Penganan penting di acara adat Karo.', area: 'karo', span: 'md:col-span-3' },
+const FINDS: { photo: PhotoId; kind: string; title: string; text: string; area: string; span: string }[] = [
+  { photo: 'dempo', kind: 'Alam · Pagar Alam', title: 'Gunung Dempo', text: 'Gunung api di kaki kota, di tanah Besemah.', area: 'kota-pagar-alam', span: 'md:col-span-2 md:row-span-2' },
+  { photo: 'songket', kind: 'Kain · Palembang', title: 'Songket', text: 'Kain berbenang emas dan perak.', area: 'kota-palembang', span: '' },
+  { photo: 'burgo', kind: 'Kuliner · Palembang', title: 'Burgo', text: 'Warisan Budaya Takbenda 2021.', area: 'kota-palembang', span: '' },
+  { photo: 'ranau', kind: 'Alam · OKU Selatan', title: 'Danau Ranau', text: 'Danau di dalam kaldera.', area: 'oku-selatan', span: 'md:col-span-2' },
+  { photo: 'arca-macan', kind: 'Situs · Pagar Alam', title: 'Arca Macan', text: 'Peninggalan megalitik Besemah.', area: 'kota-pagar-alam', span: '' },
+  { photo: 'temam', kind: 'Alam · Lubuklinggau', title: 'Air Terjun Temam', text: 'Tebing lebar di tepi kota.', area: 'kota-lubuklinggau', span: 'md:col-span-3' },
 ];
 
 export default function Home() {
@@ -114,7 +115,7 @@ export default function Home() {
         <div className="wrap grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <p className="eyebrow text-terracotta-400">Selamat datang</p>
-            <h2 id="sapa" className="display mt-2 mb-4">Horas! Mari kenalan dengan budaya Sumatera Utara.</h2>
+            <h2 id="sapa" className="display mt-2 mb-4">Mari kenalan dengan budaya Sumatera Selatan.</h2>
             <p className="mt-0 max-w-[52ch] text-lg leading-relaxed opacity-85">Mulai dari peta, pilih satu wilayah, lalu coba kuis kecil untuk menguji apa yang sudah Anda pelajari.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a className="btn btn-gold" href={href('/explore')}>Buka peta</a>
@@ -123,7 +124,7 @@ export default function Home() {
           </div>
           <MascotStage pose="horas" className="max-w-[22rem] sm:max-w-[26rem]">
             <StageChip value={String(ADMIN.length)} label="kabupaten dan kota" className="absolute top-[10%] -left-2 sm:-left-6" />
-            <StageChip value={String(INSTRUMENTS.length)} label="alat musik untuk dimainkan" className="absolute top-[44%] -right-2 sm:-right-8" />
+            <StageChip value={String(ARTIFACT_COUNT)} label="artefak 3D untuk diputar" className="absolute top-[44%] -right-2 sm:-right-8" />
             <StageChip value={String(JOURNEYS.length)} label="jalur belajar" className="absolute bottom-[4%] left-0 sm:-left-4" />
           </MascotStage>
         </div>
@@ -136,7 +137,7 @@ export default function Home() {
           <p className="mt-0 max-w-[62ch]">Pilih satu, lalu buka wilayahnya.</p>
           <div className="mt-8 grid auto-rows-[15rem] gap-3 md:grid-cols-4">
             {FINDS.map((f, i) => {
-              const p = HERITAGE_PHOTOS[f.photo];
+              const p = photo(f.photo);
               return (
                 <Reveal key={f.title} delay={(i % 3) * 0.06} className={`${f.span} min-h-0`}>
                   <a href={href('/wilayah', { id: f.area })} className="group relative block size-full overflow-hidden rounded-lg bg-forest-900 text-ivory">
@@ -155,20 +156,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-forest-900 py-20" aria-labelledby="bunyi">
+      <section className="bg-forest-900 py-20" aria-labelledby="musi">
         <div className="wrap grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
           <div>
-            <h2 id="bunyi" className="display mt-2 mb-4">Mainkan alat musik</h2>
-            <p className="mt-0 max-w-[52ch] leading-relaxed opacity-85">Bunyi dibuat oleh komputer.</p>
-            <ul className="mt-5 mb-0 grid grid-cols-2 gap-x-4 p-0">
-              {INSTRUMENTS.map((x) => (
-                <li key={x.id} className="list-none border-t border-ivory/20"><a className="flex min-h-14 flex-col justify-center py-2 hover:text-gold-300" href={href('/alat-musik', { id: x.id })}><span className="font-display text-xl">{x.name}</span><span className="text-xs opacity-75">{x.community}</span></a></li>
-              ))}
-            </ul>
+            <p className="eyebrow text-terracotta-400">Cerita pilihan</p>
+            <h2 id="musi" className="display mt-2 mb-4">Sungai yang menyatukan</h2>
+            <p className="mt-0 max-w-[52ch] leading-relaxed opacity-85">Sungai Musi dan delapan sungai besarnya, Batanghari Sembilan, menjadi jalan hidup banyak komunitas sejak masa Sriwijaya.</p>
+            <p className="mt-5"><a className="btn btn-gold" href={href('/cultures', { story: 'musi' })}>Baca ceritanya</a></p>
           </div>
-          <a href={href('/alat-musik')} className="group relative block overflow-hidden rounded-xl">
-            <img src={`./${HERITAGE_PHOTOS.i_gordang.file}`} alt={HERITAGE_PHOTOS.i_gordang.alt} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
-            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-5 pt-16 font-display text-2xl">Mulai dari Gordang Sambilan →</span>
+          <a href={href('/cultures', { story: 'musi' })} className="group relative block overflow-hidden rounded-xl">
+            <img src={`./${photo('ampera').file}`} alt={photo('ampera').alt} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-5 pt-16 font-display text-2xl">Dari Sriwjaya sampai Ampera →</span>
           </a>
         </div>
       </section>
@@ -195,8 +193,8 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <AskButet />
-      <SourcesPanel open={panel} onClose={() => setPanel(false)} references={[]} photos={FINDS.map((f) => HERITAGE_PHOTOS[f.photo])} />
+      <AskAtlas />
+      <SourcesPanel open={panel} onClose={() => setPanel(false)} references={[]} photos={FINDS.map((f) => ({ ...photo(f.photo), relation: 'objek' as const, verification: 'keterangan' as const }))} />
     </>
   );
 }

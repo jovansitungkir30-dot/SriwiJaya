@@ -1,4 +1,4 @@
-/** All 33 miniatures standing on the terrain, with leader lines where one had to move. */
+/** All 17 miniatures standing on the terrain, with leader lines where one had to move. */
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import { BufferGeometry, CanvasTexture, CircleGeometry, CylinderGeometry, DoubleSide, Float32BufferAttribute, MathUtils, MeshBasicMaterial, MeshStandardMaterial, type Group } from 'three';
@@ -29,7 +29,7 @@ function shadowTexture() {
   return new CanvasTexture(canvas);
 }
 
-/** Every miniature shares these, so 33 plinths cost one set of geometry and materials. */
+/** Every miniature shares these, so 17 plinths cost one set of geometry and materials. */
 function useShared() {
   const shared = useMemo(() => {
     const texture = shadowTexture();

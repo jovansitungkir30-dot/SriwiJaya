@@ -11,7 +11,7 @@ export default function HeroCanvas({ look, onReady, fallback }: { look: RefObjec
   return (
     <>
       <Stage
-        label="Peta 3D Sumatera Utara dengan miniatur landmark di setiap kabupaten dan kota"
+        label="Peta 3D Sumatera Selatan dengan miniatur landmark di setiap kabupaten dan kota"
         camera={{ fov: 32, position: [0, 28, 30], far: 220 }}
         fallback={fallback}
         onCreated={({ gl }) => { if (!gl) onReady(); }}

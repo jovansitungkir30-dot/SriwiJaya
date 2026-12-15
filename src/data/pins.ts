@@ -12,15 +12,13 @@ export interface Pin {
 }
 
 export const PINS: Pin[] = [
-  { id: 'karo', label: 'Rumah Karo', icon: 'house', stop: 1 },
-  { id: 'samosir', label: 'Samosir', icon: 'lake', stop: 2 },
-  { id: 'mandailing-natal', label: 'Huta Mandailing', icon: 'drum', stop: 3 },
-  { id: 'nias-selatan', label: 'Nias Selatan', icon: 'stone', stop: 4 },
-  { id: 'kota-medan', label: 'Medan', icon: 'city', shift: [58, 4] },
-  { id: 'simalungun', label: 'Simalungun', icon: 'bowl' },
-  { id: 'toba', label: 'Toba', icon: 'cloth' },
-  { id: 'pakpak-bharat', label: 'Pakpak', icon: 'leaf' },
-  { id: 'tapanuli-selatan', label: 'Angkola', icon: 'people' },
+  { id: 'kota-palembang', label: 'Ampera', icon: 'city', stop: 1 },
+  { id: 'kota-pagar-alam', label: 'Dempo', icon: 'leaf', stop: 2 },
+  { id: 'oku-selatan', label: 'Danau Ranau', icon: 'lake', stop: 3 },
+  { id: 'lahat', label: 'Megalit Besemah', icon: 'stone', stop: 4 },
+  { id: 'banyuasin', label: 'Sembilang', icon: 'leaf' },
+  { id: 'oki', label: 'Teluk Gelam', icon: 'lake' },
+  { id: 'kota-lubuklinggau', label: 'Temam', icon: 'leaf' },
 ];
 
 export const STOPS = PINS.filter((p) => p.stop).sort((a, b) => a.stop! - b.stop!);

@@ -17,13 +17,10 @@ export const SETTINGS: Record<Setting, string> = {
 };
 
 const BY_AREA: Record<string, Setting> = {
-  'kota-sibolga': 'pesisir', 'tapanuli-tengah': 'pesisir',
-  nias: 'pulau', 'nias-utara': 'pulau', 'nias-barat': 'pulau', 'kota-gunungsitoli': 'pulau',
-  asahan: 'sungai', 'kota-tanjungbalai': 'sungai',
-  toba: 'tepi-danau',
-  simalungun: 'dataran-tinggi', dairi: 'dataran-tinggi', 'pakpak-bharat': 'dataran-tinggi', 'humbang-hasundutan': 'dataran-tinggi',
-  'tapanuli-utara': 'dataran-tinggi', 'tapanuli-selatan': 'dataran-tinggi', 'kota-padangsidimpuan': 'dataran-tinggi',
-  'padang-lawas': 'situs', 'padang-lawas-utara': 'situs', 'deli-serdang': 'situs', 'labuhanbatu-selatan': 'situs',
+  'kota-palembang': 'sungai', 'musi-banyuasin': 'sungai', muratara: 'sungai', banyuasin: 'pesisir',
+  oki: 'tepi-danau', 'oku-selatan': 'tepi-danau',
+  'kota-pagar-alam': 'dataran-tinggi', lahat: 'dataran-tinggi', 'empat-lawang': 'dataran-tinggi', 'muara-enim': 'dataran-tinggi',
+  'kota-lubuklinggau': 'dataran-tinggi', oku: 'dataran-tinggi',
 };
 
 export const settingFor = (id: string): Setting => BY_AREA[id] ?? (districtById(id)?.type === 'kota' ? 'kota' : 'dataran');

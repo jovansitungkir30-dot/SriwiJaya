@@ -14,8 +14,10 @@ const MORE = [
   'Kelengkapan materi tiap wilayah belum sama.',
   'Ukuran semua foto diubah dari berkas aslinya.',
   'Sebagian foto memperlihatkan objek sejenis atau tempat lain. Baca keterangan di bawah foto.',
-  'Empat pilihan landmark masih lemah dasarnya: Labuhanbatu, Labuhanbatu Utara, Nias Utara, dan Serdang Bedagai.',
-  'Belum ada rekaman musik tradisional berlisensi terbuka. Bunyi alat musik disintesis; rekaman asli yang ada hanya pelafalan kata.',
+  'Delapan pilihan landmark masih lemah dasarnya dan diberi tanda “bukti terbatas”: Muara Enim, Musi Rawas, Musi Banyuasin, OKU, OKU Timur, Ogan Ilir, Empat Lawang, dan Muratara.',
+  'Sumber utama adalah artikel Wikipedia berbahasa Indonesia yang sudah kami baca; semuanya perlu diverifikasi lebih lanjut dengan sumber akademik, instansi budaya, dan komunitas setempat.',
+  'Belum ada foto yang terverifikasi untuk Musi Rawas, Musi Banyuasin, PALI, Muratara, dan Empat Lawang. Belum ada rekaman bunyi atau pelafalan.',
+  'Danau Ranau belum digambar sebagai danau pada peta relief.',
   'Batas wilayah (data 2020) disederhanakan, bukan untuk hukum atau navigasi. Relief diperbesar sekitar 11 kali; garis putus-putus bukan jalan.',
 ];
 
@@ -33,12 +35,12 @@ export default function About() {
     <div className="pt-30 pb-24">
       <div className="wrap !max-w-4xl">
         <div className="grid items-center gap-6 sm:grid-cols-[1fr_auto]">
-          <SectionHead as="h1" title="Atlas belajar budaya Sumatera Utara">
-            Jelajahi 33 kabupaten dan kota lewat peta, 3D, sejarah, tradisi, kuliner, dan bunyi.
+          <SectionHead as="h1" title="Atlas belajar budaya Sumatera Selatan">
+            Menjelajahi Warisan Budaya Sumatera Selatan melalui Atlas Digital Interaktif 3D: 13 kabupaten dan 4 kota lewat peta, 3D, sejarah, tradisi, dan kuliner.
           </SectionHead>
           <div className="flex items-center gap-3">
             <p className="relative m-0 hidden max-w-[14rem] rounded-2xl border border-ivory/15 bg-forest-900 px-4 py-3 text-sm leading-snug md:block">
-              <strong className="block font-display text-lg text-gold-300">Horas!</strong>
+              <strong className="block font-display text-lg text-gold-300">Salam!</strong>
               Atlas ini untuk belajar, bukan rujukan akhir. Setiap materi punya label dan sumber, dan koreksi dari komunitas setempat kami utamakan.
               <span aria-hidden="true" className="absolute top-1/2 -right-1.5 size-3 -translate-y-1/2 rotate-45 border-t border-r border-ivory/15 bg-forest-900" />
             </p>

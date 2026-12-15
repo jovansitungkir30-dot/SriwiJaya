@@ -49,7 +49,7 @@ export default function Map2D({ selected, hovered, visited, highlight, command, 
       className="size-full touch-pan-y bg-[#17474f] select-none"
       viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
       role="group"
-      aria-label="Peta 2D Sumatera Utara"
+      aria-label="Peta 2D Sumatera Selatan"
       onPointerDown={(e) => (drag.current = { x: e.clientX, y: e.clientY, moved: 0 })}
       onPointerMove={pan}
       onPointerLeave={() => { drag.current = null; onHover(null); }}

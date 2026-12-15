@@ -4,8 +4,6 @@
  */
 import { useState } from 'react';
 import { SPECIAL, type Exhibit, type Topic } from '../../../data/arena';
-import { INSTRUMENTS } from '../../../data/instruments';
-import { play } from '../../../lib/instrumentAudio';
 import { gameKey, quizKey, topicStatus } from '../../../lib/arenaProgress';
 import { PASS_MARK, useProgress } from '../../../lib/progress';
 import type { Mark, Reaction } from '../../../three/arena/ArenaScene';
@@ -26,17 +24,8 @@ function build(topic: Topic, round: number): Item[] {
   const list = [picks[0], claims[0], picks[1], claims[1], picks[2], claims[2]];
   const special = SPECIAL[topic.id];
   if (special?.kind === 'order') list.splice(3, 0, { type: 'order', q: special.q, steps: special.steps, why: special.why });
-  if (special?.kind === 'sound') {
-    const id = shuffle(special.targets, `sound-${round}`)[0];
-    list.splice(3, 0, { type: 'pick', sound: true, target: topic.exhibits.find((e) => e.id === id)!, q: special.q });
-  }
   return list;
 }
-
-const sample = (id: string) => {
-  const parts = INSTRUMENTS.find((i) => i.id === id)!.parts;
-  [0, 1, 2].forEach((n) => window.setTimeout(() => play(parts[n % parts.length].voice, parts[n % parts.length].pitch), n * 420));
-};
 
 export default function RoomQuiz({ topic, round, onAgain, onJump }: { topic: Topic; round: number; onAgain: () => void; onJump: (game: 'jelajah') => void }) {
   const { state, visit, recordScore } = useProgress();
@@ -126,7 +115,6 @@ export default function RoomQuiz({ topic, round, onAgain, onJump }: { topic: Top
         <ul className="m-0 list-disc pl-5 text-sm">
           <li>Jawab dengan mengetuk objek di ruangan.</li>
           <li>Nilai pernyataan tentang objek yang disorot.</li>
-          {SPECIAL[topic.id]?.kind === 'sound' && <li>Satu tantangan memakai bunyi. Nyalakan suara perangkat.</li>}
           {SPECIAL[topic.id]?.kind === 'order' && <li>Satu tantangan menyusun langkah.</li>}
         </ul>
         <p className="m-0 text-sm">Raih {PASS_MARK}% untuk menuju lencana ruang ini.{best !== undefined && ` Nilai terbaik: ${best}%.`}</p>
@@ -179,7 +167,6 @@ export default function RoomQuiz({ topic, round, onAgain, onJump }: { topic: Top
           <p className="eyebrow m-0 text-terracotta-700">{item.type === 'order' ? 'Susun langkah' : item.type === 'claim' ? `Benar atau keliru? · ${item.target.name}` : item.sound ? 'Tebak bunyi' : 'Pilih di ruangan'}</p>
           <p className="m-0 font-display text-2xl leading-snug">{item.q}</p>
 
-          {item.type === 'pick' && item.sound && <button type="button" className="btn btn-line" onClick={() => sample(item.target.id)}>♪ Putar bunyi (sintesis)</button>}
           {item.type === 'pick' && !outcome && <p className="m-0 text-sm opacity-75">Ketuk objek atau nomornya.</p>}
 
           {item.type === 'claim' && (

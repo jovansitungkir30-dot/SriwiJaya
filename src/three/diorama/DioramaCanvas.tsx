@@ -11,10 +11,10 @@ import Environment, { type Mood } from './Environment';
 
 /** Each scene is its own chunk, so only the chosen one is downloaded. */
 const SCENES: Record<string, ComponentType> = {
-  samosir: lazy(() => import('./Samosir')),
-  karo: lazy(() => import('./Karo')),
-  'mandailing-natal': lazy(() => import('./Mandailing')),
-  'nias-selatan': lazy(() => import('./NiasSelatan')),
+  'kota-palembang': lazy(() => import('./Sumsel').then((m) => ({ default: m.Palembang }))),
+  'kota-pagar-alam': lazy(() => import('./Sumsel').then((m) => ({ default: m.PagarAlam }))),
+  'oku-selatan': lazy(() => import('./Sumsel').then((m) => ({ default: m.OkuSelatan }))),
+  lahat: lazy(() => import('./Sumsel').then((m) => ({ default: m.Lahat }))),
 };
 
 type Dots = React.RefObject<(HTMLButtonElement | null)[]>;

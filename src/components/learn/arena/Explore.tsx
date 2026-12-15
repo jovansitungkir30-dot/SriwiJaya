@@ -1,8 +1,6 @@
 /** Jelajah: open every object in the room, read about it, and try its mini question. */
 import { useState } from 'react';
 import type { Exhibit, Topic } from '../../../data/arena';
-import { INSTRUMENTS } from '../../../data/instruments';
-import { play } from '../../../lib/instrumentAudio';
 import { foundKey, gameKey } from '../../../lib/arenaProgress';
 import { useProgress } from '../../../lib/progress';
 import type { Mark, Reaction } from '../../../three/arena/ArenaScene';
@@ -47,7 +45,6 @@ export default function Explore({ topic, onDone }: { topic: Topic; onDone: () =>
   const [reaction, setReaction] = useState<Reaction | null>(null);
   const found = topic.exhibits.filter((e) => state.visited.temuan.includes(foundKey(topic.id, e.id))).map((e) => e.id);
   const current = topic.exhibits.find((e) => e.id === open);
-  const instrument = current?.model.kind === 'instrument' ? INSTRUMENTS.find((i) => i.id === current.id) : undefined;
   const react = (id: string, type: Reaction['type']) => setReaction((r) => ({ id, type, n: (r?.n ?? 0) + 1 }));
 
   const pick = (id: string) => {
@@ -81,12 +78,6 @@ export default function Explore({ topic, onDone }: { topic: Topic; onDone: () =>
               <p className="m-0 leading-relaxed">{current.info}</p>
               <SourceLinks ids={current.sources} />
             </div>
-            {instrument && (
-              <div>
-                <button type="button" className="btn btn-line" onClick={() => instrument.parts.slice(0, 5).forEach((p, i) => window.setTimeout(() => play(p.voice, p.pitch), i * 260))}>♪ Bunyikan contoh</button>
-                <p className="mt-1.5 mb-0 text-xs opacity-75">Bunyi sintesis. Model di ruangan juga bisa diketuk bagiannya.</p>
-              </div>
-            )}
             <Mini key={`mini-${current.id}`} exhibit={current} onRight={() => react(current.id, 'right')} onWrong={() => react(current.id, 'wrong')} />
             <div className="flex flex-wrap gap-2">
               {rest ? <button type="button" className="btn btn-line" onClick={() => pick(rest.id)}>Objek berikutnya →</button> : <button type="button" className="btn btn-terra" onClick={onDone}>Lanjut ke permainan berikutnya →</button>}

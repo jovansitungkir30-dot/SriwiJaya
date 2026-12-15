@@ -8,13 +8,10 @@ import { OrbitControls, useTexture } from '@react-three/drei';
 import { Box3, MathUtils, PerspectiveCamera, SRGBColorSpace, Spherical, Vector3, type Group, type InstancedMesh, Object3D, Color } from 'three';
 import type { OrbitControls as OrbitImpl } from 'three-stdlib';
 import type { Exhibit, Theme } from '../../data/arena';
-import { play } from '../../lib/instrumentAudio';
-import { INSTRUMENTS } from '../../data/instruments';
 import { prefersReducedMotion } from '../device';
 import Stage from '../Stage';
 import { MODELS } from '../models';
 import { landmarkGeometry } from '../mini';
-import { InstrumentModel } from '../instruments/InstrumentStage';
 import { Mountain, Pines } from '../diorama/kit';
 
 export type Mark = 'focus' | 'right' | 'wrong' | 'done' | 'hint';
@@ -87,23 +84,6 @@ function Normalize({ children, size = 2.9, tall = 2.7 }: { children: ReactNode; 
   );
 }
 
-function Playable({ id }: { id: string }) {
-  const instrument = INSTRUMENTS.find((i) => i.id === id)!;
-  const hits = useRef<Record<string, number>>({});
-  return (
-    <InstrumentModel
-      instrument={instrument}
-      hits={hits}
-      onPlay={(partId) => {
-        const part = instrument.parts.find((p) => p.id === partId);
-        if (!part) return;
-        hits.current[partId] = performance.now();
-        play(part.voice, part.pitch);
-      }}
-    />
-  );
-}
-
 function Miniature({ area }: { area: string }) {
   return (
     <mesh geometry={landmarkGeometry(area)} castShadow receiveShadow>
@@ -151,7 +131,6 @@ function ModelOf({ exhibit }: { exhibit: Exhibit }) {
     const Model = MODELS[m.id];
     return <Model />;
   }
-  if (m.kind === 'instrument') return <Playable id={m.id} />;
   if (m.kind === 'mini') return <Miniature area={m.area} />;
   return <Stall file={exhibit.photo!.file} />;
 }
@@ -200,7 +179,7 @@ function Plinth({ exhibit, position, mark, reaction, spin, onPick }: { exhibit: 
       >
         <group ref={turn}>
           {/* Wide, low instruments get more width so they stay readable. */}
-          <Normalize size={exhibit.model.kind === 'instrument' ? 3.3 : 2.9}><ModelOf exhibit={exhibit} /></Normalize>
+          <Normalize size={2.9}><ModelOf exhibit={exhibit} /></Normalize>
         </group>
       </group>
     </group>

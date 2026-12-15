@@ -52,7 +52,7 @@ export default function Directory({ params, unknown = false }: { params: URLSear
       <div className="wrap pt-8">
         <search className="block">
           <label className="block font-semibold" htmlFor="cari-wilayah">Cari wilayah, landmark, atau istilah</label>
-          <input id="cari-wilayah" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Contoh: Karo, masjid, candi, mejan" className="mt-2 min-h-12 w-full max-w-xl rounded-md border-2 border-ink/30 bg-white px-4 text-base" />
+          <input id="cari-wilayah" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Contoh: Palembang, megalit, air terjun, songket" className="mt-2 min-h-12 w-full max-w-xl rounded-md border-2 border-ink/30 bg-white px-4 text-base" />
         </search>
 
         <h2 className="mt-8 mb-2 text-2xl">Jalur jelajah</h2>

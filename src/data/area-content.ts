@@ -1,14 +1,11 @@
 /**
- * Editorial content for each of the 25 regencies and 8 cities.
+ * Editorial content for each of the 13 regencies and 4 cities of South Sumatra.
  * A food or tradition link always says why it appears here. `daerah` means the source ties it to this
  * place; `komunitas` means the source ties it to a community that the area's sources say lives here,
- * which does NOT make it exclusive to, or typical of, the whole area.
+ * which does NOT make it exclusive to, or typical of, the whole area. `luas` means it is also practised or
+ * eaten across a wider region. Where our sources are thin, an area's text says so instead of filling the gap.
  */
 import type { CustomId, FoodId } from './heritage';
-import { EAST } from './regional/east';
-import { HIGHLAND } from './regional/highland';
-import type { Enrichment } from './regional/types';
-import { WEST } from './regional/west';
 import type { SourceId } from './sources';
 import type { Knowledge } from './types';
 
@@ -20,10 +17,6 @@ export interface Moment {
   sources: SourceId[];
 }
 
-/**
- * `daerah`: a source names this area. `komunitas`: a source ties it to a community living here.
- * `luas`: also practised or eaten here, across a wider region, and not exclusive to this area.
- */
 export type Basis = 'daerah' | 'komunitas' | 'luas';
 export type Link<T> = [id: T, basis: Basis, why: string];
 
@@ -47,7 +40,7 @@ export interface Topic {
   photo?: string;
 }
 
-interface BaseContent {
+export interface AreaContent {
   /** What makes this area worth opening, in its own words. */
   lead: string;
   people: { text: string; sources: SourceId[] };
@@ -55,449 +48,314 @@ interface BaseContent {
   traditions: Link<CustomId>[];
   foods: Link<FoodId>[];
   places: Sight[];
+  /** One or two sentences on what sets the area apart. */
+  identity: string;
+  /** Short landscape characteristics for the header. */
+  terrain: string[];
+  /** How environment, work, and custom meet in daily life. */
+  life: Topic[];
 }
 
 const m = (when: string, title: string, text: string, kind: Knowledge, ...sources: SourceId[]): Moment => ({ when, title, text, kind, sources });
 const people = (text: string, ...sources: SourceId[]) => ({ text, sources });
-const sight = (name: string, text: string, ...sources: SourceId[]): Sight => ({ name, text, sources });
+const sight = (name: string, kind: string, where: string, text: string, why: string, ...sources: SourceId[]): Sight => ({ name, kind, where, text, why, sources });
+const topic = (title: string, text: string, link: string, ...sources: SourceId[]): Topic => ({ title, text, link, sources });
 
-const BASE: Record<string, BaseContent> = {
-  asahan: {
-    lead: 'Dari air terjun di hulu sampai pesisir Selat Malaka, Asahan tumbuh bersama sungainya: jalur dagang, pusat kesultanan, lalu salah satu kantong perkebunan besar Sumatra Timur.',
-    people: people('Orang Melayu disebut sebagai penduduk asli, banyak tinggal di pesisir. Kabupaten ini majemuk: ada berbagai komunitas Batak (termasuk Batak Pardembanan di Bandar Pasir Mandoge), Tionghoa, dan Jawa, yang jumlahnya terbanyak.', 'wAsahan'),
+export const AREAS: Record<string, AreaContent> = {
+  'kota-palembang': {
+    lead: 'Kota di tepi Sungai Musi yang diyakini sebagai pusat Sriwijaya, lalu ibu kota kesultanan, dan kini ibu kota provinsi.',
+    people: people('Palembang dihuni masyarakat Melayu Palembang bersama komunitas Tionghoa, Arab, Jawa, dan banyak pendatang lain. Kesultanan Palembang disebut berpenduduk heterogen sejak awal.', 'wPalembang', 'wKesultanan'),
+    identity: 'Sungai Musi membelah kota menjadi Ilir dan Ulu. Dari Sriwijaya sampai kesultanan, sungai ini menjadi jalan hidup kota, dan makanan, kain, serta seni pertunjukannya tumbuh dari sana.',
+    terrain: ['Dataran rendah', 'Tepi Sungai Musi', 'Rawa dan tanah aluvial'],
     timeline: [
-      m('1612', 'Perjalanan Sultan Iskandar Muda', 'Kisah asal-usul Asahan bermula dari persinggahan Sultan Aceh di hulu sungai dalam perjalanan ke Johor dan Melaka. Di pertemuan Sungai Asahan dan Sungai Silau didirikan “balai” yang dikaitkan dengan nama Tanjungbalai.', 'tradition', 'wAsahan'),
-      m('Abad ke-17', 'Kesultanan Asahan', 'Abdul Jalil disebut sebagai sultan pertama. Awal pemerintahannya disebut 1620 atau 1630.', 'interpretation', 'wAsahan', 'wTanjungbalai'),
-      m('1865', 'Dikuasai Belanda', 'Pada 22 September 1865 Belanda menguasai kesultanan, lalu menempatkan seorang kontroler.', 'history', 'wAsahan'),
-      m('Akhir abad ke-19', 'Era perkebunan', 'Asahan menjadi bagian Keresidenan Sumatera Timur, kawasan yang dipadati perusahaan perkebunan asing.', 'history', 'wAsahan'),
+      m('Abad ke-7', 'Sriwijaya', 'Sriwijaya adalah kedatuan bahari yang berpusat di muara Sungai Musi. Pendeta I Tsing menulis mengunjunginya pada 671. Prasasti Kedukan Bukit, yang ditemukan pada akhir 1920 (tanggal pastinya berbeda antarsumber), menjadi bukti tertulis tertua dalam bahasa Melayu Kuno.', 'history', 'wSriwijaya', 'wKedukan'),
+      m('1659', 'Kesultanan Palembang Darussalam', 'Kesultanan diproklamasikan oleh Sri Susuhunan Abdurrahman pada 1659, dan dihapus pemerintah kolonial Belanda pada 7 Oktober 1823.', 'history', 'wKesultanan'),
+      m('1780', 'Benteng Kuto Besak', 'Pembangunan benteng dimulai pada masa Sultan Muhammad Bahauddin. Bangunan ini dibuat oleh penguasa setempat, bukan oleh Belanda.', 'history', 'wBKB'),
+      m('1962', 'Jembatan Ampera', 'Pembangunan dimulai pada April 1962 setelah disetujui Presiden Soekarno. Sejak 1970 bagian tengahnya tidak lagi diangkat.', 'history', 'wAmpera'),
     ],
-    traditions: [['gubang', 'daerah', 'Sumber menyebut persebaran Gubang meliputi Asahan dan Tanjungbalai.']],
-    foods: [],
-    places: [sight('Sungai Asahan', 'Berhulu di Danau Toba dan bermuara di Selat Malaka. Jeramnya dikenal pegiat arung jeram.', 'asahanJeram', 'asahanSungai')],
-  },
-  'batu-bara': {
-    lead: 'Pesisir Melayu dengan ingatan tentang kerajaan, istana kayu, dan pasar tapai yang hidup setiap menjelang Ramadan.',
-    people: people('Kabupaten ini berdiri di bekas wilayah Kerajaan Batu Bara. Tradisi Pesta Tapai menandai kuatnya budaya Melayu di pesisirnya; penduduk kabupaten lebih beragam daripada itu.', 'wBatuBara', 'wTapai'),
-    timeline: [
-      m('Paruh kedua abad ke-17 – 1946', 'Kerajaan Batu Bara', 'Wilayah ini bekas Kerajaan Batu Bara, yang disebut bertahan sampai 1946.', 'history', 'wBatuBara'),
-      m('Sekitar 1760-an', 'Awal Pesta Tapai', 'Desa Dahari Selebar dituturkan ramai sebagai pasar daging kerbau menjelang Ramadan, lalu dikenal dengan tapai dan lemangnya.', 'tradition', 'wTapai'),
-      m('1912', 'Istana Niat Lima Laras', 'Istana di Tanjung Tiram dibangun oleh Datuk Matyoeda; keterangan lain mencatat keluarga sudah menempatinya sejak 1883.', 'history', 'limaLaras'),
-      m('1957 – 2007', 'Menjadi kabupaten sendiri', 'Usulan pemekaran dari Asahan diperjuangkan sejak 1957. Kabupaten Batu Bara diresmikan pada 15 Juni 2007.', 'history', 'wBatuBara'),
+    traditions: [
+      ['songket', 'daerah', 'Songket Palembang dicatat sebagai Warisan Budaya Takbenda Indonesia tahun 2013.'],
+      ['tajung', 'daerah', 'Kain tenun khas Palembang yang dikaitkan dengan masa kesultanan.'],
+      ['dulmuluk', 'daerah', 'Teater tradisional yang tumbuh di Palembang.'],
+      ['gending', 'daerah', 'Lagu dan tarian penyambutan yang diciptakan di Palembang.'],
+      ['tanggai', 'luas', 'Dipakai di banyak daerah di Sumatera Selatan, termasuk Palembang.'],
     ],
-    traditions: [['pestaTapai', 'daerah', 'Berlangsung di Kecamatan Talawi, Batu Bara.']],
-    foods: [['tapaiBatuBara', 'daerah', 'Sajian utama Pesta Tapai.']],
-    places: [sight('Desa Dahari Selebar', 'Lokasi para pedagang Pesta Tapai berjualan di tepi jalan.', 'wTapai')],
-  },
-  dairi: {
-    lead: 'Dataran tinggi penghasil kopi di sisi barat Danau Toba, rumah bagi orang Pakpak bersama tetangga Toba dan Karo.',
-    people: people('Penduduk asli disebut orang Pakpak. Ada pula orang Toba dan Karo serta pendatang Jawa, Tionghoa, Aceh, Minangkabau, dan lainnya. Bahasa Pakpak, Toba, dan Karo dituturkan di samping bahasa Indonesia.', 'wDairi'),
-    timeline: [
-      m('Awal abad ke-20', 'Wilayah adat dipecah', 'Pemerintahan kolonial membagi wilayah adat Pakpak ke dalam satuan pemerintahan yang terpisah.', 'history', 'pakpakHistory'),
-      m('1947', 'Kepala daerah pertama', 'Pada masa Agresi Militer I ditetapkan kepala daerah Dairi yang berkedudukan di Sidikalang. Tanggal 1 Oktober 1947 kemudian dijadikan hari jadi.', 'history', 'wDairi'),
-      m('1964', 'Kabupaten Dairi', 'Dairi dibentuk sebagai kabupaten, dimekarkan dari Tapanuli Utara.', 'history', 'wDairi'),
-      m('2003', 'Pakpak Bharat berdiri', 'Sebagian wilayah dimekarkan menjadi Kabupaten Pakpak Bharat.', 'history', 'wDairi'),
+    foods: [
+      ['pempek', 'daerah', 'Makanan khas Palembang, kini ada di banyak tempat.'],
+      ['tekwan', 'daerah', 'Makanan khas Palembang.'],
+      ['model', 'daerah', 'Makanan khas Palembang dari adonan serupa pempek.'],
+      ['celimpungan', 'luas', 'Banyak dijumpai di Palembang, tetapi dikenal di Sumatera Selatan.'],
+      ['burgo', 'daerah', 'Warisan Budaya Takbenda dari Sumatera Selatan (2021), sering dijual di warung Palembang.'],
+      ['lakso', 'daerah', 'Sarapan populer di Palembang.'],
+      ['laksan', 'daerah', 'Makanan khas Palembang.'],
+      ['tempoyak', 'luas', 'Tercatat sebagai bagian tradisi kuliner Palembang; juga dikenal di Jambi dan Lampung.'],
     ],
-    traditions: [['sulangSilima', 'komunitas', 'Adat orang Pakpak, penduduk asli Dairi.']],
-    foods: [['pelleng', 'komunitas', 'Makanan khas orang Pakpak.']],
-    places: [sight('Perkebunan kopi', 'Data 2020 yang dikutip mencatat sekitar 13.190 hektare kebun kopi, tertinggi di antara komoditas perkebunan kabupaten.', 'wDairi')],
-  },
-  'deli-serdang': {
-    lead: 'Wilayah dua bekas kesultanan, Deli dan Serdang, yang kini mengelilingi Medan dan menampung penduduk dari banyak asal.',
-    people: people('Data yang dikutip mencatat penduduk Jawa, Melayu, berbagai komunitas Batak, serta Tionghoa, Minangkabau, Nias, Aceh, India Tamil, dan lainnya.', 'wDeliSerdang'),
-    timeline: [
-      m('Sebelum 1945', 'Dua kesultanan', 'Wilayah ini berada di bawah Kesultanan Deli yang berpusat di Medan dan Kesultanan Serdang yang berpusat di Perbaungan.', 'history', 'wDeliSerdang'),
-      m('1946', 'Hari jadi', 'Hari jadi Deli Serdang ditetapkan pada 1 Juli 1946.', 'history', 'wDeliSerdang'),
-      m('1986', 'Ibu kota pindah', 'Pusat pemerintahan dipindahkan dari Medan ke Lubuk Pakam, diresmikan Desember 1986.', 'history', 'wDeliSerdang'),
-      m('2003', 'Serdang Bedagai dimekarkan', 'Bagian timur menjadi Kabupaten Serdang Bedagai.', 'history', 'wDeliSerdang'),
-      m('2019', 'Benteng Putri Hijau', 'Situs benteng tanah di Deli Tua ditetapkan sebagai cagar budaya tingkat provinsi.', 'contemporary', 'putriHijauBerita'),
-    ],
-    traditions: [],
-    foods: [['buburPedas', 'komunitas', 'Sumber mengaitkannya dengan orang Melayu Deli.'], ['miGomak', 'daerah', 'Artikel mi gomak menyebut Deli Serdang sebagai salah satu daerah persebarannya.']],
-    places: [sight('Sibolangit', 'Kecamatan dengan lokasi wisata terbanyak menurut data 2024 yang dikutip.', 'wDeliSerdang')],
-  },
-  'humbang-hasundutan': {
-    lead: 'Dataran tinggi dengan ketinggian lebih dari 2.000 meter, lembah Bakkara yang bersejarah, serta pertemuan komunitas Toba dan Pakpak.',
-    people: people('Mayoritas penduduk Batak Toba dan bahasa Toba menjadi bahasa sehari-hari. Di wilayah Pakkat, Parlilitan, dan Tarabintang terdapat komunitas Pakpak yang besar.', 'wHumbahas'),
-    timeline: [
-      m('Abad ke-19', 'Pusat Sisingamangaraja', 'Bakkara digambarkan sebagai pusat dinasti Sisingamangaraja, tempat Sisingamangaraja XII menyusun perlawanan terhadap Belanda.', 'history', 'bakkara', 'bakkaraMongabay'),
-      m('2003', 'Kabupaten baru', 'Humbang Hasundutan dibentuk pada 28 Juli 2003, dimekarkan dari Tapanuli Utara, beribu kota Doloksanggul.', 'history', 'wHumbahas'),
-    ],
-    traditions: [['tortor', 'daerah', 'Artikel tortor menyebut Humbang Hasundutan dalam daerah persebarannya.'], ['ulos', 'komunitas', 'Adat Batak Toba, komunitas mayoritas.'], ['holi', 'komunitas', 'Upacara keluarga Batak Toba.']],
-    foods: [['dali', 'komunitas', 'Olahan Batak Toba di Tapanuli.'], ['arsik', 'komunitas', 'Masakan yang lekat dengan komunitas Batak di kawasan Danau Toba.']],
-    places: [sight('Lembah Bakkara', 'Lembah di tepi Danau Toba tempat kompleks istana Sisingamangaraja berada.', 'bakkaraMongabay')],
-  },
-  karo: {
-    lead: 'Tanah tinggi berhawa sejuk di kaki Sinabung dan Sibayak, dengan bahasa, rumah adat, dan pesta tani yang khas Karo.',
-    people: people('Orang Karo adalah penduduk asli dan mayoritas, tersebar di semua kecamatan. Ada pula komunitas Batak lain dan pendatang, terutama di Kabanjahe, Berastagi, dan wilayah perbatasan Aceh.', 'wKaro'),
-    timeline: [
-      m('Masa lalu', 'Bagian Kerajaan Haru', 'Wilayah Karo disebut dahulu menjadi bagian Kerajaan Haru.', 'interpretation', 'wKaro'),
-      m('Sebelum masa kolonial berakhir', 'Lima kerajaan Sibayak', 'Disebut ada lima kerajaan Sibayak: Lingga, Sarinembah, Suka, Barusjahe, dan Kutabuluh, yang terhubung dengan sejumlah merga.', 'tradition', 'wKaro'),
-      m('2020', 'Siwaluh jabu hari ini', 'Kajian di Desa Lingga mencatat perubahan: sekat tambahan, rumah yang tak lagi dihuni delapan keluarga, dan perawatan yang menurun.', 'contemporary', 'karoSpace'),
-    ],
-    traditions: [['kerjaTahun', 'daerah', 'Perayaan orang Karo di Kabupaten Karo.']],
-    foods: [['cimpa', 'daerah', 'Penganan acara adat Karo.'], ['arsik', 'komunitas', 'Versi Karo disebut memakai bunga dan buah kecombrang.']],
-    places: [sight('Gunung Sinabung dan Sibayak', 'Dua gunung yang menjadi penanda Dataran Tinggi Karo.', 'wKaro'), sight('Air Terjun Sipisopiso', 'Termasuk tujuan alam utama, dekat ujung utara Danau Toba.', 'wKaro')],
-  },
-  labuhanbatu: {
-    lead: 'Namanya lahir dari sebuah tempat pendaratan kapal dari batu, di wilayah yang dahulu dibagi empat kesultanan.',
-    people: people('Orang Melayu disebut penduduk asli. Menurut sensus 2010, komunitas Batak dan Jawa kini yang terbesar, disusul Melayu yang banyak tinggal di kawasan Panai dan Bilah Hilir.', 'wLabuhanbatu'),
-    timeline: [
-      m('Sekitar 1630', 'Kesultanan Bilah', 'Berpusat di Negeri Lama. Keterangan tentang leluhur dinastinya tidak seragam.', 'interpretation', 'bilahSejarah'),
-      m('1862', 'Asal nama Labuhanbatu', 'Angkatan Laut Belanda membangun tempat pendaratan kapal dari batu di hulu Labuhanbilik. Kampung yang tumbuh di sana disebut “Pelabuhanbatu”, lalu Labuhanbatu.', 'history', 'wLabura'),
-      m('Sebelum 1945', 'Empat kesultanan', 'Kotapinang, Kualuh (Tanjung Pasir), Bilah (Negeri Lama), dan Panai (Labuhan Bilik).', 'history', 'wLabura'),
-      m('1946', 'Satu kabupaten', 'Keempat wilayah kesultanan menjadi bagian Kabupaten Labuhanbatu.', 'history', 'wLabura'),
-      m('2008', 'Dimekarkan', 'Dua kabupaten baru berdiri dari wilayah ini: Labuhanbatu Utara dan Labuhanbatu Selatan.', 'history', 'wLabura'),
-    ],
-    traditions: [],
-    foods: [['holat', 'daerah', 'Artikel holat menyebut Rantauprapat dalam persebarannya.'], ['miGomak', 'daerah', 'Artikel mi gomak menyebut Labuhanbatu.']],
-    places: [sight('Air Terjun Linggahara', 'Air terjun di Kecamatan Rantau Selatan.', 'wLabuhanbatu'), sight('Pulau Sikantan', 'Pulau di Desa Tanjung Sarang Elang, Panai Hulu.', 'wLabuhanbatu')],
-  },
-  'labuhanbatu-selatan': {
-    lead: 'Pintu selatan menuju Tabagsel, dengan puing istana Kotapinang sebagai saksi sebuah kesultanan.',
-    people: people('Menurut data yang dikutip, orang Jawa dan berbagai komunitas Batak (terutama Angkola dan Mandailing) merupakan bagian terbesar penduduk, disusul Melayu dan lainnya.', 'wLabusel'),
-    timeline: [
-      m('Sebelum 1945', 'Kesultanan Kotapinang', 'Salah satu dari empat kesultanan di wilayah Labuhanbatu, berkedudukan di Kotapinang.', 'history', 'wLabura'),
-      m('Sekitar 1927 – 1934', 'Istana Bahran', 'Istana kesultanan dibangun; tahunnya berbeda antarsumber.', 'interpretation', 'bahran'),
-      m('1946', 'Revolusi sosial', 'Istana hancur dalam pergolakan, dan wilayah kesultanan masuk Kabupaten Labuhanbatu.', 'history', 'bahran', 'wLabura'),
-      m('2008', 'Kabupaten sendiri', 'Labuhanbatu Selatan dimekarkan dengan ibu kota di Kotapinang.', 'history', 'wLabusel', 'wLabura'),
-    ],
-    traditions: [],
-    foods: [['holat', 'daerah', 'Artikel holat menyebut Kotapinang dalam persebarannya.']],
-    places: [sight('Sampuran Pandayangan', 'Pemandian alam di Desa Ulumahuam, Silangkitang.', 'wLabusel')],
-  },
-  'labuhanbatu-utara': {
-    lead: 'Bekas pusat Kesultanan Kualuh, dengan perbukitan berair terjun dan gua di bagian pedalamannya.',
-    people: people('Penduduk kabupaten ini beragam.', 'wLabura'),
-    timeline: [
-      m('Sebelum 1945', 'Kesultanan Kualuh', 'Berkedudukan di Tanjung Pasir, satu dari empat kesultanan di wilayah Labuhanbatu.', 'history', 'wLabura'),
-      m('1934 – 1937', 'Masjid Tanjung Pasir', 'Masjid peninggalan Kualuh dibangun; tahun pembangunannya disebut berbeda-beda.', 'interpretation', 'kualuh'),
-      m('1946', 'Masuk Labuhanbatu', 'Wilayah kesultanan menjadi bagian kabupaten.', 'history', 'wLabura'),
-      m('2008', 'Kabupaten sendiri', 'Labuhanbatu Utara dibentuk dengan ibu kota Aek Kanopan.', 'history', 'wLabura'),
-    ],
-    traditions: [],
-    foods: [['holat', 'daerah', 'Artikel holat menyebut Aek Kanopan dalam persebarannya.']],
-    places: [sight('Air terjun Na IX-X', 'Kecamatan Na IX-X memiliki sejumlah air terjun, antara lain Tombak Tampayan, Padang Nabidang, dan Matoga.', 'wLabura'), sight('Gua Tapak Tilas', 'Gua di Desa Kuala Beringin, Kualuh Hulu.', 'wLabura')],
-  },
-  langkat: {
-    lead: 'Tanah Kesultanan Langkat di ujung barat laut provinsi, dengan masjid berkubah hitam di Tanjung Pura sebagai wajah warisannya.',
-    people: people('Nama kabupaten diambil dari Kesultanan Langkat. Wilayah ini luas dan dihuni beragam komunitas, termasuk orang Melayu.', 'wLangkat'),
-    timeline: [
-      m('1568', 'Daftar penguasa dimulai', 'Silsilah Kesultanan Langkat yang dikutip diawali Panglima Dewa Shahdan (1568–1580).', 'tradition', 'wLangkat'),
-      m('1840 – 1893', 'Sultan Musa', 'Masa pemerintahan Sultan Musa; pembangunan Masjid Azizi dikaitkan dengan prakarsanya.', 'history', 'wLangkat', 'azizi'),
-      m('1902', 'Masjid Azizi diresmikan', 'Masjid diresmikan pada masa Sultan Abdul Aziz (1893–1927).', 'history', 'azizi', 'aziziWiki'),
-      m('1942 – 1945', 'Pendudukan Jepang', 'Susunan pemerintahan dipertahankan dengan sebutan Jepang.', 'history', 'wLangkat'),
-      m('1947 – 1949', 'Dua pemerintahan', 'Saat agresi militer, Langkat terbagi antara Negara Sumatera Timur di Binjai dan Republik di Pangkalan Brandan.', 'history', 'wLangkat'),
-    ],
-    traditions: [],
-    foods: [['buburPedas', 'komunitas', 'Sumber mengaitkannya dengan orang Melayu Langkat.']],
-    places: [sight('Tanjung Pura', 'Kota tempat Masjid Azizi berada.', 'azizi')],
-  },
-  'mandailing-natal': {
-    lead: 'Tanah gordang sembilan: huta Mandailing di pedalaman, pesisir Natal di barat, dan bahasa serta adat yang dekat dengan Angkola namun berbeda.',
-    people: people('Orang Mandailing mayoritas, dengan marga seperti Nasution, Lubis, Pulungan, Rangkuti, dan Daulay. Orang Pesisir dan Minangkabau banyak di pesisir dan perbatasan Sumatera Barat; ada pula Melayu dan Nias.', 'wMadina'),
-    timeline: [
-      m('Sekitar 1475 (perkiraan)', 'Gordang Sambilan', 'Sebuah keterangan memperkirakan kesenian ini muncul sejak abad ke-15. Angka ini belum pasti.', 'tradition', 'wGordang'),
-      m('1824', 'Belanda masuk', 'Pemerintah Hindia Belanda mulai masuk ke wilayah ini.', 'history', 'wMadina'),
-      m('1852', 'Dua afdeling', 'Wilayah dibagi menjadi Afdeling Mandailing dan Afdeling Natal.', 'history', 'wMadina'),
-      m('1998', 'Kabupaten Mandailing Natal', 'Dimekarkan dari Tapanuli Selatan, diresmikan 23 November 1998.', 'history', 'wMadina'),
-    ],
-    traditions: [['marsialapari', 'daerah', 'Sumber menyebutnya kearifan lokal masyarakat di Mandailing Natal.'], ['tortor', 'daerah', 'Artikel tortor menyebut Mandailing Natal.'], ['dalihan', 'komunitas', 'Kerangka kekerabatan yang juga dikenal Mandailing.']],
-    foods: [['pakkat', 'komunitas', 'Makanan khas Mandailing.'], ['holat', 'komunitas', 'Artikel holat menyebut orang Mandailing mengenalnya.']],
-    places: [sight('Mandailing Julu', 'Kawasan hulu tempat banyak ditemukan bekas penambangan emas.', 'wMadina')],
-  },
-  nias: {
-    lead: 'Kabupaten di Pulau Nias yang telah melahirkan beberapa daerah otonom baru, dengan tarian elang sebagai salah satu wajah budaya pulaunya.',
-    people: people('Ono Niha (orang Nias) memiliki bahasa dan warisan sendiri. Nias bukan bagian dari kebudayaan Batak.', 'museumNias'),
-    timeline: [
-      m('Hingga sekitar 1950', 'Pesta owasa', 'Pesta besar penaik kedudukan sosial, ditandai batu megalit, disebut bertahan sampai masa ini.', 'history', 'wOwasa'),
-      m('2003 – 2008', 'Pemekaran bertahap', 'Dari Kabupaten Nias berdiri Nias Selatan (2003), lalu Nias Utara, Nias Barat, dan Kota Gunungsitoli (2008).', 'history', 'wNisel', 'wNiut', 'wNibar', 'wGunungsitoli'),
-      m('2016', 'Ibu kota di Gido', 'Pusat pemerintahan kabupaten berada di Gido; sebelumnya di Gunungsitoli.', 'history', 'wNias'),
-    ],
-    traditions: [['moyo', 'komunitas', 'Tarian Nias yang punya versi di berbagai daerah pulau.'], ['maena', 'komunitas', 'Tarian bersama orang Nias.'], ['owasa', 'komunitas', 'Pesta adat orang Nias pada masa lalu.']],
-    foods: [],
-    places: [sight('Pulau Nias', 'Pulau besar di lepas pantai barat Sumatra yang kini terbagi atas empat kabupaten dan satu kota.', 'wNias')],
-  },
-  'nias-barat': {
-    lead: 'Sisi barat Nias yang menghadap Samudra Hindia: batu-batu megalit di darat dan gugus Kepulauan Hinako di laut.',
-    people: people('Ono Niha, dengan tradisi yang punya ciri daerah.', 'museumNias'),
-    timeline: [
-      m('Hingga sekitar 1950', 'Batu dan owasa', 'Pendirian megalit di Nias terkait pesta owasa yang disebut bertahan sampai masa ini.', 'history', 'wOwasa'),
-      m('2008', 'Kabupaten dibentuk', 'Undang-undang pembentukan ditetapkan; Nias Barat berdiri 26 November 2008.', 'history', 'wNibar'),
-      m('2009', 'Diresmikan', 'Menteri Dalam Negeri meresmikan daerah otonom baru pada 26 Mei 2009.', 'history', 'wNibar'),
-    ],
-    traditions: [['owasa', 'komunitas', 'Tradisi Nias yang meninggalkan batu-batu megalit.'], ['moyo', 'komunitas', 'Tarian Nias dengan versi antardaerah.']],
-    foods: [['harinake', 'daerah', 'Sumber menyebut Nias bagian barat.']],
-    places: [sight('Kepulauan Hinako', 'Delapan pulau kecil di Kecamatan Sirombu, berpantai pasir putih, berterumbu karang, dan berkebun kelapa; Pulau Asu dan Bawa dikenal peselancar.', 'wNibar')],
-  },
-  'nias-selatan': {
-    lead: 'Permukiman batu, rumah beratap curam, dan lompat batu yang membuat Nias dikenal dunia.',
-    people: people('Ono Niha, dengan arsitektur dan tradisi khas Nias bagian selatan.', 'museumNias', 'unescoBawomataluo'),
-    timeline: [
-      m('Masa lalu', 'Kedewasaan di atas batu', 'Melompati batu dahulu menjadi penanda kedewasaan dan kesiapan menjadi prajurit.', 'tradition', 'wFahombo'),
-      m('2003', 'Kabupaten sendiri', 'Nias Selatan menjadi daerah otonom, beribu kota Teluk Dalam.', 'history', 'wNisel'),
-      m('2004 – 2005', 'Ujian gempa', 'Penelitian sesudah gempa mendapati rumah tradisional Nias umumnya bertahan baik.', 'history', 'niasQuake'),
-      m('2009', 'Daftar tentatif UNESCO', 'Permukiman Bawomataluo masuk Daftar Sementara Indonesia. Statusnya belum Situs Warisan Dunia.', 'contemporary', 'unescoBawomataluo'),
-    ],
-    traditions: [['fahombo', 'daerah', 'Tradisi yang terutama dikenal di Nias Selatan.'], ['moyo', 'daerah', 'Sumber menggambarkan busana penari versi Nias Selatan.'], ['maena', 'komunitas', 'Tarian bersama orang Nias.']],
-    foods: [['babae', 'daerah', 'Makanan khas Nias Selatan.']],
-    places: [sight('Bawomataluo', 'Desa dengan jalan berlapis batu, deretan rumah, dan karya batu monumental.', 'unescoBawomataluo')],
-  },
-  'nias-utara': {
-    lead: 'Pesisir dan pedalaman Nias bagian utara: pantai berkarang, danau di Alasa, dan rumah panggung yang bertumpu di atas batu.',
-    people: people('Ono Niha, dengan bahasa Nias dialek utara.', 'wNiut', 'museumNias'),
-    timeline: [
-      m('2004 – 2005', 'Ujian gempa', 'Rumah tradisional Nias yang tanpa paku umumnya bertahan baik saat gempa besar.', 'history', 'niasQuake'),
-      m('2008', 'Kabupaten diresmikan', 'Nias Utara diresmikan pada 29 Oktober 2008 sebagai pemekaran Kabupaten Nias, beribu kota Lotu.', 'history', 'wNiut'),
-    ],
-    traditions: [['moyo', 'komunitas', 'Tarian Nias dengan versi antardaerah.'], ['maena', 'komunitas', 'Tarian bersama orang Nias.']],
-    foods: [['harinake', 'daerah', 'Sumber menyebut Nias bagian utara.']],
     places: [
-      sight('Danau Megoto', 'Danau di Desa Ononamolo Tumula, Alasa, berair jernih yang warnanya disebut dapat berubah.', 'wNiut'),
-      sight('Pantai Turedawola', 'Pantai di Afulu yang dipakai berselancar.', 'wNiut'),
-      sight('Pantai Tureloto', 'Pantai berkarang di Lahewa dengan laut yang tenang dan jernih.', 'wNiut'),
+      sight('Jembatan Ampera', 'Bangunan', 'Tengah kota, menghubungkan Seberang Ulu dan Ilir', 'Jembatan sepanjang sekitar 1,1 km (1.117 atau 1.177 m, tergantung sumber) dengan menara setinggi 63 m, ikon kota.', 'Mudah dikenali dan terdokumentasi baik.', 'wAmpera'),
+      sight('Benteng Kuto Besak', 'Bangunan', 'Tepi Sungai Musi, Jl. Sultan Mahmud Badaruddin', 'Benteng yang dibangun penguasa setempat, dengan tembok setebal 1,99 m.', 'Peninggalan kesultanan di tepi sungai.', 'wBKB'),
+      sight('Museum Sultan Mahmud Badaruddin II', 'Museum', 'Bekas Benteng Kuto Lama', 'Museum di bekas rumah residen kolonial abad ke-19, berdiri di atas bekas Benteng Kuto Lama.', 'Menyimpan sejarah kesultanan.', 'wSMB2'),
+      sight('Masjid Agung Palembang', 'Tempat ibadah', 'Kawasan 19 Ilir', 'Masjid terbesar di Palembang, didirikan abad ke-18 oleh Sultan Mahmud Badaruddin I Jayo Wikramo.', 'Kampung lama Melayu Palembang dan Arab.', 'wMasjidAgung'),
+      sight('Pulau Kemaro', 'Situs', 'Delta kecil di Sungai Musi, sekitar 6 km dari Ampera', 'Pulau dengan pagoda berlantai sembilan, klenteng, dan makam yang dikaitkan dengan legenda Siti Fatimah.', 'Pertemuan budaya Tionghoa dan Palembang.', 'wKemaro'),
+    ],
+    life: [
+      topic('Hidup di tepi Musi', 'Sungai Musi sepanjang 720 km membelah kota dan sejak masa Sriwijaya menjadi sarana transportasi utama.', 'Kota ini tumbuh mengelilingi sungai.', 'wMusi'),
+      topic('Rumah Limas', 'Rumah tradisional Sumatera Selatan berlantai bertingkat (bengkilas atau kijing) yang berbentuk panggung. Tamu biasanya diterima di teras atau lantai kedua, sedangkan lantai bertingkat (bengkilas) hanya dipakai untuk kepentingan keluarga seperti hajatan.', 'Susunan lantai mencerminkan tata kehidupan sosial.', 'wLimas'),
     ],
   },
-  'padang-lawas': {
-    lead: 'Hamparan percandian bata di lembah Barumun, jejak masa ketika agama Buddha meninggalkan bangunan besar di pedalaman Sumatra.',
-    people: people('Penduduk kabupaten ini beragam. Kabupaten ini dahulu bagian Tapanuli Selatan.', 'wPalas'),
+
+  banyuasin: {
+    lead: 'Kabupaten pesisir yang mengelilingi dua pertiga Kota Palembang, dengan mangrove Sembilang di tepi Selat Bangka.',
+    people: people('Penduduk asli adalah Melayu Banyuasin (Melayu Pesisir). Jawa, Madura, Bugis, dan Bali juga menetap di sini.', 'wBanyuasin'),
+    identity: 'Kabupaten penyangga Palembang di dataran rendah pesisir, bernama dari sungai berair asin.',
+    terrain: ['Pesisir dan rawa', 'Hutan bakau', 'Dataran rendah'],
+    timeline: [m('2002', 'Menjadi kabupaten', 'Dimekarkan dari Musi Banyuasin lewat UU No. 6 Tahun 2002.', 'history', 'wBanyuasin')],
+    traditions: [],
+    foods: [],
+    places: [sight('Taman Nasional Sembilang', 'Warisan alam', 'Pesisir timur Sumatra', 'Taman nasional seluas 2.051 km² yang berupa rawa dan hutan gambut, lahan basah Ramsar, dengan komunitas burung pantai yang sangat beragam.', 'Penanda alam terdokumentasi paling jelas.', 'wSembilang')],
+    life: [topic('Penyangga ibu kota', 'Banyak pembangunan provinsi, seperti LRT dan pelabuhan Tanjung Api-Api, dilakukan di pinggir Banyuasin yang berbatasan dengan Palembang.', 'Kabupaten ini mendukung pertumbuhan Palembang.', 'wBanyuasin')],
+  },
+
+  oki: {
+    lead: 'Kabupaten terluas di Sumatera Selatan, dari rawa dekat Palembang sampai pesisir timur, dengan tradisi pernikahan Midang yang meriah.',
+    people: people('Penduduk asli antara lain Melayu dan Melayu Penesak; suku Komering juga bermukim di sepanjang sungainya. Ada pula banyak pendatang.', 'wOki', 'wKomering'),
+    identity: 'Dataran rawa luas dengan kehidupan sungai dan danau, serta adat pernikahan yang kaya istilah: midang, mulah, kungayan.',
+    terrain: ['Dataran rendah', 'Rawa dan sungai', 'Pesisir timur'],
     timeline: [
-      m('Sekitar abad ke-11', 'Biaro-biaro Padang Lawas', 'Biaro Sipamutung diperkirakan berasal dari masa ini dan dikaitkan dengan Kerajaan Pannai.', 'interpretation', 'sipamutung'),
-      m('2007', 'Kabupaten sendiri', 'Padang Lawas dibentuk pada 10 Agustus 2007, dimekarkan dari Tapanuli Selatan, beribu kota Sibuhuan.', 'history', 'wPalas'),
+      m('Masa kolonial', 'Onder afdeeling', 'Wilayah ini termasuk onder afdeeling Komering Ilir dan Ogan Ilir dalam Keresidenan Palembang.', 'history', 'wOki'),
+      m('Abad ke-17', 'Awal Midang', 'Tradisi Midang disebut telah ada sejak abad ke-17, berawal dari persyaratan keluarga perempuan dalam menikahkan anak mereka.', 'tradition', 'wOki'),
+    ],
+    traditions: [['tanggai', 'luas', 'Tarian penyambutan dari Sumatera Selatan yang dipakai dalam pernikahan adat.']],
+    foods: [['pempek', 'luas', 'Hidangan khas Sumatera Selatan yang juga dikenal di sini.']],
+    places: [
+      sight('Danau Teluk Gelam', 'Warisan alam', 'Kecamatan Teluk Gelam / Tanjung Lubuk, tepi Jalan Lintas Timur', 'Danau alami sekitar 250 hektare, sekitar 92 km dari Palembang, dengan daratan berpohon gelam di tengahnya.', 'Penanda alam yang mudah dikunjungi.', 'wTelukGelam', 'wOki'),
+      sight('Rumah Seratus Tiang', 'Arsitektur', 'Desa Sugi Waras, Teluk Gelam', 'Rumah bersejarah dengan seratus tiang, terkait pernikahan Pangeran Rejed dari suku Rambang dan putri suku Kayuagung.', 'Contoh rumah besar yang terdokumentasi.', 'wOki'),
+      sight('Bukit Batu (Batu Gajah)', 'Situs', 'Pangkalan Lampam', 'Situs yang dikaitkan dengan legenda Serunting Sakti atau Si Pahit Lidah.', 'Cerita rakyat, bukan catatan sejarah.', 'wOki'),
+    ],
+    life: [
+      topic('Midang, mulah, dan kungayan', 'Midang adalah arak-arakan diiringi musik seperti tanjidor. Malam mulah adalah malam persiapan sebelum akad nikah, dan kungayan adalah rombongan bapak-bapak pihak perempuan yang menyaksikan ijab kabul.', 'Tiga tahap yang menunjukkan peran keluarga dan tetangga.', 'wOki'),
+    ],
+  },
+
+  'muara-enim': {
+    lead: 'Pertemuan Sungai Enim dengan banyak sungai, dan rumah bagi masyarakat Semende yang menjaga adat tunggu tubang.',
+    people: people('Semende (terutama Semende Darat) adalah salah satu komunitas di sini. Sumber menyebut sebagian leluhur penduduk berasal dari Jawa dan Banten, dan cerita tutur Semende menyebut leluhur dari Pagaruyung dan Besemah.', 'wMuaraEnim', 'wSemende'),
+    identity: 'Kabupaten dengan jumlah tetangga terbanyak di Indonesia dan adat warisan yang unik: anak perempuan sulung sebagai penjaga harta keluarga.',
+    terrain: ['Perbukitan dan dataran', 'Sungai Enim dan Lematang', 'Tambang batu bara'],
+    timeline: [
+      m('Abad ke-13', 'Islam diperkenalkan', 'Sumber menyebut Islam mulai diperkenalkan di Muara Enim pada abad ke-13.', 'interpretation', 'wMuaraEnim'),
+      m('Masa kesultanan', 'Wilayah Kesultanan Palembang', 'Penduduk punya hubungan dagang dengan Kayuagung dan Palembang, dan wilayah ini pernah menjadi bagian Kesultanan Palembang.', 'history', 'wMuaraEnim'),
+    ],
+    traditions: [['tunggu', 'komunitas', 'Adat masyarakat Semende, terutama Semende Darat.']],
+    foods: [],
+    places: [sight('Kawasan Semende Darat', 'Kawasan adat', 'Pegunungan selatan kabupaten', 'Kawasan budaya tempat tunggu tubang dijaga.', 'Pusat adat Semende.', 'wSemende', 'wTunggu')],
+    life: [topic('Tunggu tubang', 'Anak perempuan sulung mengelola rumah, kebun, sawah, kolam, dan tebat keluarga, serta menentukan waktu tanam dan panen.', 'Warisan dijaga turun-temurun lewat garis ibu.', 'wTunggu')],
+  },
+
+  lahat: {
+    lead: 'Dataran tinggi Besemah dengan arca-arca batu andesit yang menjadi salah satu kumpulan megalit penting di Sumatra.',
+    people: people('Wilayah ini dihuni beberapa kelompok yang tercatat sebagai marga sejak 1830-an: Lematang, Besemah, Lintang, Gumai, Col, dan Kikim.', 'wLahat', 'wBesemah'),
+    identity: 'Tanah Besemah, tempat arca dan batu besar berdiri sejak masa lampau, dan kumpulan marga yang membentuk pemerintahan awalnya.',
+    terrain: ['Dataran tinggi', 'Kaki Bukit Barisan', 'Batuan beku andesit'],
+    timeline: [
+      m('1850', 'Penulisan awal', 'L. Ullmann menulis tentang peninggalan megalitik Besemah, dan Van der Hoop pada 1932 menilai usianya lebih tua dari dugaan semula.', 'history', 'wMegalit'),
+      m('Sekitar 1830', 'Marga-marga', 'Pada masa Kesultanan Palembang telah ada marga yang terbentuk dari sumbai dan suku-suku setempat.', 'history', 'wLahat'),
+      m('2001 – 2007', 'Pemekaran', 'Kota Pagar Alam dimekarkan pada 2001 dan Kabupaten Empat Lawang pada 2007.', 'history', 'wLahat'),
     ],
     traditions: [],
     foods: [],
     places: [
-      sight('Kawasan arkeologi Padang Lawas', 'Sekitar 1.500 km² yang mencakup Barumun, Barumun Tengah, dan Sosopan sampai Padang Lawas Utara.', 'wPalas'),
-      sight('Candi Tandihat dan Sisangkilon', 'Candi lain di kabupaten ini, di Barumun Tengah dan Lubuk Barumun.', 'wPalas'),
+      sight('Situs megalit Besemah', 'Situs arkeologi', 'Dataran tinggi Besemah, area sekitar 80 km²', 'Sedikitnya 19 situs tercatat pada 1996, sebagian di bukit (Tinggihari, Tanjungsirih, Gunungkaya), sebagian di lembah (Belumai, Tanjung Ara, Tegurwangi).', 'Sebagian situs berada di Pagar Alam; objek ini milik wilayah Besemah.', 'wMegalit'),
+      sight('Suaka Margasatwa Isau-Isau', 'Warisan alam', 'Kabupaten Lahat', 'Kawasan konservasi di wilayah kabupaten.', 'Disebut dalam ringkasan kabupaten.', 'wLahat'),
     ],
+    life: [topic('Batu dan kepercayaan leluhur', 'Para peneliti menafsirkan patung megalitik sebagai wujud arwah leluhur dalam kosmologi masyarakat Besemah masa itu.', 'Penafsiran peneliti; bukan fakta yang pasti.', 'wMegalit')],
   },
-  'padang-lawas-utara': {
-    lead: 'Candi bata merah Bahal berdiri di padang Portibi, tak jauh dari dapur yang melahirkan holat.',
-    people: people('Mayoritas Batak Angkola, dengan marga seperti Harahap, Siregar, Hasibuan, Rambe, dan Daulay. Ada pula Batak Toba, Nias, dan Jawa.', 'wPaluta'),
+
+  'musi-rawas': {
+    lead: 'Kabupaten perkebunan karet di utara provinsi, yang ibu kotanya sempat berpindah dari Lubuklinggau ke Muara Beliti.',
+    people: people('Susunan komunitas Musi Rawas belum kami riset dengan sumber yang cukup.', 'wMusiRawas'),
+    identity: 'Wilayah dengan ketinggian 25–1.000 m, dialiri Sungai Rawas, dengan ekonomi yang bertumpu pada perkebunan.',
+    terrain: ['Dataran rendah sampai perbukitan', 'Aluvial dan podsolik', 'Perkebunan karet'],
     timeline: [
-      m('Sekitar abad ke-11 – 12', 'Candi Bahal', 'Kompleks biaro bercorak Buddha Vajrayana; perkiraan usianya berbeda antarsumber.', 'interpretation', 'bahalWiki', 'bahalSpasial'),
-      m('2007', 'Kabupaten sendiri', 'Dibentuk dari pemekaran Tapanuli Selatan, beribu kota Gunungtua.', 'history', 'wPaluta'),
+      m('1825 – 1966', 'Keresidenan Palembang', 'Musi Rawas termasuk wilayah Keresidenan Palembang.', 'history', 'wMusiRawas'),
+      m('2001 – 2005', 'Ibu kota berpindah', 'Lubuklinggau menjadi kota otonom pada 2001, dan ibu kota kabupaten pindah ke Muara Beliti sejak 2005.', 'history', 'wMusiRawas', 'wLubuklinggau'),
+      m('Sekitar abad ke-8', 'Candi di hulu Sungai Musi', 'Candi Bingin Jungut di Muara Kelingi, bersama Tingkip dan Lesung Batu, termasuk situs keagamaan masa lalu di hulu Sungai Musi.', 'history', 'nwTingkip'),
+      m('2013', 'Muratara berpisah', 'Musi Rawas Utara resmi berpisah dari Musi Rawas.', 'history', 'wMuratara', 'uu16_2013'),
     ],
-    traditions: [['marsialapari', 'komunitas', 'Gotong royong yang dikenal masyarakat Angkola.'], ['dalihan', 'komunitas', 'Kerangka kekerabatan yang juga dikenal Angkola.']],
-    foods: [['holat', 'daerah', 'Holat disebut berasal dari Padang Bolak.']],
-    places: [sight('Candi Bahal I–III', 'Tiga candi di Desa Bahal, Kecamatan Portibi.', 'wPaluta'), sight('Suaka Barumun', 'Barumun Nagari Wildlife Sanctuary di Desa Batu Nanggar.', 'wPaluta')],
+    traditions: [],
+    foods: [],
+    places: [sight('Candi Bingin Jungut', 'Warisan sejarah', 'Desa Bingin Jungut, Kecamatan Muara Kelingi', 'Dua candi (Bingin Jungut 1 dan 2) yang diapit Sungai Musi, pada ketinggian sekitar 47 m dpl.', 'Salah satu dari tiga candi di hulu Musi yang dikaji arkeolog.', 'nwTingkip')],
+    life: [topic('Hidup dari karet', 'Tanahnya umumnya cocok untuk perkebunan, khususnya karet, dan banyak warga menggantungkan penghidupan padanya.', 'Ekonomi kabupaten bertumpu pada kebun.', 'wMusiRawas')],
   },
-  'pakpak-bharat': {
-    lead: 'Kabupaten berpenduduk paling sedikit di provinsi, di kaki Bukit Barisan, tempat adat lima suak Pakpak dan patung mejan dirawat.',
-    people: people('Umumnya orang Pakpak. Banyak wilayahnya tanah ulayat suak Simsim; ada pula marga dari suak lain, serta Toba, Karo, Melayu, Nias, dan lainnya.', 'wPakpak'),
-    timeline: [
-      m('Sebelum masa Belanda', 'Pemerintahan adat', 'Tiap suak dipimpin raja ekuten atau takal aur. Kampung (kuta) dipimpin pertaki, dibantu sulang silima.', 'history', 'wPakpak'),
-      m('Awal abad ke-20', 'Wilayah adat terbagi', 'Pemerintahan kolonial memecah wilayah adat Pakpak.', 'history', 'pakpakHistory'),
-      m('2003', 'Pakpak Bharat', 'Dimekarkan dari Dairi pada 28 Juli 2003, memakai nama sub-wilayah Pakpak, beribu kota Salak.', 'history', 'wPakpak'),
-    ],
-    traditions: [['sulangSilima', 'daerah', 'Adat Pakpak yang dahulu menjadi pembantu pemimpin kampung.']],
-    foods: [['pelleng', 'daerah', 'Makanan khas masyarakat Pakpak.']],
-    places: [sight('Pegunungan Bukit Barisan', 'Kabupaten ini berada di kakinya; ekonominya bertumpu pada pertanian dan perkebunan.', 'wPakpak')],
+
+  'musi-banyuasin': {
+    lead: 'Kabupaten yang namanya berasal dari Sungai Musi dan Banyuasin, beribu kota di Sekayu dengan motto Serasan Sekate.',
+    people: people('Susunan komunitas Musi Banyuasin belum kami riset dengan sumber yang cukup.', 'wMuba'),
+    identity: 'Wilayah di aliran Sungai Musi, dengan luas lebih dari 14 ribu km² di antara 103°–105° BT.',
+    terrain: ['Dataran rendah', 'Sungai Musi dan anak sungai', 'Rawa'],
+    timeline: [m('1945 – 1950', 'Dua kewedanaan', 'Pada awal kemerdekaan kabupaten terdiri atas Kewedanaan Musi Ilir (Sekayu) dan Kewedanaan Banyuasin, di bawah Keresidenan Palembang.', 'history', 'wMuba')],
+    traditions: [],
+    foods: [],
+    places: [sight('Sungai Musi', 'Sungai', 'Mengalir melalui kabupaten', 'Sungai sepanjang 720 km yang dijuluki Batanghari Sembilan bersama delapan sungai besar yang bermuara ke dalamnya.', 'Bentang alam yang menyatukan banyak daerah.', 'wMusi')],
+    life: [topic('Serasan sekate', 'Motto kabupaten ini adalah “serasan sekate”, dan pembangunannya bersemboyan Kota Randik.', 'Cara daerah menyebut dirinya.', 'wMuba')],
   },
-  samosir: {
-    lead: 'Pulau di tengah danau kaldera dan tepian di seberangnya: kampung Batak Toba, rumah beratap pelana, ulos, dan tortor.',
-    people: people('Mayoritas dan penduduk asli Batak Toba; bahasa Toba menjadi bahasa sehari-hari. Ada sebagian kecil komunitas lain dan pendatang.', 'wSamosir'),
+
+  oku: {
+    lead: 'Kabupaten di pertemuan Sungai Ogan dan Komering, tempat masyarakat Ogan paling banyak bermukim.',
+    people: people('Suku Ogan paling banyak, bersama Komering, Daya, Tionghoa, Jawa, Minang, Batak, dan Bali. Kampung Jawa di Lubuk Rukam disinyalir sudah ada sejak 1556.', 'wOku', 'wOgan'),
+    identity: 'Wilayah yang namanya diambil dari dua sungai, dan kota Baturaja yang dibelah Sungai Ogan dan Lengkayap.',
+    terrain: ['Perbukitan kapur', 'Lembah sungai', 'Dataran Baturaja'],
     timeline: [
-      m('1956', 'Bagian Tapanuli Utara', 'Samosir menjadi salah satu dari lima kewedanaan Tapanuli Utara.', 'history', 'wSamosir'),
-      m('2003', 'Undang-undang pembentukan', 'Kabupaten Samosir dibentuk dari Toba Samosir.', 'history', 'wSamosir'),
-      m('2004', 'Diresmikan', 'Pemerintahan kabupaten diresmikan pada 7 Januari 2004, beribu kota Pangururan.', 'history', 'wSamosir'),
-    ],
-    traditions: [['tortor', 'daerah', 'Pertunjukan tortor disebut dalam wisata adat Samosir.'], ['ulos', 'daerah', 'Samosir disebut memiliki tempat pembuatan ulos.'], ['holi', 'komunitas', 'Upacara keluarga Batak Toba.'], ['dalihan', 'komunitas', 'Kerangka kekerabatan Batak Toba.']],
-    foods: [['arsik', 'komunitas', 'Masakan yang lekat dengan kawasan Danau Toba.'], ['naniura', 'komunitas', 'Hidangan Batak Toba.']],
-    places: [sight('Museum Huta Bolon Simanindo', 'Museum di Simanindo yang mengenalkan warisan Batak Toba.', 'wSamosir')],
-  },
-  'serdang-bedagai': {
-    lead: 'Bekas tanah Kesultanan Serdang yang kini berjajar kampung budaya Melayu, Jawa, dan Banjar, sampai pantai-pantai Selat Malaka.',
-    people: people('Keberadaan kampung budaya Melayu, Jawa, dan Banjar menunjukkan keragaman warganya.', 'wSergai'),
-    timeline: [
-      m('1894', 'Perbaungan dan masjidnya', 'Pusat Kesultanan Serdang dipindahkan ke Perbaungan, dan Masjid Raya Sulaimaniyah didirikan.', 'interpretation', 'sulaimaniyah'),
-      m('2002 – 2003', 'Usulan pemekaran', 'DPRD provinsi dan kabupaten induk menyetujui pemekaran Deli Serdang.', 'history', 'wSergai'),
-      m('2003', 'Kabupaten sendiri', 'Serdang Bedagai dibentuk lewat undang-undang 18 Desember 2003, beribu kota Sei Rampah.', 'history', 'wSergai'),
+      m('Sekitar 22.000 tahun lalu', 'Hunian di Gua Harimau', 'Lapisan budaya tertua di Gua Harimau, Padang Bindu, berusia sekitar 22.000 tahun; lapisan teratasnya berasal dari abad-abad awal Masehi.', 'history', 'kmsGuaHarimau'),
+      m('2017 / 2019', 'Cagar budaya', 'Gua Harimau ditetapkan sebagai cagar budaya oleh Bupati OKU pada 2017 dan sebagai cagar budaya peringkat nasional pada 2019.', 'history', 'kmsGuaHarimau'),
+      m('1878 / 1950', 'Nama dan pembentukan', 'Tahun 1878 ditetapkan sebagai tahun lahir nama Ogan Komering Ulu menurut Perda 1997. Kabupaten terbentuk lewat UU No. 11 Tahun 1950.', 'history', 'wOku'),
     ],
     traditions: [],
     foods: [],
     places: [
-      sight('Replika Istana Kesultanan Serdang', 'Replika istana di Perbaungan.', 'wSergai'),
-      sight('Kampung budaya', 'Kampung Budaya Melayu (Tanjung Beringin), Jawa (Kampung Ibus), dan Banjar (Lubuk Cemara).', 'wSergai'),
-      sight('Pulau Berhala dan pantai timur', 'Pulau dan deretan pantai termasuk tujuan wisata alam.', 'wSergai'),
+      sight('Gua Harimau', 'Situs arkeologi', 'Desa Padang Bindu, Kecamatan Semidang Aji', 'Gua di perbukitan karst Padang Bindu dengan empat lapisan budaya, dari sekitar 22.000 tahun lalu sampai abad-abad awal Masehi (Paleolitik, Preneolitik, Neolitik, hingga masa logam).', 'Cagar budaya peringkat nasional (2019) dengan lapisan hunian hingga sekitar 22.000 tahun lalu.', 'kmsGuaHarimau'),
+      sight('Gua Putri dan gua-gua Padang Bindu', 'Situs arkeologi', 'Desa Padang Bindu, Kecamatan Semidang Aji', 'Selain Gua Harimau, kawasan karst ini memiliki Gua Putri dan Gua Selabe, dikaji sebagai gua hunian manusia prasejarah. Nama Gua Putri berasal dari legenda setempat tentang Putri Dayang Merindu dan Serunting Sakti.', 'Kajian arkeologi dan cerita rakyat bertemu di satu kawasan; legendanya tidak boleh dibaca sebagai fakta sejarah.', 'mozaikGoaPutri', 'kmsGuaHarimau'),
+      sight('Wisata sekitar Baturaja', 'Warisan alam', 'Sekitar Baturaja', 'Lesung Bintang, Gua Kelambit, Bukit Katung, Bukit Pelawi, dan Bukit Balau.', 'Daftar tujuan wisata di ibu kota kabupaten.', 'wBaturaja'),
     ],
+    life: [topic('Sungai Ogan', 'Suku Ogan bermukim di sepanjang Sungai Ogan sampai ke Lampung.', 'Sungai menjadi penanda tanah air masyarakat Ogan.', 'wOgan')],
   },
-  simalungun: {
-    lead: 'Kabupaten luas dari tepi Danau Toba di Parapat sampai perkebunan di dataran rendah, tanah asal orang Simalungun dan kerajaan-kerajaannya.',
-    people: people('Dikenal sebagai wilayah asal orang Batak Simalungun. Ada pula komunitas Batak lain dan banyak warga Jawa, serta Minangkabau, Aceh, Tionghoa, Melayu, Nias, Sunda, dan lainnya.', 'wSimalungun'),
-    timeline: [
-      m('Sebelum kemerdekaan', 'Tujuh kerajaan', 'Simalungun memiliki tujuh kerajaan, salah satunya Kerajaan Siantar.', 'history', 'wSiantar'),
-      m('1907', 'Berakhirnya kekuasaan raja', 'Di bawah kekuasaan Belanda, pemerintahan raja-raja disebut berakhir.', 'history', 'wSiantar'),
-    ],
-    traditions: [['rondang', 'daerah', 'Tradisi masyarakat adat Simalungun.'], ['tortor', 'daerah', 'Artikel tortor menyebut Simalungun.']],
-    foods: [['miGomak', 'daerah', 'Artikel mi gomak menyebut Parapat.']],
-    places: [sight('Parapat', 'Gerbang ke Danau Toba di Kecamatan Girsang Sipangan Bolon, kecamatan dengan objek wisata terbanyak.', 'wSimalungun')],
-  },
-  'tapanuli-selatan': {
-    lead: 'Tanah Angkola: Sipirok yang sejuk, tenun adat, rumah besar beratap ijuk, dan sawah yang digarap bergiliran.',
-    people: people('Penduduk asli Batak Angkola, berbahasa Angkola, dengan garis marga dari ayah. Meski sering disamakan, Angkola dan Mandailing berbeda. Ada pula Toba dan Mandailing.', 'wTapsel'),
-    timeline: [
-      m('Masa lalu', 'Ibu kota di Padangsidimpuan', 'Kabupaten ini dahulu sangat luas dengan ibu kota Padangsidimpuan.', 'history', 'wTapsel'),
-      m('1998 – 2007', 'Pemekaran', 'Mandailing Natal, Kota Padangsidimpuan, Padang Lawas Utara, dan Padang Lawas berdiri dari wilayah ini. Ibu kota kini di Sipirok.', 'history', 'wTapsel', 'wMadina'),
-    ],
-    traditions: [['marsialapari', 'komunitas', 'Gotong royong khas orang Angkola.'], ['dalihan', 'komunitas', 'Kerangka kekerabatan yang juga dikenal Angkola.'], ['tortor', 'daerah', 'Artikel tortor menyebut Tapanuli Selatan.']],
-    foods: [['miGomak', 'daerah', 'Persebaran mi gomak disebut sampai Tapanuli Selatan.']],
-    places: [sight('Sipirok', 'Ibu kota yang berhawa sejuk, dikenal dengan kerajinan tenun.', 'wTapsel'), sight('Aek Sijorni', 'Pemandian alam di Tapanuli Selatan.', 'wTapsel')],
-  },
-  'tapanuli-tengah': {
-    lead: 'Pesisir barat dengan Barus, nama pelabuhan tua yang berabad-abad dikaitkan dengan kapur barus, dan budaya Pesisir berbahasa dialek Minang.',
-    people: people('Mayoritas orang Batak, khususnya Toba, serta Orang Pesisir yang menuturkan bahasa berdialek Minangkabau. Ada pula komunitas Batak lain, Nias, Jawa, Aceh, Tionghoa, dan lainnya.', 'wTapteng'),
-    timeline: [
-      m('Berabad-abad lalu', 'Barus dan kompleks makam', 'Makam-makam tua berinskripsi di Barus menjadi bahan kajian sejarah; sebagian tafsirnya masih diperdebatkan.', 'interpretation', 'mahligai'),
-      m('1956', 'Daerah otonom', 'Status Tapanuli Tengah dipertegas lewat Undang-Undang No. 7 Tahun 1956.', 'history', 'wTapteng'),
-    ],
-    traditions: [['sikambang', 'komunitas', 'Kesenian masyarakat Pesisir pantai barat.'], ['tortor', 'daerah', 'Artikel tortor menyebut Tapanuli Tengah.']],
+
+  'oku-timur': {
+    lead: 'Lumbung beras dengan bendungan dan sejarah transmigrasi Belitang, di tanah Komering.',
+    people: people('Suku Komering adalah salah satu suku asli. Banyak warga Jawa di Belitang dan sekitarnya hasil transmigrasi sejak masa kolonial.', 'wOkuTimur', 'wKomering'),
+    identity: 'Perpaduan tanah Komering dengan permukiman transmigran Jawa di dataran subur.',
+    terrain: ['Dataran subur', 'Sawah beririgasi', 'Sungai Komering'],
+    timeline: [m('1991', 'Bendungan Perjaya', 'Bendungan dibangun untuk mendukung pertanian dan transmigrasi.', 'history', 'wOkuTimur')],
+    traditions: [],
     foods: [],
-    places: [sight('Barus', 'Kawasan bersejarah tempat Kompleks Makam Mahligai berada.', 'mahligai')],
+    places: [sight('Bendungan Perjaya', 'Infrastruktur', 'Belitang', 'Bendungan irigasi yang disebut ikon daerah.', 'Menandai pertanian padi.', 'wOkuTimur', 'wBelitang')],
+    life: [topic('Padi dan transmigrasi', 'Belitang berjarak sekitar 185 km dari Palembang. Warga Jawa yang datang membuka lahan pertanian sejak masa kolonial, dan kini kabupaten ini penghasil beras terbesar.', 'Dua komunitas membentuk lanskap pertanian.', 'wBelitang', 'wOkuTimur')],
   },
-  'tapanuli-utara': {
-    lead: 'Lembah Silindung dan dataran Humbang: Tarutung sang kota wisata rohani, ombus-ombus hangat Siborongborong, dan tenun ulos.',
-    people: people('Mayoritas Batak Toba.', 'wTaput'),
-    timeline: [
-      m('Masa Hindia Belanda', 'Afdeling Batak Landen', 'Tarutung menjadi ibu kota afdeling yang meliputi Silindung, Humbang, Toba, Samosir, dan Dairi dalam Keresidenan Tapanuli.', 'history', 'wTaput'),
-      m('1945 – 1947', 'Awal Republik', 'Pada 1946 Kabupaten Tanah Batak terdiri atas lima wilayah; saat agresi militer 1947 ia dibagi menjadi empat kabupaten.', 'history', 'wTaput'),
-      m('1964 – 2003', 'Pemekaran', 'Dairi, lalu Toba Samosir dan Humbang Hasundutan, berdiri dari wilayah yang semula sangat luas ini.', 'history', 'wTaput', 'wDairi', 'wHumbahas'),
-      m('1993 – 1997', 'Salib Kasih', 'Monumen peringatan bagi Nommensen dibangun di bukit Siatas Barita.', 'history', 'salibKasihWiki'),
+
+  'oku-selatan': {
+    lead: 'Kabupaten di tepi Danau Ranau, danau vulkanik terbesar kedua di Sumatra.',
+    people: people('Penduduk meliputi komunitas Semende Lembak dan lainnya. Danau Ranau dibagi dengan Lampung Barat.', 'wOkuSelatan', 'wSemende', 'wRanau'),
+    identity: 'Bentang alam kaldera dan pegunungan di kaki Bukit Barisan, dengan danau yang menjadi tujuan wisata dan olahraga.',
+    terrain: ['Danau kaldera', 'Gunung api', 'Perbukitan'],
+    timeline: [m('2003 – 2004', 'Menjadi kabupaten', 'Dibentuk lewat UU No. 37 Tahun 2003 dan diresmikan 16 Januari 2004, dimekarkan dari OKU.', 'history', 'wOkuSelatan')],
+    traditions: [],
+    foods: [],
+    places: [
+      sight('Danau Ranau', 'Warisan alam', 'Perbatasan OKU Selatan dan Lampung Barat', 'Danau kaldera setinggi sekitar 540 mdpl dengan kedalaman maksimum sekitar 229 m.', 'Penanda alam yang dibagi dua provinsi.', 'wRanau'),
+      sight('Pulau Marisa', 'Warisan alam', 'Tengah Danau Ranau', 'Pulau dengan sumber air panas, air terjun, dan penginapan.', 'Tujuan wisata di danau.', 'wRanau'),
     ],
-    traditions: [['tortor', 'daerah', 'Artikel tortor menyebut Tapanuli Utara.'], ['ulos', 'daerah', 'Ulos dipromosikan pemerintah daerah sebagai identitas budaya.'], ['holi', 'komunitas', 'Upacara keluarga Batak Toba.']],
-    foods: [['ombus', 'daerah', 'Populer di Siborongborong.'], ['dali', 'komunitas', 'Olahan Batak Toba di Tapanuli.'], ['miGomak', 'daerah', 'Artikel mi gomak menyebut Tarutung.']],
-    places: [sight('Huta Ginjang, Muara', 'Titik pandang di ketinggian sekitar 1.550 meter ke arah Danau Toba.', 'salibKasih'), sight('Aek Rangat dan air soda Parbubu', 'Pemandian air panas dan air soda di sekitar Tarutung.', 'salibKasih', 'tarutungWiki')],
+    life: [topic('Nelayan Ranau', 'Nelayan mencari mujair, kepor, kepiat, dan harongan di danau.', 'Danau menjadi sumber pangan.', 'wRanau')],
   },
-  toba: {
-    lead: 'Tepi selatan danau terluas di Asia Tenggara: Balige dengan pasar beratap runcingnya dan kampung-kampung berbagai kelompok marga Toba.',
-    people: people('Penduduk asli umumnya Batak Toba, dengan kelompok-kelompok marga yang menempati bagian wilayah berbeda. Ada pula komunitas lain.', 'wToba'),
-    timeline: [
-      m('1928', 'Balerong Balige', 'Los pasar berornamen dibangun pada masa kolonial.', 'history', 'balerong'),
-      m('1998', 'Toba Samosir', 'Kabupaten Toba Samosir dibentuk, dimekarkan dari Tapanuli Utara.', 'history', 'wToba'),
-      m('2003', 'Samosir berpisah', 'Kabupaten Samosir dimekarkan dari Toba Samosir.', 'history', 'wToba', 'wSamosir'),
-      m('Setelahnya', 'Nama menjadi Toba', 'Nama kabupaten diubah menjadi Kabupaten Toba.', 'history', 'wToba'),
-    ],
-    traditions: [['ulos', 'komunitas', 'Adat Batak Toba.'], ['dalihan', 'komunitas', 'Kerangka kekerabatan Batak Toba.'], ['tortor', 'daerah', 'Artikel tortor menyebut Toba.'], ['holi', 'komunitas', 'Upacara keluarga Batak Toba.']],
-    foods: [['miGomak', 'daerah', 'Persebarannya disebut meliputi Porsea, Balige, dan Laguboti.'], ['naniura', 'komunitas', 'Hidangan Batak Toba.'], ['arsik', 'komunitas', 'Masakan yang lekat dengan kawasan Danau Toba.']],
-    places: [sight('Museum Batak TB Silalahi Center', 'Museum budaya Batak di Kabupaten Toba.', 'wToba'), sight('Bukit Tarabunga', 'Titik pandang ke Danau Toba.', 'wToba')],
+
+  'ogan-ilir': {
+    lead: 'Kabupaten dataran rendah di dekat Palembang, beribu kota di Indralaya.',
+    people: people('Suku Ogan bermukim di sepanjang Sungai Ogan, termasuk di Muara Kuang, Ogan Ilir.', 'wOgan'),
+    identity: 'Kabupaten penyangga Palembang Raya di jalur lintas timur Sumatra.',
+    terrain: ['Dataran rendah', 'Rawa', 'Sungai Ogan'],
+    timeline: [m('2003', 'Menjadi kabupaten', 'Dibentuk lewat UU No. 37 Tahun 2003 yang disahkan 18 Desember 2003, dimekarkan dari OKI.', 'history', 'wOganIlir')],
+    traditions: [],
+    foods: [],
+    places: [sight('Indralaya', 'Kota', 'Ibu kota kabupaten', 'Kota satelit sekitar 31 km dari Palembang, terhubung tol Palindra.', 'Pusat pemerintahan dan kawasan pendidikan.', 'wIndralaya')],
+    life: [topic('Dekat Palembang', 'Tol Palindra mempersingkat jarak ke Palembang, termasuk bagi mahasiswa Universitas Sriwijaya.', 'Hubungan kuat dengan ibu kota provinsi.', 'wIndralaya')],
   },
-  'kota-binjai': {
-    lead: 'Dari kampung di tepi Sungai Bingai yang dibuka di bawah pohon binjai, menjadi kota kereta dan kota rambutan di barat Medan.',
-    people: people('Kota majemuk di antara bekas wilayah Kesultanan Deli dan Langkat.', 'wBinjai'),
+
+  'empat-lawang': {
+    lead: 'Kabupaten di barat provinsi dengan curug, pertemuan sungai, dan suku Lintang sebagai penduduk terbanyak.',
+    people: people('Suku Lintang (Jemo Lintang) sekitar 55%, bersama Pasemah, Saling, Musi, dan Kisam.', 'wEmpatLawang'),
+    identity: 'Kabupaten pegunungan yang dimekarkan dari Lahat, dengan adat arak-arakan dikir dan makanan khas seperti kelicuk.',
+    terrain: ['Pegunungan', 'Sungai dan curug', 'Lahan pertanian'],
     timeline: [
-      m('Masa awal', 'Kampung di bawah pohon binjai', 'Menurut penuturan, upacara membuka kampung diadakan di bawah pohon binjai di tepi Sungai Bingai; namanya melekat pada kota. Kampung itu tumbuh menjadi bandar sungai. Ada pula versi lain tentang asal nama.', 'tradition', 'wBinjai'),
-      m('1872', 'Perlawanan para datuk', 'Pertempuran melawan Belanda pada 17 Mei 1872 dijadikan hari jadi Kota Binjai. Beberapa datuk ditangkap pada Oktober tahun itu.', 'history', 'wBinjai'),
-      m('1887', 'Kereta api datang', 'Stasiun Timbang Langkat dibuka oleh Deli Spoorweg Maatschappij.', 'history', 'binjaiStasiun'),
-      m('2021', 'Lima cagar budaya', 'Wali kota menetapkan masjid raya, gedung pengadilan lama, stasiun, kuil, dan vihara sebagai cagar budaya.', 'contemporary', 'binjaiCagar'),
+      m('Prasejarah – masa Sriwijaya', 'Tradisi megalitik Pasemah', 'Menurut arkeolog Balai Arkeologi Sumsel, tradisi megalitik Pasemah tersebar di Lahat, Pagar Alam, Empat Lawang, dan Muara Enim, dan berlangsung dari masa prasejarah sampai masa sejarah (Sriwijaya).', 'history', 'mongabayKopiPasemah'),
+      m('2007', 'Menjadi kabupaten', 'Ditetapkan lewat UU No. 1 Tahun 2007 (2 Januari 2007) dan diresmikan 20 April 2007, dimekarkan dari Lahat.', 'history', 'wEmpatLawang', 'uu1_2007'),
     ],
     traditions: [],
     foods: [],
-    places: [sight('Lima bangunan cagar budaya', 'Masjid Raya, Gedung Kerapatan lama, Stasiun Binjai, Kuil Sri Mariamman, dan Vihara Setia Buddha.', 'binjaiCagar')],
-  },
-  'kota-gunungsitoli': {
-    lead: 'Gerbang Pulau Nias: bandar tua di muara Sungai Nou yang kini menjadi rumah museum pusaka Nias.',
-    people: people('Pada masa awal bandar Luaha disebut dihuni terutama oleh tiga marga: Harefa, Zebua, dan Telaumbanua (Sitölu Tua).', 'wGunungsitoli'),
-    timeline: [
-      m('Abad ke-16', 'Bandar Luaha', 'Gunungsitoli, yang juga disebut Luaha, disebut sudah dikenal dan dikunjungi di muara Sungai Nou.', 'history', 'wGunungsitoli'),
-      m('1995', 'Museum Pusaka Nias', 'Museum didirikan untuk merawat warisan Nias.', 'history', 'wGunungsitoli'),
-      m('2005', 'Gempa', 'Gempa merusak sebagian pajangan dan koleksi museum.', 'history', 'museumNiasRri'),
-      m('2008', 'Kota otonom', 'Gunungsitoli diresmikan sebagai kota pada 26 November 2008.', 'history', 'wGunungsitoli'),
+    places: [
+      sight('Curug Tanjung Alam', 'Warisan alam', 'Kecamatan Lintang Kanan', 'Air terjun yang disebut sebagai salah satu wisata alam.', 'Penanda alam kabupaten.', 'wEmpatLawang'),
+      sight('Situs megalitik Pasemah', 'Warisan sejarah', 'Bagian barat kabupaten', 'Empat Lawang termasuk wilayah sebaran megalit Pasemah. Arkeolog mencatat masyarakat setempat menjaga situs-situsnya, meski tidak ada tradisi kepercayaan khusus terkait megalit.', 'Menghubungkan Empat Lawang dengan Lahat dan Pagar Alam.', 'mongabayKopiPasemah'),
+      sight('Air Lintang', 'Sungai', 'Kecamatan Pendopo', 'Pertemuan Air Bayau dan Air Lintang.', 'Penanda alam.', 'wEmpatLawang'),
     ],
-    traditions: [['maena', 'komunitas', 'Tarian bersama orang Nias.'], ['moyo', 'komunitas', 'Tarian Nias dengan versi antardaerah.']],
+    life: [topic('Dikir', 'Dikir adalah arak-arakan mengiringi mempelai menuju rumah sebelum ijab kabul, siang atau malam.', 'Adat pernikahan setempat.', 'wEmpatLawang')],
+  },
+
+  pali: {
+    lead: 'Kabupaten penghasil minyak yang namanya terpanjang kedua di Indonesia.',
+    people: people('Susunan komunitas PALI belum kami riset dengan sumber yang cukup.', 'wPali'),
+    identity: 'Daerah di cekungan yang kaya minyak, ditambang sejak Hindia Belanda.',
+    terrain: ['Dataran bergelombang', 'Lapangan minyak', 'Sungai Lematang'],
+    timeline: [
+      m('Sekitar abad ke-8', 'Percandian Bumiayu', 'Candi 1 di Bumiayu, Tanah Abang, diduga berasal sekitar abad ke-8 dan berlatar Hindu.', 'history', 'jbaBumiayu'),
+      m('2013', 'Menjadi kabupaten', 'Ditetapkan 11 Januari 2013 lewat UU No. 7 Tahun 2013, dimekarkan dari Muara Enim.', 'history', 'wPali', 'uu7_2013'),
+    ],
+    traditions: [],
     foods: [],
-    places: [sight('Gua Tögi Ndrawa', 'Gua kuno sekitar 3 km dari pusat kota.', 'wGunungsitoli'), sight('Muara Indah', 'Muara danau di Desa Afia, Gunungsitoli Utara.', 'wGunungsitoli')],
+    places: [
+      sight('Percandian Bumiayu', 'Warisan sejarah', 'Desa Bumi Ayu, Kecamatan Tanah Abang', 'Sisa candi Hindu; di Candi 1 ditemukan arca Siwa, Agastya, dan Nandi, serta lempengan emas yang menyebut Dewi Prtiwi dan Dewa Agni. Bentuk dan denahnya membuat candi ini diduga berasal sekitar abad ke-8.', 'Peneliti memandangnya sebagai bukti adanya budaya lain di samping Sriwijaya.', 'jbaBumiayu'),
+      sight('Pendopo dan Talang Akar', 'Warisan industri', 'Kawasan Pendopo', 'Sumur minyak yang telah ditambang sejak masa Hindia Belanda.', 'Identitas ekonomi kabupaten.', 'wPali'),
+    ],
+    life: [topic('Kabupaten minyak', 'Sumur minyak kini dikelola PT Pertamina EP Asset 2 Pendopo Field.', 'Identitas industri yang panjang.', 'wPali')],
   },
-  'kota-medan': {
-    lead: 'Kota terbesar di Sumatra: istana Melayu, rumah saudagar Tionghoa, Kampung Keling, dan meja makan dari banyak perantauan.',
-    people: people('Batak Karo pesisir dan Melayu disebut etnis asli. Kini kota dihuni berbagai komunitas Batak, Jawa, Tionghoa, Minangkabau, Melayu, Aceh, India, Nias, dan lainnya.', 'wMedanKota', 'medanWiki'),
+
+  muratara: {
+    lead: 'Kabupaten termuda di antara kabupaten Sumatera Selatan, beribu kota di Rupit.',
+    people: people('Susunan komunitas Muratara belum kami riset dengan sumber yang cukup.', 'wMuratara'),
+    identity: 'Wilayah di aliran Sungai Rawas dan Rupit, dua sungai besar kawasan Musi.',
+    terrain: ['Dataran rendah', 'Sungai Rawas dan Rupit', 'Hutan'],
     timeline: [
-      m('1590 (diperingati)', 'Guru Patimpus', 'Pendirian awal kampung Medan dikaitkan dengan Guru Patimpus, seorang Karo.', 'tradition', 'medanWiki'),
-      m('1860-an', 'Tembakau Deli', 'Perkebunan tembakau dibuka dan Medan tumbuh bersama ekonomi kolonial.', 'history', 'medanWiki'),
-      m('1887 – 1892', 'Istana Maimun', 'Istana Kesultanan Deli dibangun.', 'history', 'maimun'),
-      m('1909 (pernah)', 'Perdebatan hari jadi', 'Tanggal 1 April 1909 sempat diperingati sebagai hari jadi, lalu dikaji ulang oleh panitia sejarah pada 1971.', 'history', 'wMedanKota'),
+      m('Sekitar 4.000 tahun lalu', 'Manusia di Ulu Rawas', 'Mongabay melaporkan bahwa manusia sudah ada di lanskap Ulu Rawas sekitar 4.000 tahun lalu.', 'history', 'mongabayUluRawas'),
+      m('Sekitar abad ke-8', 'Candi Tingkip dan Lesung Batu', 'Arca Buddha dari Tingkip diperkirakan berasal dari abad ke-8.', 'history', 'nwTingkip'),
+      m('2013', 'Berpisah dari Musi Rawas', 'Dibentuk lewat UU No. 16 Tahun 2013 (ditetapkan 10 Juli 2013), memisahkan diri dari Musi Rawas.', 'history', 'wMuratara', 'uu16_2013'),
     ],
     traditions: [],
-    foods: [['sotoMedan', 'daerah', 'Hidangan yang membawa nama kota.'], ['bika', 'daerah', 'Kue khas Medan.'], ['ragamMedan', 'daerah', 'Gambaran dapur perantau di Medan.'], ['buburPedas', 'daerah', 'Disebut dihidangkan di Masjid Al-Osmani sejak 1870-an.'], ['napinadar', 'daerah', 'Disebut banyak dijumpai di Medan.']],
-    places: [sight('Kampung Keling', 'Kawasan sekitar Jalan Zainul Arifin yang dikenal sebagai permukiman warga keturunan India.', 'wMedanKota')],
-  },
-  'kota-padangsidimpuan': {
-    lead: 'Persinggahan pedagang ikan dan garam yang menjadi kota salak, dikelilingi perbukitan Tapanuli Selatan.',
-    people: people('Penduduk asli Batak Angkola dan bahasa sehari-harinya Angkola. Kota ini juga dihuni berbagai komunitas Batak, Nias, Minangkabau, Jawa, dan Tionghoa.', 'wSidimpuan'),
-    timeline: [
-      m('Asal nama', 'Padang na dimpu', 'Dalam bahasa Angkola, namanya dijelaskan sebagai “hamparan luas di tempat tinggi”. Tempat ini persinggahan dagang antara Sibolga, Padang Bolak, dan Panyabungan.', 'interpretation', 'wSidimpuan'),
-      m('Masa Perang Padri', 'Benteng awal', 'Pasukan pimpinan Tuanku Imam Lelo membangun benteng yang menjadi cikal bakal kota.', 'history', 'wSidimpuan'),
-      m('1883 – 1906', 'Ibu kota keresidenan', 'Padangsidimpuan menjadi ibu kota Keresidenan Tapanuli sebelum pindah ke Sibolga.', 'history', 'wSidimpuan'),
-      m('1948', 'Kunjungan Soekarno', 'Setahun setelah kunjungan Hatta, Presiden Soekarno berpidato di kota ini.', 'history', 'wSidimpuan'),
-      m('2001', 'Kota otonom', 'Kota ini sebelumnya ibu kota Tapanuli Selatan (1948–2001).', 'history', 'wSidimpuan'),
+    foods: [],
+    places: [
+      sight('Candi Tingkip dan Candi Lesung Batu', 'Warisan sejarah', 'Kecamatan Rawas Ulu, di tepi Sungai Rawas', 'Dua candi di hulu Sungai Musi. Arca Buddha dari Tingkip diperkirakan berasal dari abad ke-8 karena gayanya mirip arca di Tuol Prah Theat, Thailand, tetapi wajahnya agak berbeda, sehingga mungkin buatan setempat.', 'Bukti keagamaan masa lalu di tepi Sungai Rawas. Artikel sumber (2017) menulis lokasinya di Kabupaten Musi Rawas; Rawas Ulu kini termasuk Muratara.', 'nwTingkip', 'mongabayUluRawas'),
     ],
-    traditions: [['marsialapari', 'komunitas', 'Gotong royong yang dikenal masyarakat Angkola.']],
-    foods: [['holat', 'daerah', 'Artikel holat menyebut Padangsidimpuan.']],
-    places: [sight('Tugu Salak', 'Tugu yang menegaskan julukan Kota Salak.', 'wSidimpuan')],
+    life: [topic('Sungai besar', 'Sungai Rawas dan Rupit termasuk delapan sungai besar yang bermuara ke Sungai Musi.', 'Sungai menjadi penanda wilayah.', 'wMusi')],
   },
-  'kota-pematangsiantar': {
-    lead: 'Bekas pusat Kerajaan Siantar yang tumbuh menjadi kota lintasan menuju Danau Toba, dengan deru becak BSA.',
-    people: people('Dihuni berbagai komunitas Batak termasuk Simalungun, serta Melayu, Jawa, Minangkabau, Tionghoa, dan lainnya.', 'wSiantar'),
+
+  'kota-prabumulih': {
+    lead: 'Kota nanas dan kota minyak di tengah provinsi, bernama dari “tanah yang meninggi”.',
+    people: people('Susunan komunitas Prabumulih belum kami riset dengan sumber yang cukup.', 'wPrabumulih'),
+    identity: 'Kota yang hidup dari kebun nanas madu dan lapangan migas.',
+    terrain: ['Dataran bergelombang', 'Tanah subur', 'Tepi Sungai Lematang'],
+    timeline: [m('1982 – 2001', 'Dari kota administratif ke kota', 'Berstatus kota administratif lewat PP No. 18 Tahun 1982, lalu menjadi kota lewat UU No. 6 Tahun 2001.', 'history', 'wPrabumulih')],
+    traditions: [],
+    foods: [],
+    places: [sight('Pantai Pasir Payuputat', 'Warisan alam', 'Tepi Sungai Lematang', 'Tujuan wisata alam yang disebut berkembang.', 'Wisata sungai.', 'wPrabumulih')],
+    life: [topic('Nanas madu', 'Nanas Prabumulih terkenal manis dan dipasarkan sampai Jawa.', 'Julukan kota nanas.', 'wPrabumulih')],
+  },
+
+  'kota-pagar-alam': {
+    lead: 'Kota pegunungan di kaki Gunung Dempo, dikelilingi Bukit Barisan, di jantung wilayah budaya Besemah.',
+    people: people('Pagar Alam berada di tanah Besemah. Suku Basemah (Pasemah) mendiami sekitar Gunung Dempo dan beberapa kabupaten di sekitarnya.', 'wPagarAlam', 'wBesemah'),
+    identity: 'Pegunungan, kebun teh, dan situs purbakala dalam satu kota.',
+    terrain: ['Pegunungan Bukit Barisan', 'Gunung api', 'Kebun teh'],
+    timeline: [m('2001', 'Menjadi kota', 'Dibentuk lewat UU No. 8 Tahun 2001, sebelumnya kota administratif di bawah Lahat.', 'history', 'wPagarAlam')],
+    traditions: [],
+    foods: [],
+    places: [
+      sight('Gunung Dempo', 'Warisan alam', 'Pagar Alam', 'Gunung setinggi sekitar 3.159–3.178 mdpl dengan kawah, air terjun, dan danau.', 'Puncak tertinggi di sekitar kota.', 'wDempo'),
+      sight('Pabrik teh dan kebun teh', 'Warisan industri', 'Sekitar 8 km dari terminal', 'Jalan menuju kaki Dempo melewati kebun teh.', 'Lanskap khas lereng Dempo.', 'wDempo'),
+    ],
+    life: [topic('Air dari Dempo', 'Air jernih mengalir dari Dempo, sebagian lewat Tebing Tinggi dan sebagian lewat Lahat.', 'Gunung menghidupi wilayah sekitarnya.', 'wDempo')],
+  },
+
+  'kota-lubuklinggau': {
+    lead: 'Kota persimpangan Lintas Tengah Sumatra, markas komando tentara pada 1947–1949, dan kota durian.',
+    people: people('Susunan komunitas Lubuklinggau belum kami riset dengan sumber yang cukup.', 'wLubuklinggau'),
+    identity: 'Kota transit dengan air terjun dan bukit yang dikunjungi sejak masa Belanda.',
+    terrain: ['Perbukitan', 'Air terjun', 'Lintas Tengah Sumatra'],
     timeline: [
-      m('1889 – 1904', 'Sang Naualuh Damanik', 'Raja terakhir dinasti Siantar yang disebut memerintah dari kawasan Pulau Holing.', 'history', 'wSiantar'),
-      m('1907', 'Kontrolir pindah', 'Kontrolir Belanda dipindahkan ke Pematangsiantar dan pendatang bertambah.', 'history', 'wSiantar'),
-      m('1917', 'Berstatus gemeente', 'Pada 1 Juli 1917 kota mendapat otonomi sebagai gemeente.', 'history', 'wSiantar'),
-      m('1957', 'Kotapraja', 'Menjadi kotapraja penuh, terpisah dari rangkapan jabatan dengan Simalungun.', 'history', 'wSiantar'),
+      m('1929', 'Ibu kota marga', 'Berstatus ibu kota Marga Sindang Kelingi Ilir di bawah Onder District Musi Ulu.', 'history', 'wLubuklinggau'),
+      m('1947 – 1949', 'Pusat komando', 'Pada Agresi Belanda II, kota menjadi pusat komando tertinggi tentara Indonesia di Sumatra bagian selatan.', 'history', 'wLubuklinggau'),
+      m('2001', 'Menjadi kota', 'Diresmikan 17 Agustus 2001, dimekarkan dari Musi Rawas.', 'history', 'wLubuklinggau'),
     ],
     traditions: [],
-    foods: [['miGomak', 'daerah', 'Artikel mi gomak menyebut Pematangsiantar.']],
-    places: [sight('Jalur ke Parapat', 'Kota berjarak sekitar 50 km dari Parapat di tepi Danau Toba.', 'wSiantar')],
-  },
-  'kota-sibolga': {
-    lead: 'Kota sempit di Teluk Tapian Nauli, berawal dari bandar di pulau kecil, tempat bahasa Pesisir mempertemukan unsur Melayu, Batak, dan Minang.',
-    people: people('Kota majemuk: berbagai komunitas Batak, Nias, Minangkabau, Jawa, dan Tionghoa. Bahasa sehari-harinya bahasa Pesisir (bahaso Baiko), ragam Melayu dengan pengaruh Batak dan Minangkabau.', 'wSibolga'),
-    timeline: [
-      m('Sekitar abad ke-18', 'Bandar Poncan Ketek', 'Bandar kecil di pulau selatan Sibolga, dirintis perantau Minangkabau. Orang Batak dari Silindung juga menetap di Sibolga pada abad ini.', 'history', 'wSibolga'),
-      m('1837', 'Diambil alih Belanda', 'Poncan Ketek, yang sebelumnya di bawah pengawasan Inggris, diambil alih Belanda.', 'history', 'wSibolga'),
-      m('1841', 'Pindah ke daratan', 'Belanda membangun bandar baru di lokasi Sibolga sekarang, dan penduduk pulau berpindah.', 'history', 'wSibolga'),
-      m('1929', 'Bangunan air di bukit', 'Bangunan perusahaan air di puncak Tangga Seratus berasal dari tahun ini.', 'history', 'tanggaDetik', 'tanggaGnfi'),
+    foods: [],
+    places: [
+      sight('Air Terjun Temam', 'Warisan alam', 'Sekitar 8 km dari pusat kota', 'Tebing setinggi 12 m dan lebar 25 m; dikenalkan Belanda pada 1920-an.', 'Penanda wisata alam tertua.', 'wTemam'),
+      sight('Bukit Sulap', 'Warisan alam', 'Sekitar 2 km dari pusat kota', 'Bukit dengan pandangan ke kota, diresmikan sebagai wisata pada 2014.', 'Titik pandang kota.', 'wLubuklinggau'),
     ],
-    traditions: [['sikambang', 'daerah', 'Diteliti sebagai penanda identitas budaya Pesisir Sibolga.']],
-    foods: [['miGomak', 'daerah', 'Artikel mi gomak menyebut Sibolga.']],
-    places: [sight('Teluk Tapian Nauli', 'Teluk tempat kota ini membujur di pantai barat.', 'wSibolga')],
-  },
-  'kota-tanjungbalai': {
-    lead: 'Balai di ujung tanjung tempat Sungai Silau bertemu Sungai Asahan, yang menjadi bandar dan pusat kesultanan.',
-    people: people('Kota dagang yang multietnis. Orang Melayu disebut penduduk asli; komunitas Batak, Jawa, Tionghoa, dan lainnya juga lama menetap.', 'wTanjungbalai'),
-    timeline: [
-      m('Cerita nama', 'Balai di tanjung', 'Menurut cerita rakyat, namanya bermula dari sebuah balai di ujung tanjung yang ramai disinggahi orang yang hendak ke hulu sungai.', 'folklore', 'wTanjungbalai'),
-      m('1620', 'Penobatan sultan pertama', 'Artikel kota menyebut Sultan Abdul Jalil dinobatkan di Kampung Tanjung pada 1620; artikel Asahan menyebut 1630.', 'interpretation', 'wTanjungbalai', 'wAsahan'),
-      m('1883', 'Masjid Raya Sultan Ahmadsyah', 'Pembangunan masjid kesultanan dimulai.', 'history', 'ahmadsyah'),
-      m('1946', 'Revolusi sosial', 'Pergolakan mengakhiri kekuasaan kesultanan-kesultanan Sumatra Timur.', 'history', 'ahmadsyah'),
-    ],
-    traditions: [['gubang', 'daerah', 'Sumber menyebut persebaran Gubang meliputi Tanjungbalai.']],
-    foods: [['lautTanjungbalai', 'daerah', 'Daftar makanan khas kota.']],
-    places: [sight('Pertemuan Sungai Silau dan Asahan', 'Titik asal kota di tepi sungai terpanjang di Sumatera Utara.', 'wTanjungbalai')],
-  },
-  'kota-tebing-tinggi': {
-    lead: 'Dahulu bagian Kerajaan Padang dengan bandar sungai, kini kota persimpangan yang harum oleh lemang bakar.',
-    people: people('Kota persimpangan yang majemuk di tengah wilayah Serdang Bedagai.', 'wTebing'),
-    timeline: [
-      m('Sebelum kota ada', 'Kerajaan Padang', 'Menurut penuturan seorang tetua, aliran Sungai Padang adalah wilayah Kerajaan Padang di bawah Kesultanan Deli, berpusat di Bandar Sakti yang menjadi pelabuhan sungai.', 'tradition', 'wTebing'),
-      m('1887', 'Kota pemerintahan', 'Belanda menetapkan Tebing Tinggi sebagai kota pemerintahan, bersamaan dengan pembukaan perkebunan besar di sekitarnya.', 'history', 'wTebing'),
-      m('1903', 'Daerah otonom', 'Ditetapkan sebagai kota kecil otonom.', 'history', 'wTebing'),
-      m('13 Desember 1945', 'Peristiwa berdarah', 'Pertempuran melawan militer Jepang, yang masih diperingati.', 'history', 'wTebing'),
-    ],
-    traditions: [],
-    foods: [['lemang', 'daerah', 'Identitas kuliner kota.'], ['kueKacang', 'daerah', 'Buah tangan kota.'], ['halua', 'komunitas', 'Manisan Melayu yang diuraikan dalam artikel kota ini.']],
-    places: [sight('Deretan penjual lemang', 'Satu ruas jalan menjadi pusat penjualan lemang.', 'wTebing')],
+    life: [topic('Kota durian', 'Kota ini dijuluki Kota Durian karena menghasilkan durian setiap musimnya.', 'Julukan dari buah musiman.', 'wLubuklinggau')],
   },
 };
-
-export type AreaContent = BaseContent & Required<Pick<Enrichment, 'identity' | 'terrain' | 'life'>>;
-
-const EXTRA: Record<string, Enrichment> = { ...EAST, ...HIGHLAND, ...WEST };
-
-/** Appends links, letting the newer entry win when both name the same item. */
-const merge = <T>(base: Link<T>[], extra: Link<T>[] = []) => [...base.filter(([id]) => !extra.some(([x]) => x === id)), ...extra];
-
-export const AREAS: Record<string, AreaContent> = Object.fromEntries(
-  Object.entries(BASE).map(([id, b]) => {
-    const x = EXTRA[id];
-    return [id, { ...b, identity: x.identity, terrain: x.terrain, life: x.life, places: x.places, traditions: merge(b.traditions, x.traditions), foods: merge(b.foods, x.foods) }];
-  }),
-);

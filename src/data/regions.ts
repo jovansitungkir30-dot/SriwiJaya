@@ -14,11 +14,15 @@ export const TOPICS: Record<TopicKey, string> = {
   stories: 'Cerita budaya',
 };
 
+/**
+ * Communities and landscapes that cross administrative lines. They are linked to areas in data/atlas.ts;
+ * a link means the material is relevant there, never that a community lives only in that area.
+ */
 export interface Region {
   id: string;
   name: string;
   category: 'Bentang alam' | 'Komunitas budaya' | 'Kota' | 'Kabupaten';
-  /** Representative reference point, not a cultural boundary. */
+  /** Representative reference point, not a cultural boundary. [latitude, longitude] */
   coords: [number, number];
   anchor: string;
   summary: string;
@@ -30,171 +34,83 @@ export interface Region {
 
 export const REGIONS: Region[] = [
   {
-    id: 'lake-toba', name: 'Danau Toba', category: 'Bentang alam', coords: [2.68, 98.86], anchor: 'Cekungan danau bagian tengah',
-    summary: 'Danau kaldera vulkanik yang sangat luas di dataran tinggi, dikelilingi beberapa komunitas budaya.',
+    id: 'sungai-musi', name: 'Sungai Musi dan Batanghari Sembilan', category: 'Bentang alam', coords: [-2.99, 104.77], anchor: 'Muara di Palembang',
+    summary: 'Sungai terpanjang di Sumatera Selatan dan delapan sungai besar yang bermuara ke dalamnya, jalur hidup bagi banyak komunitas.',
     topics: {
-      identity: [fact('history', 'Danau Toba adalah bentang alam, bukan satu kebudayaan. Komunitas dengan identitas masing-masing tinggal di sekelilingnya dan di dataran tinggi sekitarnya.')],
-      history: [
-        fact('history', 'Danau ini menempati kaldera yang terbentuk oleh letusan-letusan sangat besar. Letusan raksasa terakhir umumnya diperkirakan terjadi sekitar 74.000 tahun lalu; perkiraan yang terbit berbeda beberapa ribu tahun.', 'britannicaToba', 'nasaToba'),
-        fact('interpretation', 'Seberapa kuat pengaruh letusan itu terhadap iklim dunia dan populasi manusia purba masih diperdebatkan para peneliti.', 'britannicaToba'),
-      ],
-      stories: [fact('folklore', 'Sebuah legenda yang dikenal luas menjelaskan asal danau lewat seorang laki-laki bernama Toba, seorang perempuan yang semula ikan mas, janji yang dilanggar, dan anak mereka, Samosir. Versinya banyak. Ini cerita rakyat, bukan penjelasan geologi.', 'legendGnfi', 'legendDetik')],
-      traditions: [fact('contemporary', 'UNESCO pernah mendukung proyek pemulihan bagi penenun ulos dan pengukir gorga di kawasan Toba setelah pandemi COVID-19. Proyek pelindungan tidak sama dengan pencantuman dalam daftar warisan.', 'unescoUlosProject')],
-    },
-    photos: ['toba-panorama', 'samosir-ferry'], modules: ['intro'],
-  },
-  {
-    id: 'samosir', name: 'Pulau Samosir', category: 'Bentang alam', coords: [2.58, 98.84], anchor: 'Pedalaman pulau; Tomok, Ambarita, dan Simanindo berada di tepi danau',
-    summary: 'Pulau di tengah Danau Toba dan tempat penting untuk mengenal warisan kampung Batak Toba.',
-    topics: {
-      identity: [fact('tradition', 'Samosir erat kaitannya dengan komunitas, kampung, dan sejarah keluarga Batak Toba.')],
-      architecture: [fact('history', 'Rumah Batak Toba berdiri di atas tiang dan beratap lengkung menyerupai pelana, dengan ujung atap yang menjorok.', 'batakArchitecture', 'tobaHouseForm')],
-      crafts: [
-        fact('contemporary', 'Gorga, seni ukir hias Batak Toba, termasuk dalam proyek pemulihan UNESCO bagi para pelaku kerajinan setempat.', 'unescoUlosProject'),
-        fact('tradition', 'Gorga dikenal luas dengan penggunaan warna merah, putih, dan hitam.'),
-      ],
-      stories: [fact('folklore', 'Dalam sejumlah versi legenda Danau Toba, Samosir sang anak naik ke tempat tinggi ketika air meluap, sehingga namanya terhubung dengan pulau ini.', 'legendGnfi')],
-      food: [fact('tradition', 'Arsik, masakan ikan berbumbu yang sering memakai ikan mas, sangat lekat dengan masakan Batak di kawasan Toba.', 'arsik')],
-    },
-    photos: ['samosir-ferry', 'gorga-house'], modules: ['batak', 'architecture'],
-  },
-  {
-    id: 'toba', name: 'Toba (Batak Toba)', category: 'Komunitas budaya', coords: [2.333, 99.063], anchor: 'Balige, Kabupaten Toba',
-    summary: 'Komunitas Batak Toba, dengan kampung halaman di sekitar selatan danau dan perantauan yang luas.',
-    topics: {
-      identity: [fact('tradition', 'Batak Toba adalah satu komunitas tersendiri di antara komunitas yang sering disebut dengan istilah luas “Batak”. Bahasa, sebutan kekerabatan, dan bentuk upacaranya tidak boleh dianggap otomatis berlaku bagi yang lain. Wilayah budaya Toba lebih luas daripada Kabupaten Toba saat ini.')],
-      architecture: [fact('history', 'Rumah adat Toba adalah rumah panggung kayu dengan atap pelana melengkung. Sejumlah kajian meneliti bagaimana bentuk dan bagian dalamnya membawa makna budaya.', 'tobaHouseForm', 'batakArchitecture')],
-      clothing: [
-        fact('tradition', 'Ulos adalah kain tenun yang dipakai dalam kehidupan sehari-hari dan upacara. Dalam mangulosi, kain diberikan sebagai ungkapan berkat dan kasih sayang, mengikuti hubungan kekerabatan.', 'ulosEncyclopedia', 'ulosStudy'),
-        fact('tradition', 'Jenis yang dikenal antara lain ragidup, ragihotang, dan sibolang. Tulisan yang terbit berbeda pendapat tentang siapa yang memberi atau memakai tiap jenis, sehingga petunjuk adat setempat penting.', 'ulosStudy'),
-      ],
-      traditions: [
-        fact('tradition', 'Dalihan Na Tolu menggambarkan tiga kedudukan kekerabatan yang saling bergantung dan mengatur peran dalam upacara. Orang yang sama dapat menempati kedudukan berbeda pada acara yang berbeda.', 'dalihanCore'),
-        fact('tradition', 'Tari tortor dan musik gondang berkaitan erat dalam suasana upacara, termasuk upacara seputar kematian.', 'gondangRitual'),
-      ],
-      crafts: [fact('contemporary', 'Menenun ulos dan mengukir gorga masih menjadi kerajinan yang hidup sekaligus sumber penghidupan.', 'unescoUlosProject')],
-      food: [fact('tradition', 'Andaliman, rempah sekeluarga jeruk yang memberi rasa getir menggigit di lidah, adalah bumbu khas banyak masakan Toba, termasuk arsik.', 'andaliman', 'arsik')],
-    },
-    photos: ['tortor', 'ulos-weaving', 'gondang', 'arsik'], modules: ['batak', 'ulos', 'music', 'culinary'],
-  },
-  {
-    id: 'karo', name: 'Karo', category: 'Komunitas budaya', coords: [3.1, 98.49], anchor: 'Kabanjahe, dataran tinggi Karo',
-    summary: 'Komunitas dataran tinggi di utara danau dengan bahasa, arsitektur, dan adat sendiri.',
-    topics: {
-      identity: [fact('tradition', 'Orang Karo memiliki bahasa dan sistem adat sendiri. Banyak yang menyebut identitasnya secara khusus sebagai Karo, dan pandangan tentang label “Batak” yang lebih luas berbeda-beda.')],
-      architecture: [
-        fact('history', 'Siwaluh jabu adalah rumah panggung dengan tinggi mencapai sekitar 12 meter dan dinding yang miring ke luar. Namanya merujuk pada delapan rumah tangga di bawah satu atap. Sebuah kajian mendokumentasikan contohnya di Desa Lingga.', 'karoSpace'),
-        fact('tradition', 'Secara tradisi, antarruang tidak dibatasi dinding. Adatlah yang menandai batasnya dan menentukan kerabat mana yang menempati tiap dari delapan tempat itu, beserta tanggung jawabnya.', 'karoSpace'),
-        fact('contemporary', 'Kajian tahun 2020 di Lingga menemukan adanya sekat tambahan, rumah yang tidak lagi dihuni delapan keluarga, dan penempatan berdasarkan peran yang sudah tidak dijalankan. Kajian itu juga melaporkan perawatan yang menurun.', 'karoSpace'),
-      ],
-      clothing: [
-        fact('tradition', 'Uis nipes adalah kain tenun tipis yang dipakai perempuan Karo pada acara adat. Yang bercorak terang dipakai di pernikahan, yang hitam saat berduka.', 'uisKaro'),
-        fact('tradition', 'Beka buluh adalah kain berdasar merah yang lebih besar dan lebih berat. Di pernikahan, kain ini dipakai sebagai penutup kepala oleh pengantin laki-laki dan ayah kedua mempelai, atau dilipat dan disampirkan di bahu.', 'uisKaro'),
-        fact('contemporary', 'Sebuah kajian di Barusjahe menggambarkan orang tua mewariskan kain-kain ini dengan mengajak anak ke acara adat, sementara banyak anak muda lebih memilih busana modern.', 'uisKaro'),
-      ],
-      food: [fact('contemporary', 'Arsik versi Karo disebut memakai bunga dan buah kecombrang, sementara versi lain mengandalkan andaliman.', 'arsik')],
-    },
-    photos: ['karo-house', 'karo-wedding'], modules: ['batak', 'architecture', 'culinary'],
-  },
-  {
-    id: 'mandailing', name: 'Mandailing', category: 'Komunitas budaya', coords: [0.86, 99.55], anchor: 'Panyabungan, Mandailing Natal',
-    summary: 'Komunitas di bagian selatan yang dikenal dengan ansambel gendang Gordang Sambilan dan arsitektur kampung adatnya.',
-    topics: {
-      identity: [fact('tradition', 'Mandailing adalah komunitas tersendiri di bagian selatan. Islam menjadi bagian penting kehidupan sebagian besar orang Mandailing saat ini, dan banyak yang menyebut diri sebagai Mandailing, bukan dengan label yang lebih luas.', 'dalihanCore')],
-      architecture: [
-        fact('history', 'Bagas Godang adalah rumah panggung kediaman raja adat. Bangunan ini juga pernah menjadi tempat upacara adat dan tempat berlindung warga.', 'mandailingBuildings'),
-        fact('history', 'Sopo Godang adalah balai terbuka tanpa dinding di seberang halaman luas. Balai ini dipakai untuk musyawarah, peradilan adat, pertunjukan, dan belajar.', 'mandailingBuildings'),
-      ],
-      clothing: [fact('tradition', 'Penutup kepala hampu dan bulang mulanya bagian dari busana raja dan permaisuri. Kini keduanya dipakai pengantin dalam pernikahan adat.', 'mandailingBuildings')],
-      traditions: [
-        fact('tradition', 'Dalihan Na Tolu mengelompokkan kerabat menjadi suhut beserta kahanggi, anak boru, dan mora. Masing-masing punya peran berbeda dalam upacara dan pengambilan keputusan.', 'mandailingBuildings'),
-        fact('tradition', 'Gordang Sambilan adalah ansambel sembilan gendang dengan ukuran bertingkat yang dimainkan pada upacara penting. Penggunaannya diatur adat.', 'gordang'),
-      ],
-      crafts: [fact('interpretation', 'Ornamen segitiga bernama bindu di bagian depan atap Bagas Godang dan Sopo Godang dimaknai sebagai lambang Dalihan Na Tolu.', 'mandailingBuildings')],
-    },
-    photos: ['mandailing-house', 'gordang-sambilan'], modules: ['music', 'wisdom'],
-  },
-  {
-    id: 'angkola', name: 'Angkola', category: 'Komunitas budaya', coords: [1.37, 99.27], anchor: 'Kawasan Padangsidimpuan',
-    summary: 'Komunitas di kawasan Tapanuli bagian selatan, berkerabat dengan Mandailing tetapi berbeda.',
-    topics: {
-      identity: [fact('tradition', 'Angkola punya identitas komunitas sendiri. Banyak unsur budayanya mirip dengan tetangganya, Mandailing, dan keduanya sering dikaji bersama, tetapi tidak boleh dianggap sama persis.', 'dalihanCore')],
-      history: [fact('history', 'Sebuah kajian tentang raja-raja Mandailing mencatat seorang kepala kampung diangkat menurut adat Angkola pada 1885 dan memimpin hingga 1928.', 'mandailingBuildings')],
-      traditions: [
-        fact('tradition', 'Hubungan Dalihan Na Tolu menuntun peran dan tutur kata dalam upacara adat.', 'dalihanCore'),
-        fact('tradition', 'Di Angkola dan Sipirok, pemimpin yang dihormati disebut dengan ungkapan banir parkolipkolipan, gambaran tentang orang yang memberi naungan.', 'mandailingBuildings'),
-      ],
-    },
-    photos: ['angkola-tortor'], modules: ['wisdom'],
-  },
-  {
-    id: 'pakpak', name: 'Pakpak', category: 'Komunitas budaya', coords: [2.55, 98.32], anchor: 'Salak, Pakpak Bharat',
-    summary: 'Komunitas dataran tinggi bagian barat yang tanah asalnya melintasi batas administrasi modern.',
-    topics: {
-      identity: [
-        fact('tradition', 'Silima Suak, lima wilayah adat, mencakup Simsim, Keppas, Pegagan, Kelasen, dan Boang. Perbedaan utamanya ada pada dialek dan marga yang secara historis dominan, dalam satu identitas Pakpak.', 'pakpakSuak'),
-        fact('contemporary', 'Komunitas Pakpak tinggal antara lain di Dairi, Pakpak Bharat, Humbang Hasundutan, dan Tapanuli Tengah, serta di Aceh Singkil dan Subulussalam di Aceh.', 'pakpakSuak'),
-      ],
-      history: [fact('history', 'Pemerintahan masa kolonial membagi wilayah adat Pakpak ke dalam satuan pemerintahan yang terpisah pada awal abad ke-20.', 'pakpakHistory')],
-      traditions: [
-        fact('tradition', 'Sulang Silima menyatukan lima unsur kekerabatan: garis saudara tertua, tengah, dan bungsu (perisang-isang, pertulan tengah, perekur-ekur), berru, serta puang. Kelimanya terlibat dalam keputusan adat.', 'pakpakSuak'),
-        fact('contemporary', 'Himpunan masyarakat HIMPAK menyebut dirinya rumah bersama bagi kelima wilayah dan bergerak di bidang budaya, pembinaan pemuda, dan kesejahteraan.', 'pakpakSuak'),
-      ],
-      crafts: [fact('contemporary', 'Tatak moccak, seni bela diri Pakpak, dan sanggar tari tradisional termasuk kesenian yang terus diwariskan.', 'pakpakSuak')],
-      food: [fact('contemporary', 'Pelleng disebut sebagai makanan khas Pakpak dan menjadi tema sebuah perayaan komunitas pada 2025.', 'pakpakSuak')],
+      identity: [fact('history', 'Sungai Musi bukan milik satu kebudayaan. Ia mengalir melalui wilayah banyak komunitas dan disebut Batanghari Sembilan, yaitu Musi bersama Komering, Rawas, Batanghari Leko, Lakitan, Kelingi, Lematang, Rupit, dan Ogan.', 'wMusi')],
+      history: [fact('history', 'Sejak masa Sriwijaya sampai sekarang, Sungai Musi terkenal sebagai sarana transportasi utama masyarakat. Panjangnya 720 km sebelum bermuara ke Selat Bangka.', 'wMusi', 'wSriwijaya')],
     },
     photos: [], modules: ['intro'],
   },
   {
-    id: 'simalungun', name: 'Simalungun', category: 'Komunitas budaya', coords: [2.94, 98.69], anchor: 'Pematang Purba',
-    summary: 'Komunitas di timur laut danau dengan bahasa, warisan kerajaan, dan makanan adat sendiri.',
+    id: 'palembang', name: 'Melayu Palembang', category: 'Komunitas budaya', coords: [-2.99, 104.76], anchor: 'Kota Palembang',
+    summary: 'Masyarakat Melayu di muara Sungai Musi, pewaris tradisi kesultanan dan kuliner sungai.',
     topics: {
-      identity: [
-        fact('tradition', 'Simalungun adalah komunitas tersendiri yang dibedakan oleh adat, budaya, dan sejarahnya.', 'simalungunAdat'),
-        fact('interpretation', 'Ungkapan habonaron do bona, “kebenaran adalah pokok”, digambarkan sebagai falsafah penuntun orang Simalungun.', 'simalungunAdat'),
-      ],
-      architecture: [fact('history', 'Kompleks Rumah Bolon di Pematang Purba terkait dengan bekas keluarga raja Purba. Ornamennya pernah dikaji secara semiotika.', 'simalungunOrnament')],
-      traditions: [fact('tradition', 'Tolu Sahundulan menyebut tiga kedudukan kerabat dengan peran yang saling melengkapi: tondong memberi nasihat, sanina ikut bermusyawarah, dan boru memberi tenaga. Falsafah ini disebut bersama Lima Saodoran.', 'simalungunAdat')],
-      stories: [fact('tradition', 'Hata-hata mambere podah adalah tradisi lisan dalam pernikahan: para tetua dan kerabat memberi nasihat kepada pengantin, sering diawali pantun. Kajian itu mencatat tradisi ini mulai memudar, terutama di perkotaan.', 'simalungunAdat')],
-      food: [fact('tradition', 'Dayok binatur adalah ayam yang ditata teratur di atas piring dan disajikan bersama kata-kata nasihat pada acara adat, termasuk pernikahan.', 'simalungunAdat')],
-      clothing: [fact('tradition', 'Busana pernikahan mencakup gotong, penutup kepala laki-laki; bulang, penutup kepala perempuan; selendang bahu suri-suri; dan hiou, kain tenun yang dililitkan di tubuh.', 'simalungunAdat')],
-    },
-    photos: ['simalungun-house'], modules: ['batak', 'culinary', 'wisdom'],
-  },
-  {
-    id: 'nias', name: 'Nias', category: 'Komunitas budaya', coords: [0.62, 97.77], anchor: 'Bawomataluo, Nias Selatan',
-    summary: 'Masyarakat pulau di lepas pantai barat dengan bahasa, karya batu monumental, dan arsitektur sendiri. Nias bukan kebudayaan Batak.',
-    topics: {
-      identity: [fact('history', 'Ono Niha, orang Nias, memiliki bahasa dan warisan sendiri. Adat dan bentuk rumah berbeda antara Nias bagian utara, tengah, dan selatan.')],
-      history: [fact('contemporary', 'Permukiman tradisional Bawomataluo tercantum dalam Daftar Sementara (Tentative List) UNESCO milik Indonesia sejak 2009. Statusnya belum ditetapkan sebagai Situs Warisan Dunia.', 'unescoBawomataluo')],
-      architecture: [
-        fact('history', 'Omo sebua, rumah besar para pemimpin, berdiri di atas tiang kayu yang sangat besar dengan atap yang tinggi dan curam.', 'omoSebua'),
-        fact('history', 'Penelitian tentang gempa 2004 dan 2005 menemukan bahwa rumah tradisional Nias bertahan sangat baik, walaupun ada yang miring, roboh, atau rusak.', 'niasQuake'),
-      ],
-      traditions: [
-        fact('history', 'Hombo batu atau fahombo adalah tradisi lompat batu yang terutama terkait dengan Nias Selatan. Sejumlah keterangan mengaitkannya dengan persiapan menghadapi pertikaian antarkampung. Kini tradisi ini menjadi peragaan dan simbol budaya.', 'hombo'),
-        fact('tradition', 'Maena adalah pertunjukan bersama yang dikaji dalam konteks upacara pernikahan Falöwa.', 'niasMaena'),
-      ],
-      crafts: [fact('history', 'Bawomataluo dikenal dengan karya batu monumental yang menyatu dengan tata permukimannya.', 'unescoBawomataluo')],
-      clothing: [fact('contemporary', 'Para penampil tari perang mengenakan kostum khas dan membawa perisai sebagai bagian dari pertunjukan budaya.', 'niasMinistry')],
-    },
-    photos: ['nias-house', 'nias-hombo', 'nias-dance'], modules: ['nias', 'architecture'],
-  },
-  {
-    id: 'medan', name: 'Medan', category: 'Kota', coords: [3.585, 98.675], anchor: 'Pusat kota',
-    summary: 'Ibu kota provinsi: kota majemuk dengan akar Melayu Deli yang kuat dan beragam komunitas.',
-    topics: {
-      identity: [fact('contemporary', 'Medan dihuni banyak komunitas, antara lain Melayu, berbagai kelompok Batak, Jawa, Tionghoa Indonesia, Minangkabau, warga keturunan India, dan lainnya. Tidak ada satu kebudayaan yang mewakili seluruh kota.', 'medanWiki')],
+      identity: [fact('tradition', 'Melayu Palembang adalah satu komunitas di antara banyak komunitas Sumatera Selatan. Bahasa, kain, kuliner, dan seni pertunjukannya tidak boleh dianggap otomatis berlaku bagi komunitas lain di provinsi ini.', 'wPalembang')],
       history: [
-        fact('history', 'Sejak 1860-an, lahan di Deli dibuka untuk perkebunan tembakau, dan Medan tumbuh bersama ekonomi perkebunan kolonial ini di wilayah Kesultanan Melayu Deli.', 'medanWiki'),
-        fact('tradition', 'Pendirian kota yang lebih awal dikaitkan dengan Guru Patimpus, seorang Karo.', 'medanWiki'),
+        fact('history', 'Palembang dikenal sebagai pusat Sriwijaya (sekitar abad ke-7 sampai ke-11). Prasasti Kedukan Bukit bertarikh 682, ditulis dalam bahasa Melayu Kuno.', 'wSriwijaya', 'wKedukan'),
+        fact('history', 'Kesultanan Palembang Darussalam diproklamasikan pada 1659 dan dihapus pada 1823.', 'wKesultanan'),
       ],
-      architecture: [
-        fact('history', 'Istana Maimun, istana Kesultanan Deli, dibangun sekitar 1887 hingga 1892; tanggalnya sedikit berbeda antarsumber. Rancangannya memadukan beberapa tradisi arsitektur.', 'maimun'),
-        fact('history', 'Rumah Tjong A Fie, kediaman seorang saudagar Tionghoa terkemuka, memadukan rancangan bergaya Tionghoa, Melayu, dan pengaruh Eropa. Rumah ini dibuka untuk umum sebagai museum pada 2009.', 'medanSites'),
+      architecture: [fact('history', 'Rumah Limas, juga disebut Rumah Bari, adalah rumah panggung beratap limas dengan lantai bertingkat.', 'wLimas')],
+      clothing: [
+        fact('tradition', 'Songket Palembang ditetapkan sebagai Warisan Budaya Takbenda pada 2013; benangnya emas dan perak, dengan motif yang masing-masing bermakna.', 'wSongket'),
+        fact('history', 'Tajung adalah kain tenun tanpa benang emas untuk laki-laki, padanan perempuannya blongsong; diperkirakan dikenal sejak masa kesultanan.', 'wTajung'),
       ],
+      traditions: [fact('tradition', 'Tari Tanggai menyambut tamu dalam pernikahan adat, dan Lagu Gending Sriwijaya digubah pada 1943 untuk mengenang kejayaan Sriwijaya.', 'wTanggai', 'wGending')],
+      crafts: [fact('tradition', 'Dulmuluk, teater tradisional, berawal dari pembacaan syair Abdul Muluk oleh Wan Bakar, pedagang keturunan Arab.', 'wDulmuluk')],
+      food: [fact('tradition', 'Pempek, tekwan, model, celimpungan, burgo, lakso, dan laksan dikenal sebagai makanan khas Palembang.', 'wPempek', 'wTekwan', 'wModel', 'wCelimpungan', 'wBurgo', 'wLakso', 'wLaksan')],
+      stories: [fact('folklore', 'Legenda Pulau Kemaro menceritakan kisah cinta saudagar Tionghoa Tan Bun An dan putri Siti Fatimah. Ceritanya tertulis di sebuah batu di samping klenteng pulau, dan ini cerita rakyat.', 'wKemaro')],
     },
-    photos: ['maimun', 'tjong-a-fie'], modules: ['intro'],
+    photos: [], modules: ['palembang', 'sriwijaya'],
+  },
+  {
+    id: 'besemah', name: 'Besemah (Pasemah)', category: 'Komunitas budaya', coords: [-4.02, 103.25], anchor: 'Kota Pagar Alam',
+    summary: 'Masyarakat di sekitar Gunung Dempo dengan warisan megalitik yang termasyhur.',
+    topics: {
+      identity: [fact('tradition', 'Suku Basemah (juga Besemah, Pasemah, Pesemah) adalah subsuku Melayu yang mendiami Pagar Alam, Empat Lawang, Lahat, OKU Selatan, dan sekitarnya, terutama di sekitar Gunung Dempo. Mereka berkerabat dengan Melayu dan Komering.', 'wBesemah')],
+      history: [
+        fact('history', 'Megalit Besemah pertama ditulis L. Ullmann pada 1850; Van der Hoop (1932) menilai peninggalan itu lebih tua dari masa Hindu seperti dugaan awal.', 'wMegalit'),
+        fact('history', 'Survei 1996 mencatat 19 situs yang tersebar di sekitar 80 km² dataran tinggi.', 'wMegalit'),
+      ],
+      crafts: [fact('interpretation', 'Peneliti seni rupa menilai patung megalitik Besemah dipahat dari andesit dengan gaya dinamis dan realistik, dan menafsirkannya sebagai representasi arwah leluhur. Ini penafsiran.', 'wMegalit')],
+    },
+    photos: [], modules: ['besemah'],
+  },
+  {
+    id: 'komering', name: 'Komering', category: 'Komunitas budaya', coords: [-4.3, 104.7], anchor: 'Sepanjang Sungai Komering',
+    summary: 'Masyarakat di sepanjang Sungai Komering, dari OKU hingga OKI.',
+    topics: {
+      identity: [fact('tradition', 'Suku Komering adalah suku asli Sumatera Selatan yang mendiami sepanjang aliran Sungai Komering, meliputi OKU Timur, OKU Selatan, OKU, OKI, dan Ogan Ilir. Banyak pula yang tinggal di Palembang dan berdiaspora ke luar daerah.', 'wKomering')],
+      history: [fact('history', 'Di OKU Timur, warga Jawa membuka lahan pertanian lewat transmigrasi sejak masa kolonial, sehingga Komering dan Jawa hidup berdampingan di Belitang.', 'wOkuTimur')],
+    },
+    photos: [], modules: ['komering'],
+  },
+  {
+    id: 'semende', name: 'Semende (Semendo)', category: 'Komunitas budaya', coords: [-4.05, 103.8], anchor: 'Semende Darat, Muara Enim',
+    summary: 'Masyarakat dengan adat tunggu tubang yang menempatkan anak perempuan sulung sebagai penjaga warisan.',
+    topics: {
+      identity: [fact('tradition', 'Suku Semende memiliki dua subkelompok: Semende Darat (di Muara Enim) dan Semende Lembak (di OKU Selatan). Mereka juga ditemukan di Prabumulih, OKI, dan OKU, serta di Kaur, Bengkulu. Semende bagian dari rumpun Melayu Tengah.', 'wSemende')],
+      traditions: [fact('tradition', 'Tunggu tubang memberi anak perempuan sulung kuasa menjaga rumah, kebun, sawah, kolam, dan tebat, serta menentukan waktu tanam dan panen.', 'wTunggu')],
+      stories: [fact('folklore', 'Cerita tutur “Asal Mula Berdirinya Semende” menyebut puyang Semende berasal dari enam orang dari Pagaruyung dan satu dari Besemah. Ini cerita rakyat.', 'wMuaraEnim')],
+    },
+    photos: [], modules: ['semende'],
+  },
+  {
+    id: 'ogan', name: 'Ogan', category: 'Komunitas budaya', coords: [-4.13, 104.17], anchor: 'Baturaja dan sepanjang Sungai Ogan',
+    summary: 'Masyarakat yang bermukim di sepanjang Sungai Ogan, dengan banyak kerabat di Lampung.',
+    topics: {
+      identity: [fact('tradition', 'Suku Ogan (Hang Ugan) tersebar di OKU, OKI, dan Ogan Ilir sepanjang Sungai Ogan, dan banyak pula di Lampung. Populasinya diperkirakan sekitar 720.000 orang pada sensus 2010. Mereka memiliki aksara Ogan (Surat Ulu).', 'wOgan')],
+    },
+    photos: [], modules: ['ogan'],
+  },
+  {
+    id: 'danau-ranau', name: 'Danau Ranau', category: 'Bentang alam', coords: [-4.87, 103.93], anchor: 'Perbatasan OKU Selatan dan Lampung Barat',
+    summary: 'Danau kaldera terbesar kedua di Sumatra, dibagi dua provinsi.',
+    topics: {
+      identity: [fact('history', 'Danau Ranau bukan satu kebudayaan. Ia dikelilingi permukiman di Sumatera Selatan dan Lampung.', 'wRanau')],
+      history: [fact('history', 'Danau terbentuk oleh letusan besar yang melepaskan sedikitnya 150 km³ material vulkanik dan meruntuhkan ruang magma membentuk kaldera. Gunung Seminung tumbuh di tepi selatannya.', 'wRanau')],
+    },
+    photos: [], modules: ['intro'],
   },
 ];
 

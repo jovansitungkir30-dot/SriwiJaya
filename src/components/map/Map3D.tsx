@@ -210,7 +210,7 @@ export default function Map3D({ selected, hovered, completed, highlight, boundar
 
   return (
     <>
-      <Stage label="Peta 3D Sumatera Utara dengan bentang alam. Geser untuk berpindah, klik wilayah atau penanda untuk menjelajah. Daftar wilayah tersedia sebagai alternatif." camera={{ fov: 30, position: [0, 34, 28], near: 0.5, far: 400 }} fallback={fallback}>
+      <Stage label="Peta 3D Sumatera Selatan dengan bentang alam. Geser untuk berpindah, klik wilayah atau penanda untuk menjelajah. Daftar wilayah tersedia sebagai alternatif." camera={{ fov: 30, position: [0, 34, 28], near: 0.5, far: 400 }} fallback={fallback}>
         <color attach="background" args={['#0a4f86']} />
         {/* The terrain shader lights itself; these lights are for the miniatures. */}
         <hemisphereLight args={['#fff3d6', '#3c6a70', 1.7]} />

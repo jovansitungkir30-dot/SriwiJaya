@@ -4,15 +4,14 @@
  */
 import { ADMIN, CONTENT_LINKS } from './atlas';
 import { LANDMARKS, type LandmarkCategory } from './landmarks';
-import { AREA_LANGUAGES } from './media';
 import { regionById, type TopicKey } from './regions';
 import type { Section } from './landmarks';
 
 export const ZONES: { id: string; name: string; areas: string[] }[] = [
-  { id: 'timur', name: 'Pesisir timur dan Medan', areas: ['langkat', 'kota-binjai', 'kota-medan', 'deli-serdang', 'serdang-bedagai', 'kota-tebing-tinggi', 'batu-bara', 'asahan', 'kota-tanjungbalai', 'labuhanbatu-utara', 'labuhanbatu', 'labuhanbatu-selatan'] },
-  { id: 'toba', name: 'Dataran tinggi dan sekitar Danau Toba', areas: ['karo', 'dairi', 'pakpak-bharat', 'simalungun', 'kota-pematangsiantar', 'samosir', 'toba', 'humbang-hasundutan', 'tapanuli-utara'] },
-  { id: 'barat', name: 'Pantai barat dan Tapanuli bagian selatan', areas: ['tapanuli-tengah', 'kota-sibolga', 'tapanuli-selatan', 'kota-padangsidimpuan', 'mandailing-natal', 'padang-lawas', 'padang-lawas-utara'] },
-  { id: 'nias', name: 'Kepulauan Nias', areas: ['nias-utara', 'nias-barat', 'kota-gunungsitoli', 'nias', 'nias-selatan'] },
+  { id: 'pesisir', name: 'Pesisir timur, rawa, dan Palembang', areas: ['kota-palembang', 'banyuasin', 'oki', 'ogan-ilir', 'musi-banyuasin'] },
+  { id: 'tengah', name: 'Lembah Ogan, Komering, dan Lematang', areas: ['oku', 'oku-timur', 'muara-enim', 'pali', 'kota-prabumulih'] },
+  { id: 'barat', name: 'Bukit Barisan, Besemah, dan Ranau', areas: ['lahat', 'kota-pagar-alam', 'empat-lawang', 'oku-selatan'] },
+  { id: 'utara', name: 'Musi Rawas dan jalur utara', areas: ['musi-rawas', 'muratara', 'kota-lubuklinggau'] },
 ];
 
 export const zoneOf = (id: string) => ZONES.find((z) => z.areas.includes(id))!;
@@ -31,7 +30,6 @@ export const THEMES = [
   theme('seni', 'Seni, musik, dan kerajinan', 'Wilayah yang sudah punya materi kesenian atau kerajinan, termasuk dari materi komunitas terkait.', (id) => hasMaterial(id, ['arts'], ['crafts']) || inCategory('Seni pertunjukan', 'Kerajinan')(id)),
   theme('cerita', 'Cerita dan penuturan', 'Wilayah dengan cerita rakyat atau penuturan tradisi yang diberi label terpisah dari sejarah.', (id) =>
     [...Object.values(LANDMARKS[id].facts).flat(), ...(CONTENT_LINKS[id] ?? []).flatMap((c) => regionById(c)?.topics.stories ?? [])].some((f) => f.kind === 'folklore' || f.kind === 'tradition') ),
-  theme('bahasa', 'Dengar bahasa', 'Halaman yang menyediakan rekaman pelafalan dari penutur bahasa komunitas terkait.', (id) => !!AREA_LANGUAGES[id]),
   theme('alam', 'Bentang alam dan transportasi', 'Landmark berupa air terjun dan sungai, atau kendaraan warisan.', inCategory('Warisan alam', 'Warisan transportasi', 'Kehidupan pesisir')),
 ];
 
